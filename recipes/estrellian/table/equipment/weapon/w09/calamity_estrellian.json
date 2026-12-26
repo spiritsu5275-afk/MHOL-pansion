@@ -1,0 +1,106 @@
+{
+  "weapon": 9,
+  "equipments": [
+    {
+      "id": 55129,
+      "sort_id": 55129,
+      "sound_request": 23,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "阳明巨擘改",
+        "chT": "陽明巨擘改",
+        "eng": "Solar Bastion Kai"
+      },
+      "final_name": {
+        "chS": "阳明王·危月",
+        "chT": "陽明王·危月",
+        "eng": "Solar Bastion Kai EX"
+      },
+      "limit_name": {
+        "chS": "阳明王·危月",
+        "chT": "陽明王·危月",
+        "eng": "Solar Bastion Kai EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的铳枪。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的銃槍。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "A Calamity Estrellian gunlance reinforced for heavy wyvernfire blasts."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙铳枪。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍銃槍。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian gunlance reinforced for heavy wyvernfire blasts. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 26,
+          "sharpness_type": 84,
+          "sharpness_level": 8,
+          "shoot_level": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 28,
+          "sharpness_type": 119,
+          "sharpness_level": 10,
+          "shoot_level": 3
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60127,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w09",
+      "model": "mhol\\cal\\w09\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\cal\\w09\\sub"
+    }
+  ]
+}

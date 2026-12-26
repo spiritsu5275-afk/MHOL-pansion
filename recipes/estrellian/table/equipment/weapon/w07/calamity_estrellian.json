@@ -1,0 +1,103 @@
+{
+  "weapon": 7,
+  "equipments": [
+    {
+      "id": 55127,
+      "sort_id": 55127,
+      "sound_request": 20,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "霸刀【月蚀】",
+        "chT": "霸刀【月蚀】",
+        "eng": "Sovereign Eclipse"
+      },
+      "final_name": {
+        "chS": "霸刀【熄阳】",
+        "chT": "霸刀【熄陽】",
+        "eng": "Sovereign Eclipse EX"
+      },
+      "limit_name": {
+        "chS": "霸刀【熄阳】",
+        "chT": "霸刀【熄陽】",
+        "eng": "Sovereign Eclipse EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的太刀。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的太刀。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "A Calamity Estrellian long sword shrouded in crimson flame."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙太刀。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍太刀。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian long sword shrouded in crimson flame. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 17,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 19,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60132,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w07",
+      "model": "mhol\\cal\\w07\\main",
+      "pwl": {}
+    }
+  ]
+}

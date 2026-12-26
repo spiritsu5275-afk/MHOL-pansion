@@ -1,0 +1,123 @@
+{
+  "weapon": 11,
+  "equipments": [
+    {
+      "id": 55209,
+      "model_id": 316,
+      "sort_id": 55209,
+      "sound_request": 39,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 3,
+      "element2": 0,
+      "name": {
+        "chS": "弧光天触【阳电】",
+        "chT": "弧光天触【陽電】",
+        "eng": "Arc Antenna Blades"
+      },
+      "final_name": {
+        "chS": "弧光天触【阴电】",
+        "chT": "弧光天触【陰電】",
+        "eng": "Arc Antenna Blades EX"
+      },
+      "limit_name": {
+        "chS": "弧光天触【阴电】",
+        "chT": "弧光天触【陰電】",
+        "eng": "Arc Antenna Blades EX"
+      },
+      "details": {
+        "chS": "以电甲虫甲壳锻造的双刀。\r\n蓄电角为武器提供雷电之力。",
+        "chT": "以電甲蟲甲壳鍛造的雙刀。\r\n蓄電角为武器提供雷電之力。",
+        "eng": "Twin Lightenna blades linked by surging blue lightning."
+      },
+      "final_details": {
+        "chS": "用电甲虫的超极电角强化的双刀。\r\n挥动时可听到雷鸣般的响声。",
+        "chT": "用電甲蟲的超極電角强化的雙刀。\r\n挥动时可听到雷鳴般的響声。",
+        "eng": "Twin Lightenna blades linked by surging blue lightning. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60206,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            3
+          ],
+          [
+            60201,
+            2
+          ],
+          [
+            60204,
+            2
+          ],
+          [
+            60205,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nby\\w11",
+      "model": "mhol\\nby\\w11\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\nby\\w11\\sub"
+    }
+  ]
+}

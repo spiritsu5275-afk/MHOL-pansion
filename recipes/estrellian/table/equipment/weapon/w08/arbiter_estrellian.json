@@ -1,0 +1,125 @@
+{
+  "weapon": 8,
+  "equipments": [
+    {
+      "id": 55117,
+      "sort_id": 55117,
+      "sound_request": 31,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "星之锁刃【空穴】",
+        "chT": "星之锁刃【空穴】",
+        "eng": "Astral Lockblade Void"
+      },
+      "final_name": {
+        "chS": "星之锁刃【隐穴】",
+        "chT": "星之锁刃【隐穴】",
+        "eng": "Astral Lockblade Void EX"
+      },
+      "limit_name": {
+        "chS": "星之锁刃【隐穴】",
+        "chT": "星之锁刃【隐穴】",
+        "eng": "Astral Lockblade Void EX"
+      },
+      "details": {
+        "chS": "取坠入湖中的陨星，\r\n与灭星龙的刚爪一同锻成的斩斧。\r\n舞动时恍如流星破空。",
+        "chT": "取墜入湖中的隕星，\r\n與滅星龍的剛爪一同鍛成的斬斧。\r\n舞動時恍如流星破空。",
+        "eng": "An Arbiter Estrellian switch axe harnessing collapsing starlight."
+      },
+      "final_details": {
+        "chS": "相传陨星坠湖的那一夜，\r\n湖面曾映出两道星光。\r\n如今另一道就藏在斧刃之中。",
+        "chT": "相傳隕星墜湖的那一夜，\r\n湖面曾映出兩道星光。\r\n如今另一道就藏在斧刃之中。",
+        "eng": "An Arbiter Estrellian switch axe harnessing collapsing starlight. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60120,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w08",
+      "model": "mhol\\arb\\w08\\main",
+      "pwl": {
+        "gmk_mot_no": 20
+      }
+    }
+  ]
+}

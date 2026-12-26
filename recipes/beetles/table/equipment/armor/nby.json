@@ -1,0 +1,1844 @@
+{
+  "equipments": [
+    {
+      "id": 60030,
+      "part": 0,
+      "sort_id": 60030,
+      "model_id": 60030,
+      "name": {
+        "chS": "银闪头盔・S",
+        "chT": "銀閃頭盔・S",
+        "eng": "Silverflash Helm S"
+      },
+      "details": {
+        "chS": "仿造电甲虫头部威武的蓄电角制作的\r\n头铠，召引雷电的能力令所有生物生\r\n畏。\r\n升至LV2需赤青票券一张。",
+        "chT": "仿造電甲蟲頭部威武的蓄電角製作的\r\n頭鎧，召引雷電的能力令所有生物生\r\n畏。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Blademaster armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          32,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\helm",
+        "female": "arc\\mhol\\nby\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\helm",
+        "female": "mhol\\nby\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60207,
+            1
+          ]
+        ]
+      },
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60030,
+      "part": 1,
+      "sort_id": 60030,
+      "model_id": 60030,
+      "name": {
+        "chS": "银闪铠甲・S",
+        "chT": "銀閃鎧甲・S",
+        "eng": "Silverflash Mail S"
+      },
+      "details": {
+        "chS": "使用电甲虫素材打造的铠甲，除了华\r\n丽的外表，异常坚固的防护能令猎人\r\n感到心安。\r\n升至LV2需赤青票券一张。",
+        "chT": "使用電甲蟲素材打造的鎧甲，除了华\r\n丽的外表，异常堅固的防護能令獵人\r\n感到心安。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Blademaster armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          94,
+          2
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\body",
+        "female": "arc\\mhol\\nby\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\body",
+        "female": "mhol\\nby\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60203,
+            2
+          ],
+          [
+            60208,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60030,
+      "part": 2,
+      "sort_id": 60030,
+      "model_id": 60030,
+      "name": {
+        "chS": "银闪腕甲・S",
+        "chT": "銀閃腕甲・S",
+        "eng": "Silverflash Vambraces S"
+      },
+      "details": {
+        "chS": "采用了电甲虫素材制作的腕甲，昆虫\r\n特有的角质对雷电的伤害有着特殊的\r\n免疫效果。\r\n升至LV2需赤青票券一张。",
+        "chT": "采用了電甲蟲素材製作的腕甲，昆蟲\r\n特有的角质对雷電的伤害有着特殊的\r\n免疫效果。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Blademaster armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          94,
+          2
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\arm",
+        "female": "arc\\mhol\\nby\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\arm",
+        "female": "mhol\\nby\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60204,
+            2
+          ],
+          [
+            60209,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60030,
+      "part": 3,
+      "sort_id": 60030,
+      "model_id": 60030,
+      "name": {
+        "chS": "银闪腰甲・S",
+        "chT": "銀閃腰甲・S",
+        "eng": "Silverflash Faulds S"
+      },
+      "details": {
+        "chS": "镶嵌了电甲虫薄翼的腰甲，跑动时与\r\n空气摩擦，会产生微弱的电流声。\r\n升至LV2需赤青票券一张。",
+        "chT": "镶嵌了電甲蟲薄翼的腰甲，跑动时與\r\n空气摩擦，会产生微弱的電流声。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Blademaster armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          35,
+          3
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\wst",
+        "female": "arc\\mhol\\nby\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\wst",
+        "female": "mhol\\nby\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60205,
+            2
+          ],
+          [
+            60207,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60030,
+      "part": 4,
+      "sort_id": 60030,
+      "model_id": 60030,
+      "name": {
+        "chS": "银闪腿甲・S",
+        "chT": "銀閃腿甲・S",
+        "eng": "Silverflash Greaves S"
+      },
+      "details": {
+        "chS": "使用电甲虫素材锻造的腿甲，仿造虫\r\n类生物的足部设计，似乎对着力面有\r\n一定的吸附作用。\r\n升至LV2需赤青票券一张。",
+        "chT": "使用電甲蟲素材鍛造的腿甲，仿造蟲\r\n类生物的足部设计，似乎对着力面有\r\n一定的吸附作用。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Blademaster armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          35,
+          3
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\leg",
+        "female": "arc\\mhol\\nby\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\leg",
+        "female": "mhol\\nby\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60208,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60031,
+      "part": 0,
+      "sort_id": 60031,
+      "model_id": 60031,
+      "name": {
+        "chS": "银闪战帽・S",
+        "chT": "銀閃戰帽・S",
+        "eng": "Silverflash Cap S"
+      },
+      "details": {
+        "chS": "远程防具。电甲虫尖角打造的战帽，\r\n近看能发现电能流动其中。\r\n升至LV2需赤青票券一张。",
+        "chT": "远程防具。電甲蟲尖角打造的戰帽，\r\n近看能发现電能流动其中。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Gunner armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          32,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\helm",
+        "female": "arc\\mhol\\nby\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\helm",
+        "female": "mhol\\nby\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60207,
+            1
+          ]
+        ]
+      },
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60031,
+      "part": 1,
+      "sort_id": 60031,
+      "model_id": 60031,
+      "name": {
+        "chS": "银闪护甲・S",
+        "chT": "銀閃護甲・S",
+        "eng": "Silverflash Vest S"
+      },
+      "details": {
+        "chS": "远程防具。电甲虫素材制作的护甲，\r\n轻轻触摸有一种麻酥感，似乎表面漂\r\n浮着电流。\r\n升至LV2需赤青票券一张。",
+        "chT": "远程防具。電甲蟲素材製作的護甲，\r\n輕輕触摸有一种麻酥感，似乎表面漂\r\n浮着電流。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Gunner armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          94,
+          2
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\body",
+        "female": "arc\\mhol\\nby\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\body",
+        "female": "mhol\\nby\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60203,
+            2
+          ],
+          [
+            60208,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60031,
+      "part": 2,
+      "sort_id": 60031,
+      "model_id": 60031,
+      "name": {
+        "chS": "银闪护手・S",
+        "chT": "銀閃護手・S",
+        "eng": "Silverflash Guards S"
+      },
+      "details": {
+        "chS": "远程防具。电甲虫素材锻造的护手，\r\n由于封印了电能，穿戴时有着不可思\r\n议的奇妙触感。\r\n升至LV2需赤青票券一张。",
+        "chT": "远程防具。電甲蟲素材鍛造的護手，\r\n由于封印了電能，穿戴时有着不可思\r\n议的奇妙触感。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Gunner armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          94,
+          2
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\arm",
+        "female": "arc\\mhol\\nby\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\arm",
+        "female": "mhol\\nby\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60204,
+            2
+          ],
+          [
+            60209,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60031,
+      "part": 3,
+      "sort_id": 60031,
+      "model_id": 60031,
+      "name": {
+        "chS": "银闪护腰・S",
+        "chT": "銀閃護腰・S",
+        "eng": "Silverflash Coat S"
+      },
+      "details": {
+        "chS": "远程防具。美貌度很高的裙甲，镶嵌\r\n了电甲虫透光的薄翼，穿上以后犹如\r\n精灵翩翩起舞。\r\n升至LV2需赤青票券一张。",
+        "chT": "远程防具。美貌度很高的裙甲，镶嵌\r\n了電甲蟲透光的薄翼，穿上以后犹如\r\n精靈翩翩起舞。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Gunner armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          67,
+          3
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\wst",
+        "female": "arc\\mhol\\nby\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\wst",
+        "female": "mhol\\nby\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60205,
+            2
+          ],
+          [
+            60207,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60031,
+      "part": 4,
+      "sort_id": 60031,
+      "model_id": 60031,
+      "name": {
+        "chS": "银闪护腿・S",
+        "chT": "銀閃護腿・S",
+        "eng": "Silverflash Leggings S"
+      },
+      "details": {
+        "chS": "远程防具。电甲虫甲壳与飞翼制作出\r\n的护腿，行走间轻盈的触感仿佛能够\r\n浮空。\r\n升至LV2需赤青票券一张。",
+        "chT": "远程防具。電甲蟲甲壳與飞翼製作出\r\n的護腿，行走间輕盈的触感仿佛能够\r\n浮空。\r\n升至LV2需赤青票券一張。",
+        "eng": "Lightenna Gunner armor woven with conductive azure plates. Upgrade to R with a Crimson & Azure Ticket."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          67,
+          3
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          115,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\leg",
+        "female": "arc\\mhol\\nby\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\leg",
+        "female": "mhol\\nby\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                2
+              ],
+              [
+                60206,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            2
+          ],
+          [
+            60201,
+            1
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60208,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60032,
+      "part": 0,
+      "sort_id": 60032,
+      "model_id": 60032,
+      "name": {
+        "chS": "银闪头盔・R",
+        "chT": "銀閃頭盔・R",
+        "eng": "Silverflash Helm R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Blademaster armor that channels electrostatic surges."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          32,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\helm",
+        "female": "arc\\mhol\\nby\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\helm",
+        "female": "mhol\\nby\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ]
+    },
+    {
+      "id": 60032,
+      "part": 1,
+      "sort_id": 60032,
+      "model_id": 60032,
+      "name": {
+        "chS": "银闪铠甲・R",
+        "chT": "銀閃鎧甲・R",
+        "eng": "Silverflash Mail R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Blademaster armor that channels electrostatic surges."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          83,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\body",
+        "female": "arc\\mhol\\nby\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\body",
+        "female": "mhol\\nby\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60032,
+      "part": 2,
+      "sort_id": 60032,
+      "model_id": 60032,
+      "name": {
+        "chS": "银闪腕甲・R",
+        "chT": "銀閃腕甲・R",
+        "eng": "Silverflash Vambraces R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Blademaster armor that channels electrostatic surges."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          83,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\arm",
+        "female": "arc\\mhol\\nby\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\arm",
+        "female": "mhol\\nby\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60032,
+      "part": 3,
+      "sort_id": 60032,
+      "model_id": 60032,
+      "name": {
+        "chS": "银闪腰甲・R",
+        "chT": "銀閃腰甲・R",
+        "eng": "Silverflash Faulds R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Blademaster armor that channels electrostatic surges."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          35,
+          5
+        ],
+        [
+          36,
+          5
+        ],
+        [
+          94,
+          5
+        ],
+        [
+          95,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\wst",
+        "female": "arc\\mhol\\nby\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\wst",
+        "female": "mhol\\nby\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60032,
+      "part": 4,
+      "sort_id": 60032,
+      "model_id": 60032,
+      "name": {
+        "chS": "银闪腿甲・R",
+        "chT": "銀閃腿甲・R",
+        "eng": "Silverflash Greaves R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Blademaster armor that channels electrostatic surges."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          35,
+          5
+        ],
+        [
+          36,
+          5
+        ],
+        [
+          94,
+          5
+        ],
+        [
+          95,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mk\\leg",
+        "female": "arc\\mhol\\nby\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\nby\\mk\\leg",
+        "female": "mhol\\nby\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60033,
+      "part": 0,
+      "sort_id": 60033,
+      "model_id": 60033,
+      "name": {
+        "chS": "银闪战帽・R",
+        "chT": "銀閃戰帽・R",
+        "eng": "Silverflash Cap R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Gunner armor that channels electrostatic surges."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          32,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\helm",
+        "female": "arc\\mhol\\nby\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\helm",
+        "female": "mhol\\nby\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ]
+    },
+    {
+      "id": 60033,
+      "part": 1,
+      "sort_id": 60033,
+      "model_id": 60033,
+      "name": {
+        "chS": "银闪护甲・R",
+        "chT": "銀閃護甲・R",
+        "eng": "Silverflash Vest R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Gunner armor that channels electrostatic surges."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          83,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\body",
+        "female": "arc\\mhol\\nby\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\body",
+        "female": "mhol\\nby\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60033,
+      "part": 2,
+      "sort_id": 60033,
+      "model_id": 60033,
+      "name": {
+        "chS": "银闪护手・R",
+        "chT": "銀閃護手・R",
+        "eng": "Silverflash Guards R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Gunner armor that channels electrostatic surges."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          94,
+          4
+        ],
+        [
+          83,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\arm",
+        "female": "arc\\mhol\\nby\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\arm",
+        "female": "mhol\\nby\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60033,
+      "part": 3,
+      "sort_id": 60033,
+      "model_id": 60033,
+      "name": {
+        "chS": "银闪护腰・R",
+        "chT": "銀閃護腰・R",
+        "eng": "Silverflash Coat R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Gunner armor that channels electrostatic surges."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          67,
+          5
+        ],
+        [
+          69,
+          5
+        ],
+        [
+          94,
+          5
+        ],
+        [
+          95,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\wst",
+        "female": "arc\\mhol\\nby\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\wst",
+        "female": "mhol\\nby\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60033,
+      "part": 4,
+      "sort_id": 60033,
+      "model_id": 60033,
+      "name": {
+        "chS": "银闪护腿・R",
+        "chT": "銀閃護腿・R",
+        "eng": "Silverflash Leggings R"
+      },
+      "details": {
+        "chS": "电甲虫・雷闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "電甲蟲・雷閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Lightenna R Gunner armor that channels electrostatic surges."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 17000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          67,
+          5
+        ],
+        [
+          69,
+          5
+        ],
+        [
+          94,
+          5
+        ],
+        [
+          95,
+          5
+        ],
+        [
+          115,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        6,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nby\\mg\\leg",
+        "female": "arc\\mhol\\nby\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\nby\\mg\\leg",
+        "female": "mhol\\nby\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    }
+  ]
+}

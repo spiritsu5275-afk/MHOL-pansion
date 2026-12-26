@@ -1,0 +1,124 @@
+{
+  "weapon": 12,
+  "equipments": [
+    {
+      "id": 55210,
+      "model_id": 316,
+      "sort_id": 55210,
+      "sound_request": 34,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 3,
+      "element2": 0,
+      "name": {
+        "chS": "鸣铃・波普【阳电】",
+        "chT": "鳴铃・波普【陽電】",
+        "eng": "Chime Bell Pop"
+      },
+      "final_name": {
+        "chS": "鸣铃・波普【阴电】",
+        "chT": "鳴铃・波普【陰電】",
+        "eng": "Chime Bell Pop EX"
+      },
+      "limit_name": {
+        "chS": "鸣铃・波普【阴电】",
+        "chT": "鳴铃・波普【陰電】",
+        "eng": "Chime Bell Pop EX"
+      },
+      "details": {
+        "chS": "以电甲虫甲壳锻造的狩猎笛。\r\n蓄电角为武器提供雷电之力。",
+        "chT": "以電甲蟲甲壳鍛造的狩獵笛。\r\n蓄電角为武器提供雷電之力。",
+        "eng": "A Lightenna hunting horn whose electric resonance rallies nearby allies."
+      },
+      "final_details": {
+        "chS": "用电甲虫的超极电角强化的狩猎笛。\r\n挥动时可听到雷鸣般的响声。",
+        "chT": "用電甲蟲的超極電角强化的狩獵笛。\r\n挥动时可听到雷鳴般的響声。",
+        "eng": "A Lightenna hunting horn whose electric resonance rallies nearby allies. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 23,
+          "sharpness_level": 10,
+          "music_type": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60206,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 119,
+          "sharpness_level": 10,
+          "music_type": 35,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            3
+          ],
+          [
+            60201,
+            2
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60205,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nby\\w12",
+      "model": "mhol\\nby\\w12\\main",
+      "pwl": {}
+    }
+  ]
+}

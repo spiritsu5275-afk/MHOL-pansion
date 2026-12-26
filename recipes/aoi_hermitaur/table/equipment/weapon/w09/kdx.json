@@ -1,0 +1,127 @@
+{
+  "weapon": 9,
+  "equipments": [
+    {
+      "id": 55306,
+      "sort_id": 55306,
+      "sound_request": 23,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 2,
+      "element2": 2,
+      "name": {
+        "chS": "枪筒【佐领】",
+        "chT": "槍筒【佐領】",
+        "eng": "Captain's Barrel"
+      },
+      "final_name": {
+        "chS": "枪筒【征夷】",
+        "chT": "槍筒【征夷】",
+        "eng": "Captain's Barrel EX"
+      },
+      "limit_name": {
+        "chS": "枪筒【征夷】",
+        "chT": "槍筒【征夷】",
+        "eng": "Captain's Barrel EX"
+      },
+      "details": {
+        "chS": "以葵盾蟹甲壳与晶爪锻造的铳枪。\r\n蕴含浑厚水流与坚固防壁。",
+        "chT": "以葵盾蟹甲殼與晶爪锻造的銃槍。\r\n蕴含浑厚水流與堅固防壁。",
+        "eng": "A Gonngenn Hermitaur gunlance reinforced with dense crystal armor."
+      },
+      "final_details": {
+        "chS": "以葵晶票券与葵结晶强化的铳枪。\r\n荧光结晶沿着刃脊闪耀。",
+        "chT": "以葵晶票券與葵结晶強化的銃槍。\r\n螢光结晶沿着刃脊闪耀。",
+        "eng": "A Gonngenn Hermitaur gunlance reinforced with dense crystal armor. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 36,
+          "sharpness_type": 84,
+          "sharpness_level": 10,
+          "shoot_level": 4,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60307,
+                2
+              ]
+            ]
+          },
+          "defense": 30,
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 44,
+          "sharpness_type": 119,
+          "sharpness_level": 10,
+          "shoot_level": 4,
+          "defense": 40,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            3
+          ],
+          [
+            60301,
+            3
+          ],
+          [
+            60305,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\kdx\\w09",
+      "model": "mhol\\kdx\\w09\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\kdx\\w09\\sub",
+      "model_id": 322
+    }
+  ]
+}

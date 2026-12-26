@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "id": 60200,
+      "sort_id": 60200,
+      "name": {
+        "chS": "电甲虫的重壳",
+        "chT": "電甲蟲的重殼",
+        "eng": "Lightenna Cortex"
+      },
+      "description": {
+        "chS": "电甲虫的坚硬外壳，表面的流线型构\r\n造减小了空气的阻力。",
+        "chT": "電甲蟲的堅硬外殼，表面的流線型構\r\n造減小了空氣的阻力。",
+        "eng": "Thick conductive carapace of a Lightenna. Stores immense electrostatic charge."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60201,
+      "sort_id": 60201,
+      "name": {
+        "chS": "电甲虫的斩羽",
+        "chT": "電甲蟲的斬羽",
+        "eng": "Lightenna Razorwing"
+      },
+      "description": {
+        "chS": "电甲虫用来飞行的部分，因为便于加\r\n工，用途十分广泛。",
+        "chT": "電甲蟲用來飛行的部分，因為便于加\r\n工，用途十分廣泛。",
+        "eng": "Serrated chitin wing from a Lightenna. Slices through air with a crackling hum."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 5,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60202,
+      "sort_id": 60202,
+      "name": {
+        "chS": "极电浓汁",
+        "chT": "極電濃汁",
+        "eng": "Voltaic Nectar"
+      },
+      "description": {
+        "chS": "电甲虫体内的特殊液体，与空气摩擦\r\n后会产生静电。",
+        "chT": "電甲蟲體內的特殊液體，與空氣摩擦\r\n後会產生靜電。",
+        "eng": "Highly charged fluid secreted by a Lightenna. Sparks violently on impact."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60203,
+      "sort_id": 60203,
+      "name": {
+        "chS": "电甲虫的重颚",
+        "chT": "電甲蟲的重顎",
+        "eng": "Lightenna Heavy Jaw"
+      },
+      "description": {
+        "chS": "电甲虫的口器，结实的构造可以轻易\r\n咬碎石块。",
+        "chT": "電甲蟲的口器，结实的構造可以輕易\r\n咬碎石块。",
+        "eng": "Crushing mandible of a Lightenna, capable of clamping prey in a lightning vise."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60204,
+      "sort_id": 60204,
+      "name": {
+        "chS": "电甲虫的刚尾须",
+        "chT": "電甲蟲的剛尾鬚",
+        "eng": "Lightenna Lash"
+      },
+      "description": {
+        "chS": "电甲虫的尾部，飞行时可以保持身体\r\n平衡。",
+        "chT": "電甲蟲的尾部，飛行時可以保持身體\r\n平衡。",
+        "eng": "Bristled tail-whip of a Lightenna used to discharge arcing bolts."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60205,
+      "sort_id": 60205,
+      "name": {
+        "chS": "电甲虫的刚角",
+        "chT": "電甲蟲的剛角",
+        "eng": "Lightenna Hardhorn"
+      },
+      "description": {
+        "chS": "电甲虫头部突击的长尖角，具有良好\r\n的绝缘性能。",
+        "chT": "電甲蟲頭部突擊的長尖角，具有良好\r\n的絕緣性能。",
+        "eng": "Dense forked horn of a Lightenna. Acts as a natural lightning rod."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60206,
+      "sort_id": 60206,
+      "name": {
+        "chS": "电甲虫的超极电角",
+        "chT": "電甲蟲的超極電角",
+        "eng": "Lightenna Thunderhorn"
+      },
+      "description": {
+        "chS": "电甲虫头部长出的短角，可以分泌特\r\n殊的精华液。",
+        "chT": "電甲蟲頭部長出的短角，可以分泌特\r\n殊的精华液。",
+        "eng": "Overcharged apical horn of a Lightenna. Emits a blinding blue arc."
+      },
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 5,
+      "sell_price": 6500,
+      "buy_price": 40000
+    },
+    {
+      "id": 60207,
+      "sort_id": 60207,
+      "name": {
+        "chS": "电甲虫的甲壳素",
+        "chT": "電甲蟲的甲殼素",
+        "eng": "Lightenna Chitin"
+      },
+      "description": {
+        "chS": "构成电甲虫外壳的基础元素，提取出\r\n来可作为装备的上好萃取剂。",
+        "chT": "構成電甲蟲外殼的基础元素，提取出\r\n來可作為装备的上好萃取剂。",
+        "eng": "Refined biopolymer extracted from Lightenna shells. Prized for high-voltage gear."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60208,
+      "sort_id": 60208,
+      "name": {
+        "chS": "电甲虫的刃壳",
+        "chT": "電甲蟲的刃殼",
+        "eng": "Lightenna Bladecarapace"
+      },
+      "description": {
+        "chS": "电甲虫外壳上的利刃，这种利刃和普\r\n通怪物的利刃不一样，不像武器那样\r\n坚硬。",
+        "chT": "電甲蟲外殼上的利刃，這種利刃和普\r\n通怪物的利刃不一样，不像武器那样\r\n堅硬。",
+        "eng": "Razor-edged dorsal plate from a Lightenna."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60209,
+      "sort_id": 60209,
+      "name": {
+        "chS": "电甲虫的雷针",
+        "chT": "電甲蟲的雷針",
+        "eng": "Lightenna Voltneedle"
+      },
+      "description": {
+        "chS": "既能绝缘又附带电属性的神奇器官，\r\n经过猎人的加工这种器官可以由猎人\r\n控制。",
+        "chT": "既能絕緣又附带電属性的神奇器官，\r\n經过獵人的加工這種器官可以由獵人\r\n控製。",
+        "eng": "Needle-like barb from a Lightenna that conducts positive electrical charges."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 5,
+      "sell_price": 2400,
+      "buy_price": 40000
+    }
+  ]
+}

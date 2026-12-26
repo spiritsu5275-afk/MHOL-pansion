@@ -1,0 +1,103 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55100,
+      "sort_id": 55100,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "惑星大剑=裂破",
+        "chT": "惑星大劍=裂破",
+        "eng": "Planetary Cleaver"
+      },
+      "final_name": {
+        "chS": "惑星大剑=陨毁",
+        "chT": "惑星大劍=隕毁",
+        "eng": "Planetary Cleaver EX"
+      },
+      "limit_name": {
+        "chS": "惑星大剑=陨毁",
+        "chT": "惑星大劍=隕毁",
+        "eng": "Planetary Cleaver EX"
+      },
+      "details": {
+        "chS": "以星龙素材打造的大剑。\r\n星羽蝶的微光沿着纹路流动。",
+        "chT": "以星龍素材打造的大劍。\r\n星羽蝶的微光沿着纹路流动。",
+        "eng": "A greatsword forged from Estrellian plates. Radiates steady starlight."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的星龙大剑。\r\n光芒如群星汇聚。",
+        "chT": "以乾元玉强化的星龍大劍。\r\n光芒如群星汇聚。",
+        "eng": "A greatsword forged from Estrellian plates. Radiates steady starlight. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 290,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 23,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                2
+              ],
+              [
+                60104,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 10,
+          "slots": 2,
+          "element_value": 25,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            3
+          ],
+          [
+            60104,
+            2
+          ],
+          [
+            60102,
+            1
+          ],
+          [
+            60100,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\est\\w00",
+      "model": "mhol\\est\\w00\\main",
+      "pwl": {}
+    }
+  ]
+}

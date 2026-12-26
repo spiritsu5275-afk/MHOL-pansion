@@ -1,0 +1,103 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55122,
+      "sort_id": 55122,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "惑星大剑=余烬",
+        "chT": "惑星大劍=余燼",
+        "eng": "Planetary Ember"
+      },
+      "final_name": {
+        "chS": "惑星大剑=涅槃",
+        "chT": "惑星大劍=涅槃",
+        "eng": "Planetary Ember EX"
+      },
+      "limit_name": {
+        "chS": "惑星大剑=涅槃",
+        "chT": "惑星大劍=涅槃",
+        "eng": "Planetary Ember EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的大剑。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的大劍。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "A Calamity Estrellian greatsword smoldering with ominous crimson fire."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙大剑。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍大劍。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian greatsword smoldering with ominous crimson fire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 27,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 29,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60128,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w00",
+      "model": "mhol\\cal\\w00\\main",
+      "pwl": {}
+    }
+  ]
+}

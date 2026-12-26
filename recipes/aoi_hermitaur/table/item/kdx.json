@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "id": 60300,
+      "sort_id": 60300,
+      "name": {
+        "chS": "盾蟹的青爪",
+        "chT": "盾蟹的青爪",
+        "eng": "Gonngenn Blue Claw"
+      },
+      "description": {
+        "chS": "巨大的葵盾蟹之爪，能够轻易的击碎\r\n岩石。",
+        "chT": "巨大的葵盾蟹之爪，能够輕易的擊碎\r\n岩石。",
+        "eng": "Azure pincer of a Gonngenn Hermitaur, hardened by crystal deposits."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 3,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60301,
+      "sort_id": 60301,
+      "name": {
+        "chS": "盾蟹的黑壳",
+        "chT": "盾蟹的黑殼",
+        "eng": "Gonngenn Black Shell"
+      },
+      "description": {
+        "chS": "巨大的葵盾蟹甲壳，非常的轻，很容\r\n易进行加工。",
+        "chT": "巨大的葵盾蟹甲殼，非常的輕，很容\r\n易进行加工。",
+        "eng": "Jet-black carapace from a Gonngenn Hermitaur."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 92,
+      "icon_color": 10,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60302,
+      "sort_id": 60302,
+      "name": {
+        "chS": "盾蟹的漆黑脚",
+        "chT": "盾蟹的漆黑脚",
+        "eng": "Gonngenn Ebony Leg"
+      },
+      "description": {
+        "chS": "能够支撑葵盾蟹庞大身躯的坚硬之脚\r\n。",
+        "chT": "能够支撑葵盾蟹庞大身躯的堅硬之脚\r\n。",
+        "eng": "Sturdy dark leg of a Gonngenn Hermitaur built for subterranean charges."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 92,
+      "icon_color": 10,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60303,
+      "sort_id": 60303,
+      "name": {
+        "chS": "盾蟹的黑胸甲",
+        "chT": "盾蟹的黑胸甲",
+        "eng": "Gonngenn Carapace"
+      },
+      "description": {
+        "chS": "葵盾蟹胸部黑色的甲壳，硬度极高。",
+        "chT": "葵盾蟹胸部黑色的甲殼，硬度極高。",
+        "eng": "Reinforced chest carapace of a Gonngenn Hermitaur."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 10,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60304,
+      "sort_id": 60304,
+      "name": {
+        "chS": "盾蟹的黑铠壳",
+        "chT": "盾蟹的黑鎧殼",
+        "eng": "Gonngenn Cortex"
+      },
+      "description": {
+        "chS": "葵盾蟹体表最为坚硬的一块甲壳，是\r\n所有武器匠人梦寐以求的素材。",
+        "chT": "葵盾蟹體表最為堅硬的一块甲殼，是\r\n所有武器匠人梦寐以求的素材。",
+        "eng": "G-rank armored shell of a Gonngenn Hermitaur, glinting with golden veins."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 10,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60305,
+      "sort_id": 60305,
+      "name": {
+        "chS": "盾蟹的重颚",
+        "chT": "盾蟹的重顎",
+        "eng": "Gonngenn Heavy Jaw"
+      },
+      "description": {
+        "chS": "葵盾蟹的坚实的大颚，在已知的甲壳\r\n种中拥有数一数二的咬合力。",
+        "chT": "葵盾蟹的堅实的大顎，在已知的甲殼\r\n種中拥有数一数二的咬合力。",
+        "eng": "Dense pincer-jaw of a Gonngenn Hermitaur."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 10,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60306,
+      "sort_id": 60306,
+      "name": {
+        "chS": "坚固的白银之角",
+        "chT": "堅固的白銀之角",
+        "eng": "Sturdy Silver Horn"
+      },
+      "description": {
+        "chS": "白一角龙的尖角，银白色的角即便不\r\n是猎人也很想会得到。",
+        "chT": "白一角龍的尖角，銀白色的角即便不\r\n是獵人也很想会得到。",
+        "eng": "Silver-hued trophy horn from a Gonngenn Hermitaur's borrowed skull."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 0,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60307,
+      "sort_id": 60307,
+      "name": {
+        "chS": "盾蟹的晶爪",
+        "chT": "盾蟹的晶爪",
+        "eng": "Gonngenn Crystal Claw"
+      },
+      "description": {
+        "chS": "在某些不知名的原因下，爪子与葵结\r\n晶完美的融合成了一体，成为了葵盾\r\n蟹强力的武器。",
+        "chT": "在某些不知名的原因下，爪子與葵结\r\n晶完美的融合成了一體，成為了葵盾\r\n蟹強力的武器。",
+        "eng": "Crystalline pincer of a Gonngenn Hermitaur that bursts with volatile shards."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 4,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60308,
+      "sort_id": 60308,
+      "name": {
+        "chS": "葵结晶",
+        "chT": "葵结晶",
+        "eng": "Gonngenn Crystal"
+      },
+      "description": {
+        "chS": "从葵盾蟹爪上剥离下的结晶，受到强\r\n烈冲击就会产生爆炸，加工时需要非\r\n常小心。",
+        "chT": "从葵盾蟹爪上剥离下的结晶，受到強\r\n烈冲擊就会產生爆炸，加工時需要非\r\n常小心。",
+        "eng": "Luminous golden-blue crystal grown on a Gonngenn Hermitaur's shell."
+      },
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 9,
+      "icon_color": 4,
+      "sell_price": 6500,
+      "buy_price": 40000
+    },
+    {
+      "id": 60309,
+      "sort_id": 60309,
+      "name": {
+        "chS": "极品黑珍珠",
+        "chT": "極品黑珍珠",
+        "eng": "Fine Black Pearl"
+      },
+      "description": {
+        "chS": "从葵盾蟹壳中取出的最高级黑色珍珠\r\n，拥有一定的价值，也可以做为素材\r\n使用。",
+        "chT": "从葵盾蟹殼中取出的最高級黑色珍珠\r\n，拥有一定的价值，也可以做為素材\r\n使用。",
+        "eng": "Lustrous obsidian pearl formed deep inside a Gonngenn Hermitaur."
+      },
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 12,
+      "icon_color": 10,
+      "sell_price": 6500,
+      "buy_price": 40000
+    },
+    {
+      "id": 60310,
+      "sort_id": 60310,
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 36,
+      "icon_color": 4,
+      "sell_price": 10000,
+      "buy_price": 100000,
+      "name": {
+        "chS": "葵晶票券",
+        "chT": "葵晶票券",
+        "eng": "Gonngenn Crystal Ticket"
+      },
+      "description": {
+        "chS": "在熔岩岛完成超特殊许可\r\n「金晶迸裂的葵盾」的证明。",
+        "chT": "在熔岩島完成超特殊許可\r\n「金晶迸裂的葵盾」的證明。",
+        "eng": "Proof of conquering the EX Gonngenn Hermitaur. Unlocks ultimate Iwato/Yokage S gear."
+      }
+    }
+  ]
+}

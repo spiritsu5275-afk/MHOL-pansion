@@ -1,0 +1,105 @@
+{
+  "weapon": 8,
+  "equipments": [
+    {
+      "id": 55128,
+      "sort_id": 55128,
+      "sound_request": 31,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "星之键刃【三列】",
+        "chT": "星之鍵刃【三列】",
+        "eng": "Star Keyblade Tri"
+      },
+      "final_name": {
+        "chS": "星之键刃【月牙】",
+        "chT": "星之鍵刃【月牙】",
+        "eng": "Star Keyblade Tri EX"
+      },
+      "limit_name": {
+        "chS": "星之键刃【月牙】",
+        "chT": "星之鍵刃【月牙】",
+        "eng": "Star Keyblade Tri EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的斩斧。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的斩斧。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "A Calamity Estrellian switch axe roaring with volatile starfire."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙斩斧。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍斩斧。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian switch axe roaring with volatile starfire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 22,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 24,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60134,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w08",
+      "model": "mhol\\cal\\w08\\main",
+      "pwl": {
+        "gmk_mot_no": 20
+      }
+    }
+  ]
+}

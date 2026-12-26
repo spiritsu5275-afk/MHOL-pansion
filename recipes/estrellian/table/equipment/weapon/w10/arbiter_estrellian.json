@@ -1,0 +1,146 @@
+{
+  "weapon": 10,
+  "equipments": [
+    {
+      "id": 55119,
+      "sort_id": 55119,
+      "sound_request": 23,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "煌之轨=逆转",
+        "chT": "煌之轨=逆转",
+        "eng": "Radiant Orbit Reversal"
+      },
+      "final_name": {
+        "chS": "煌之轨=斜转",
+        "chT": "煌之轨=斜转",
+        "eng": "Radiant Orbit Reversal EX"
+      },
+      "limit_name": {
+        "chS": "煌之轨=斜转",
+        "chT": "煌之轨=斜转",
+        "eng": "Radiant Orbit Reversal EX"
+      },
+      "details": {
+        "chS": "使用灭星龙素材制作而成的弓。\r\n箭已离弦，四散的火花却沿着\r\n箭的轨迹一路飞回弓梢。",
+        "chT": "使用滅星龍素材制作而成的弓。\r\n箭已離弦，四散的火花卻沿著\r\n箭的軌跡一路飛回弓梢。",
+        "eng": "An Arbiter Estrellian bow that bends arrows along lethal starlit arcs."
+      },
+      "final_details": {
+        "chS": "用灭星龙的刚角强化的弓。\r\n斜指夜空，轻轻一放，\r\n满天星火便随这一箭落下。",
+        "chT": "用滅星龍的剛角強化的弓。\r\n斜指夜空，輕輕一放，\r\n滿天星火便隨這一箭落下。",
+        "eng": "An Arbiter Estrellian bow that bends arrows along lethal starlit arcs. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 350,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "arc_shot": 1,
+          "charge_levels": 4,
+          "charge_shots": [
+            4,
+            5,
+            5,
+            20
+          ],
+          "coatings": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0
+        },
+        {
+          "attack": 380,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "arc_shot": 1,
+          "charge_levels": 4,
+          "charge_shots": [
+            4,
+            5,
+            5,
+            20
+          ],
+          "coatings": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "defense": 0
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60117,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w10",
+      "model": "mhol\\arb\\w10\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\arb\\w10\\sub"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55300,
+      "sort_id": 55300,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 2,
+      "element2": 0,
+      "name": {
+        "chS": "欣厌之境",
+        "chT": "欣厭之境",
+        "eng": "Realm of Contempt"
+      },
+      "final_name": {
+        "chS": "厌离欣愿之境",
+        "chT": "厭离欣愿之境",
+        "eng": "Realm of Contempt EX"
+      },
+      "limit_name": {
+        "chS": "厌离欣愿之境",
+        "chT": "厭离欣愿之境",
+        "eng": "Realm of Contempt EX"
+      },
+      "details": {
+        "chS": "以葵盾蟹甲壳与晶爪锻造的大剑。\r\n蕴含浑厚水流与坚固防壁。",
+        "chT": "以葵盾蟹甲殼與晶爪锻造的大劍。\r\n蕴含浑厚水流與堅固防壁。",
+        "eng": "A Gonngenn Hermitaur greatsword inlaid with razor-hard azure crystal."
+      },
+      "final_details": {
+        "chS": "以葵晶票券与葵结晶强化的大剑。\r\n荧光结晶沿着刃脊闪耀。",
+        "chT": "以葵晶票券與葵结晶強化的大劍。\r\n螢光结晶沿着刃脊闪耀。",
+        "eng": "A Gonngenn Hermitaur greatsword inlaid with razor-hard azure crystal. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 38,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60307,
+                2
+              ]
+            ]
+          },
+          "defense": 25,
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 46,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "defense": 35,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            3
+          ],
+          [
+            60301,
+            3
+          ],
+          [
+            60305,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\kdx\\w00",
+      "model": "mhol\\kdx\\w00\\main",
+      "pwl": {},
+      "model_id": 322
+    }
+  ]
+}

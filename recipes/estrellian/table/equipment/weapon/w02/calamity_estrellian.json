@@ -1,0 +1,103 @@
+{
+  "weapon": 2,
+  "equipments": [
+    {
+      "id": 55124,
+      "sort_id": 55124,
+      "sound_request": 56,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "先锋兜锤·月蚀",
+        "chT": "先鋒兜錘·月蚀",
+        "eng": "Eclipse Starhammer"
+      },
+      "final_name": {
+        "chS": "先锋兜锤·月寂",
+        "chT": "先鋒兜錘·月寂",
+        "eng": "Eclipse Starhammer EX"
+      },
+      "limit_name": {
+        "chS": "先锋兜锤·月寂",
+        "chT": "先鋒兜錘·月寂",
+        "eng": "Eclipse Starhammer EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的锤。妖光在苍白的\r\n甲壳间流动。",
+        "chT": "禍星龍素材鑄成的錘。妖光在苍白的\r\n甲殼间流动。",
+        "eng": "A Calamity Estrellian hammer shaped like a darkened celestial orb."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙锤。寒光映出\r\n星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍錘。寒光映出\r\n星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian hammer shaped like a darkened celestial orb. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 24,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 29,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60127,
+            2
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w02",
+      "model": "mhol\\cal\\w02\\main",
+      "pwl": {}
+    }
+  ]
+}

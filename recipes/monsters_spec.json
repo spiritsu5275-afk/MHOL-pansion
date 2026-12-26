@@ -1,0 +1,448 @@
+{
+  "schema": "mhol-pansion-monsters-spec-v1",
+  "zero_asset_distribution": true,
+  "monsters": [
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_00",
+      "species_id": 113,
+      "chr_path": "objects/characters/monster/em013/em013.chr",
+      "mtl_path": "objects/characters/monster/em013/em013.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_00.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em013.png",
+        "objects/characters/monster/em013/icon.png"
+      ],
+      "route_template_enemy": "em071_00",
+      "scale": 1.15,
+      "base_hp": 5000,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60106,
+          1,
+          100
+        ],
+        [
+          60100,
+          1,
+          48
+        ],
+        [
+          60101,
+          1,
+          19
+        ],
+        [
+          60102,
+          1,
+          15
+        ],
+        [
+          60103,
+          1,
+          10
+        ],
+        [
+          60104,
+          1,
+          4
+        ],
+        [
+          60109,
+          1,
+          2
+        ],
+        [
+          60110,
+          1,
+          1
+        ],
+        [
+          60111,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_01",
+      "species_id": 369,
+      "chr_path": "objects/characters/monster/em013/em013_fly.chr",
+      "mtl_path": "objects/characters/monster/em013/em013_fly.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_01.tex",
+      "icon_ol_candidates": [],
+      "route_template_enemy": "em071_00",
+      "scale": 1.0,
+      "base_hp": 100,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60105,
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_02",
+      "species_id": 625,
+      "chr_path": "objects/characters/monster/em013_u01/em013_u01.chr",
+      "mtl_path": "objects/characters/monster/em013_u01/em013_u01.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_02.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em013_u01.png"
+      ],
+      "route_template_enemy": "em071_00",
+      "scale": 1.2,
+      "base_hp": 6200,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60121,
+          1,
+          7
+        ],
+        [
+          60118,
+          1,
+          93
+        ],
+        [
+          60112,
+          1,
+          44
+        ],
+        [
+          60113,
+          1,
+          19
+        ],
+        [
+          60114,
+          1,
+          15
+        ],
+        [
+          60115,
+          1,
+          10
+        ],
+        [
+          60116,
+          1,
+          8
+        ],
+        [
+          60122,
+          1,
+          2
+        ],
+        [
+          60123,
+          1,
+          1
+        ],
+        [
+          60124,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_03",
+      "species_id": 881,
+      "chr_path": "objects/characters/monster/em013_u01/em013_u01_fly.chr",
+      "mtl_path": "objects/characters/monster/em013_u01/em013_u01_fly.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_03.tex",
+      "icon_ol_candidates": [],
+      "route_template_enemy": "em071_00",
+      "scale": 1.0,
+      "base_hp": 100,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60117,
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_04",
+      "species_id": 1137,
+      "chr_path": "objects/characters/monster/em013_u02/em013_u02.chr",
+      "mtl_path": "objects/characters/monster/em013_u02/em013_u02.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_04.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em013_u02.png"
+      ],
+      "route_template_enemy": "em071_00",
+      "scale": 1.18,
+      "base_hp": 5800,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60132,
+          1,
+          100
+        ],
+        [
+          60126,
+          1,
+          48
+        ],
+        [
+          60127,
+          1,
+          19
+        ],
+        [
+          60128,
+          1,
+          15
+        ],
+        [
+          60129,
+          1,
+          10
+        ],
+        [
+          60130,
+          1,
+          4
+        ],
+        [
+          60135,
+          1,
+          2
+        ],
+        [
+          60136,
+          1,
+          1
+        ],
+        [
+          60137,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "module": "mhol-estrellian",
+      "stem": "em113_05",
+      "species_id": 1393,
+      "chr_path": "objects/characters/monster/em013_u02/em013_u02_fly.chr",
+      "mtl_path": "objects/characters/monster/em013_u02/em013_u02_fly.mtl",
+      "caf_dir": "animations/monster/em013/",
+      "icon_key": "GUI/mhol/species/em113_05.tex",
+      "icon_ol_candidates": [],
+      "route_template_enemy": "em071_00",
+      "scale": 1.0,
+      "base_hp": 100,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60131,
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "module": "mhol-beetles",
+      "stem": "em149_00",
+      "species_id": 149,
+      "chr_path": "objects/characters/monster/em049/em049.chr",
+      "mtl_path": "objects/characters/monster/em049/em049.mtl",
+      "caf_dir": "animations/monster/em049/",
+      "icon_key": "GUI/mhol/species/em149_00.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em049.png"
+      ],
+      "route_template_enemy": "em076_00",
+      "scale": 1.25,
+      "base_hp": 4850,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60200,
+          1,
+          27
+        ],
+        [
+          60201,
+          1,
+          17
+        ],
+        [
+          60202,
+          1,
+          12
+        ],
+        [
+          60203,
+          1,
+          12
+        ],
+        [
+          60204,
+          1,
+          12
+        ],
+        [
+          60207,
+          1,
+          9
+        ],
+        [
+          60208,
+          1,
+          7
+        ],
+        [
+          60209,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "module": "mhol-beetles",
+      "stem": "em149_01",
+      "species_id": 405,
+      "chr_path": "objects/characters/monster/em049_u01/em049_u01.chr",
+      "mtl_path": "objects/characters/monster/em049_u01/em049_u01.mtl",
+      "caf_dir": "animations/monster/em049/",
+      "icon_key": "GUI/mhol/species/em149_01.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em049_u01.png"
+      ],
+      "route_template_enemy": "em007_00",
+      "scale": 1.25,
+      "base_hp": 5850,
+      "texture_style": "standard",
+      "hagi_carves": [
+        [
+          60210,
+          1,
+          27
+        ],
+        [
+          60211,
+          1,
+          17
+        ],
+        [
+          60212,
+          1,
+          12
+        ],
+        [
+          60213,
+          1,
+          12
+        ],
+        [
+          60214,
+          1,
+          12
+        ],
+        [
+          60217,
+          1,
+          9
+        ],
+        [
+          60218,
+          1,
+          7
+        ],
+        [
+          60219,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "module": "mhol-aoi-hermitaur",
+      "stem": "em151_02",
+      "species_id": 663,
+      "chr_path": "objects/characters/monster/em051/em051.chr",
+      "mtl_path": "objects/characters/monster/em051/em051.mtl",
+      "caf_dir": "animations/monster/em051/",
+      "icon_key": "GUI/mhol/species/em151_02.tex",
+      "icon_ol_candidates": [
+        "ui/icon/monster/em051.png"
+      ],
+      "route_template_enemy": "em019_00",
+      "scale": 1.0,
+      "base_hp": 6400,
+      "texture_style": "gold_crystal",
+      "hagi_carves": [
+        [
+          60300,
+          1,
+          18
+        ],
+        [
+          60301,
+          1,
+          15
+        ],
+        [
+          60302,
+          1,
+          12
+        ],
+        [
+          60303,
+          1,
+          12
+        ],
+        [
+          60304,
+          1,
+          10
+        ],
+        [
+          60305,
+          1,
+          10
+        ],
+        [
+          60306,
+          1,
+          8
+        ],
+        [
+          60307,
+          1,
+          7
+        ],
+        [
+          60308,
+          1,
+          4
+        ],
+        [
+          60309,
+          1,
+          4
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55200,
+      "model_id": 316,
+      "sort_id": 55200,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 3,
+      "element2": 0,
+      "name": {
+        "chS": "圣艾尔摩剑刃【阳电】",
+        "chT": "圣艾尔摩劍刃【陽電】",
+        "eng": "St. Elmo Greatsword"
+      },
+      "final_name": {
+        "chS": "圣艾尔摩剑刃【阴电】",
+        "chT": "圣艾尔摩劍刃【陰電】",
+        "eng": "St. Elmo Greatsword EX"
+      },
+      "limit_name": {
+        "chS": "圣艾尔摩剑刃【阴电】",
+        "chT": "圣艾尔摩劍刃【陰電】",
+        "eng": "St. Elmo Greatsword EX"
+      },
+      "details": {
+        "chS": "以电甲虫甲壳锻造的大剑。\r\n蓄电角为武器提供雷电之力。",
+        "chT": "以電甲蟲甲壳鍛造的大劍。\r\n蓄電角为武器提供雷電之力。",
+        "eng": "A Lightenna greatsword humming with positive electrostatic current."
+      },
+      "final_details": {
+        "chS": "用电甲虫的超极电角强化的大剑。\r\n挥动时可听到雷鸣般的响声。",
+        "chT": "用電甲蟲的超極電角强化的大劍。\r\n挥动时可听到雷鳴般的響声。",
+        "eng": "A Lightenna greatsword humming with positive electrostatic current. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60206,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            3
+          ],
+          [
+            60201,
+            2
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60205,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nby\\w00",
+      "model": "mhol\\nby\\w00\\main",
+      "pwl": {}
+    }
+  ]
+}

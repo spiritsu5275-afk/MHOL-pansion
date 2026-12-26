@@ -1,0 +1,147 @@
+{
+  "weapon": 10,
+  "equipments": [
+    {
+      "id": 55307,
+      "sort_id": 55307,
+      "sound_request": 23,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 2,
+      "element2": 0,
+      "name": {
+        "chS": "海道第一",
+        "chT": "海道第一",
+        "eng": "Tokaido's Finest"
+      },
+      "final_name": {
+        "chS": "海道第一·南国无双",
+        "chT": "海道第一·南國無雙",
+        "eng": "Tokaido's Finest EX"
+      },
+      "limit_name": {
+        "chS": "海道第一·南国无双",
+        "chT": "海道第一·南國無雙",
+        "eng": "Tokaido's Finest EX"
+      },
+      "details": {
+        "chS": "以葵盾蟹甲壳与晶爪锻造的弓。\r\n蕴含浑厚水流与坚固防壁。",
+        "chT": "以葵盾蟹甲殼與晶爪锻造的弓。\r\n蕴含浑厚水流與堅固防壁。",
+        "eng": "A Gonngenn Hermitaur bow famed for its swift, piercing water arrows."
+      },
+      "final_details": {
+        "chS": "以葵晶票券与葵结晶强化的弓。\r\n荧光结晶沿着刃脊闪耀。",
+        "chT": "以葵晶票券與葵结晶強化的弓。\r\n螢光结晶沿着刃脊闪耀。",
+        "eng": "A Gonngenn Hermitaur bow famed for its swift, piercing water arrows. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 320,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 34,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            3,
+            7,
+            9,
+            5
+          ],
+          "coatings": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60307,
+                2
+              ]
+            ]
+          },
+          "defense": 20
+        },
+        {
+          "attack": 340,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 42,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            3,
+            7,
+            9,
+            5
+          ],
+          "coatings": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "defense": 30
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            3
+          ],
+          [
+            60301,
+            3
+          ],
+          [
+            60306,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\kdx\\w10",
+      "model": "mhol\\kdx\\w10\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\kdx\\w10\\sub",
+      "model_id": 322
+    }
+  ]
+}

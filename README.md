@@ -1,0 +1,179 @@
+# MHOL-pansion (Chapter 1 — v1.2)
+
+> **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
+
+[![Release](https://img.shields.io/github/v/release/spiritsu5275-afk/MHOL-pansion?label=Latest%20Release)](https://github.com/spiritsu5275-afk/MHOL-pansion/releases)
+[![MHGU-DE Coexistence](https://img.shields.io/badge/MHGU--DE-v6.0.0%2B%20Compatible-brightgreen)](#coexistence-with-mhgu-definitive-edition-de)
+[![Multiplayer](https://img.shields.io/badge/Multiplayer-Full%20Co--op%20Sync-blue)](#included-content-chapter-1)
+[![Zero-Asset](https://img.shields.io/badge/Distribution-Zero%20Copyrighted%20Assets-informational)](#zero-copyrighted-asset-policy)
+
+[English Installation Guide (this page)](#installation-guide) · [简体中文说明 (README_CN.md)](README_CN.md) · [Global ID Charter](registry/ids.toml)
+
+---
+
+## Highlights
+- **One-Click Native Windows GUI Installer** (`mhol-pansion-installer.exe`) — **no manual SDK setup, no Python, no Rust, no command line required** for English players!
+- **Automatic `0-mhgu-sdk` Setup (EN Standalone Mode)** — automatically deploys the bundled MIT-licensed `0-mhgu-sdk` runtime if missing, checks **MHGU Definitive Edition** compatibility, and writes a clean `load_order.txt` without breaking your other mods.
+- **100% Identical EN & CN Binaries** — English and Chinese players share the exact same `.nro` plugins, global IDs, save compatibility, and cross-region online multiplayer (`MRS1` netcode).
+- **Zero-Conflict Coexistence** — verified side-by-side against **MHGU Definitive Edition (v6.0.0+)**, **Frontier**, **MH4G**, **MHXR**, and utility mods (**0 ID conflicts**).
+- **Pure-Rust Zero-Cache Synthesis** — synthesizes custom stage `m80` (Dunes Night) and all 9 Chapter 1 quests (`q16000101–q16000302`) directly from your local MHGU `romfs`, and converts CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` assets directly from your local MHOL 2.0 client.
+- **PC HD & Mobile/Switch Lite Profiles** — switch between full **2048px HD** textures and **512px Lite** textures for low-VRAM devices, with incremental caching for instant plugin updates.
+
+---
+
+## Included Content (Chapter 1)
+
+| Module | Monsters Included | Custom Stage | Quests (IDs) | Gear & Materials | Co-op Sync |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **`mhol-estrellian`** | **Estrellian**, **Calamity Estrellian**, **Arbiter Estrellian** *(+ 3 butterfly forms)* | **`m80` Dunes (Night)** (`mhol-maps`) | 4 Quests (`16000101–16000104`, G★3 / G★4 / EX) | 38 Materials · 12 Armor Sets · 33 Weapons | Full `MRS1` |
+| **`mhol-beetles`** | **Lightenna**, **Poikilos Lightenna** | Native Maps | 3 Quests (`16000201–16000203`, G★3 / G★4 / EX Twin Storm) | 21 Materials · 8 Armor Sets · 22 Weapons | Full `MRS1` + Guest Twin Storm |
+| **`mhol-aoi-hermitaur`** | **Gonngenn Hermitaur** | Native Maps | 2 Quests (`16000301–16000302`, G★3 / EX) | 11 Materials · 4 Armor Sets · 10 Weapons | Full `MRS1` |
+
+*All 24 custom armor sets follow GU native hair-occlusion (`0x28715c` chained hook reading live `helm + 0x1380`, supporting male/female, 30 hairstyles, Hide Helm, and Prowler) and dynamic player skin-tone calibration (`ch=4`).*
+
+---
+
+## Prerequisites (What You Need)
+
+1. **A working MHGU v1.4 setup** on one of:
+   - **MHGURecomp** (PC / Mobile — recommended; use **v0.22.4+** if playing alongside **MHGU Definitive Edition v6.0.0+**) with **MHGU-Forge** enabled.
+   - **Ryujinx / Eden** emulator (`mods/contents/0100770008dd8000` + MHGU-Forge).
+   - **Nintendo Switch** (Atmosphère `atmosphere/contents/0100770008dd8000` + MHGU-Forge).
+2. **Your own legitimate local *Monster Hunter Online (MHOL 2.0)* client folder** (unpacked directory or unencrypted `.pak` archives).
+   > This project distributes **zero** copyrighted Capcom or Tencent MHOL game assets. The installer reads and converts assets locally on your machine.
+3. **MHGU local `romfs`** (`<MHGURecomp>/data/romfs/nativeNX`) — already present in standard MHGURecomp installations; used locally to synthesize stage `m80` and quest templates.
+
+---
+
+## Installation Guide
+
+### Method 1: One-Click GUI Installer (Recommended for Most Players)
+
+1. **Download the latest release** from the [GitHub Releases](https://github.com/spiritsu5275-afk/MHOL-pansion/releases) page:
+   - Download **`MHOL-pansion-1.2-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
+2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.2\`).
+   - Make sure `mhol-pansion-installer.exe` stays next to the `recipes\` folder.
+3. **Double-click `mhol-pansion-installer.exe`** to open the native Windows installer window.
+4. **Choose your language & install mode**:
+   - Click **English** (or **简体中文**) in the top-right corner at any time.
+   - **English players**: keep **`EN Standalone`** selected. This automatically installs the bundled MIT-licensed `0-mhgu-sdk` if you do not have it yet, checks for **MHGU Definitive Edition**, and sorts `load_order.txt`.
+   - **Chinese community players (existing SDK users)**: choose **`CN Ecosystem`** to install only `mhol-*` content modules without touching your existing `0-mhgu-sdk`.
+5. **Select your folders**:
+   - **Legitimate Local MHOL 2.0 Client Folder**: click **Browse...** and pick your local MHOL 2.0 client directory (unpacked folder or `.pak` folder).
+   - **Target MHGU Folder**: click **Browse...** and pick your **MHGURecomp root folder** (the folder containing `mhgurecomp.exe` and `mods\`), or your Ryujinx/Switch mods directory.
+   - Check the **Status line** underneath — it immediately confirms your detected platform (`MhguRecomp` / `EmulatorModsDir` / `SwitchAtmosphere`), `romfs`, `Forge`, `SDK`, and `MHGU-DE` status.
+6. **Pick modules & texture profile**:
+   - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` and `mhol-maps` (`m80`) are managed automatically as dependencies.
+   - Select **PC High-Res (HD)** for desktop PCs, or **Mobile / Switch (Lite)** for lower VRAM usage (`512px` textures).
+7. **Click `Install / Update MHOL-pansion v1.2`**:
+   - Watch the live log complete all 5 steps (`[1/5]` client verification → `[2/5]` coexistence check → `[3/5]` SDK check → `[4/5]` plugin/table/stage/quest/monster synthesis → `[5/5]` `load_order.txt` update).
+8. **Launch MHGU!**
+   - Open the **Hunters Hub** (G★3 / G★4 / EX tabs) to accept the new MHOL quests and forge the new weapons & armor at the Smithy.
+
+---
+
+### Method 2: Command-Line (CLI) / Automated Install
+
+For scripted installs, Steam Deck / Proton, or power users:
+
+```powershell
+# English Standalone (auto-provisions MIT 0-mhgu-sdk + sorts load_order.txt)
+.\mhol-pansion-installer.exe `
+  --lang en `
+  --mode en-standalone `
+  --ol-client "D:\MHOL" `
+  --gu-dir "D:\MHGURecomp" `
+  --modules all `
+  --quality hd
+```
+
+#### Useful CLI Options
+| Flag | Description |
+| :--- | :--- |
+| `--wizard` | Launch the interactive bilingual terminal wizard instead of the GUI. |
+| `--lang <en\|zh>` | Set output language (`en` default). |
+| `--mode <en-standalone\|cn>` | `en-standalone` auto-deploys MIT `0-mhgu-sdk` if missing; `cn` preserves existing SDK. |
+| `--ol-client <PATH>` | Path to your legitimate local MHOL 2.0 client directory (**required**). |
+| `--gu-dir <PATH>` | Path to MHGURecomp root, Ryujinx mods folder, or Switch SD root (**required**). |
+| `--modules <LIST\|all>` | `all` (default) or comma-separated subset: `estrellian`, `beetles`, `aoi`. |
+| `--quality <hd\|lite>` | `hd` (PC 2048px, default) or `lite` (Mobile/Switch 512px). |
+| `--force` | Force full asset rebuild instead of reusing the incremental build cache. |
+| `--help` | Show full CLI usage. |
+
+---
+
+## Coexistence with MHGU Definitive Edition (DE)
+
+MHOL-pansion is designed from the ground up to run alongside **MHGU Definitive Edition**:
+- Requires **MHGURecomp ≥ v0.22.4** and **MHGU Definitive Edition ≥ v6.0.0**.
+- All monster UI icons use SDK `u32` IDs (`60130–60512`) and clear legacy `u8` icon slots, completely avoiding DE's custom `196–244` icon atlas.
+- All quests (`16000101–16000302`), items (`60100–60310`), armor (`60010–60053`), weapons (`55100–55309`), and custom stage (`m80`) are locked in conflict-free ranges verified against DE, Frontier, MH4G, and MHXR mods.
+- Your `mods/load_order.txt` is automatically maintained in safe order while preserving all of your existing mods:
+  ```text
+  0-mhgu-sdk
+  <your existing mods: Forge, MHGU-Definitive-Edition, Frontier, etc.>
+  mhol-core
+  mhol-maps
+  mhol-estrellian
+  mhol-beetles
+  mhol-aoi-hermitaur
+  ```
+
+---
+
+## Upgrading from Older Standalone Test Builds
+
+If you previously installed older standalone Chinese or English test releases (`estrellian`, `zz-em149-beetles`, `zz-em151-crabs`, `zz-em151-aoi-hermitaur`):
+1. Launch MHGU and **unequip** all legacy Estrellian, Lightenna, Poikilos Lightenna, and Gonngenn Hermitaur weapons and armor, then save.
+2. Disable or remove those legacy mod folders from your `mods/` directory.
+3. Run **`mhol-pansion-installer.exe`** to install the unified conflict-free MHOL-pansion modules.
+
+---
+
+## Troubleshooting & FAQ
+
+- **"Legitimate MHOL client verification failed — missing required source assets"**
+  - Ensure `--ol-client` points to the root directory containing `objects/characters/monster/em013/...`, `em049/...`, `em051/...` (or unencrypted CryEngine `.pak` files containing them).
+  - If your local client uses encrypted `.pak` archives, unpack your legitimate client first (or supply a local `pak_decrypt.json` config — no proprietary keys are bundled in this repo).
+- **"Forge folder not found in mods/"**
+  - MHGU-Forge is required to load `.nro` plugins (`0-mhgu-sdk` and `mhol_*.nro`). Enable MHGU-Forge in your MHGURecomp / emulator / Switch setup.
+- **Updating to a newer MHOL-pansion version**
+  - Simply extract the new release and run `mhol-pansion-installer.exe` again. The incremental state cache skips unchanged heavy assets and refreshes plugins & bilingual tables in seconds. Check **Force rebuild assets** (or pass `--force`) if you switch between `HD` and `Lite` or want a clean rebuild.
+- **Online Co-op Requirement**
+  - Both Host and Guest must install the same MHOL-pansion modules (EN and CN players can play together seamlessly because both use the exact same binaries and IDs).
+
+---
+
+## Global Conflict-Free ID Charter
+
+Full specification in [`registry/ids.toml`](registry/ids.toml):
+- **Custom Map**: `m80` (`80..=89` reserved — relocated from `m61` to avoid MH4U `60..69` and Frontier `70..79`)
+- **Quests**: `16000101–16000302` (`16000000..=16999999` reserved)
+- **UI Icons (`u32`)**: `60130–60512` (`60000..=61999` reserved)
+- **Items**: `60100–60310` (`60000..=64999` reserved)
+- **Armor Series & Models**: `60010–60053` (`60000..=62999` reserved)
+- **Weapons (SDK Global ID)**: `55100–55309` (`55000..=62999` reserved)
+
+---
+
+## Building from Source (Developers)
+
+This repository contains the complete source code for the Rust installer (`installer/`) and all 4 Forge `.nro` plugins (`plugins/mhol-core`, `mhol-estrellian`, `mhol-beetles`, `mhol-aoi-hermitaur`), plus verification scripts (`tools/`).
+
+1. Clone [`super-wzk/mhgu-mods`](https://github.com/super-wzk/mhgu-mods) locally and point the `mhgu-resource` / `mhgu-sdk` path dependencies in `Cargo.toml` to your local clone.
+2. Build the installer:
+   ```powershell
+   cargo build --manifest-path installer/Cargo.toml --release
+   ```
+3. Build each `.nro` plugin using `cargo forge build --release`.
+
+---
+
+## Zero Copyrighted Asset Policy
+
+- This repository and its releases contain **only** original Rust code, clean-room JSON metadata/localization recipes, and the MIT-licensed `0-mhgu-sdk` runtime (in release bundles).
+- **No** Capcom MHGU assets and **no** Tencent MHOL assets (`.arc`, `.dds`, `.tex`, `.mod`, `.lmt`, `.chr`, `.cgf`, `.caf`, `.fsb`, `.pak`, etc.) are hosted or redistributed here.
+
+## Credits & License
+- **MHOL-pansion** original code & recipes: MIT License ([`LICENSE`](LICENSE)).
+- Powered by [**`0-mhgu-sdk`**](https://github.com/super-wzk/mhgu-mods) (MIT License, copyright `super-wzk` and `mhgu-mods` contributors) and **MHGU-Forge**.

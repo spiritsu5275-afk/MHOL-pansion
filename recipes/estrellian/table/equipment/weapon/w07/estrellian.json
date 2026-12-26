@@ -1,0 +1,103 @@
+{
+  "weapon": 7,
+  "equipments": [
+    {
+      "id": 55105,
+      "sort_id": 55105,
+      "sound_request": 20,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "霸刀【龙鳞】",
+        "chT": "霸刀【龍鱗】",
+        "eng": "Sovereign Scaleblade"
+      },
+      "final_name": {
+        "chS": "霸刀【星痕】",
+        "chT": "霸刀【星痕】",
+        "eng": "Sovereign Scaleblade EX"
+      },
+      "limit_name": {
+        "chS": "霸刀【星痕】",
+        "chT": "霸刀【星痕】",
+        "eng": "Sovereign Scaleblade EX"
+      },
+      "details": {
+        "chS": "以星龙素材打造的太刀。\r\n星羽蝶的微光沿着纹路流动。",
+        "chT": "以星龍素材打造的太刀。\r\n星羽蝶的微光沿着纹路流动。",
+        "eng": "A long sword forged from gleaming Estrellian scales."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的星龙太刀。\r\n光芒如群星汇聚。",
+        "chT": "以乾元玉强化的星龍太刀。\r\n光芒如群星汇聚。",
+        "eng": "A long sword forged from gleaming Estrellian scales. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 290,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 13,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                2
+              ],
+              [
+                60104,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 10,
+          "slots": 2,
+          "element_value": 15,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            3
+          ],
+          [
+            60104,
+            2
+          ],
+          [
+            60106,
+            1
+          ],
+          [
+            60100,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\est\\w07",
+      "model": "mhol\\est\\w07\\main",
+      "pwl": {}
+    }
+  ]
+}

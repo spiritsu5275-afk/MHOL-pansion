@@ -1,0 +1,301 @@
+{
+  "weapon": 6,
+  "equipments": [
+    {
+      "id": 55115,
+      "sort_id": 55115,
+      "sound_request": 20,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 0,
+      "element2": 0,
+      "name": {
+        "chS": "武凰威",
+        "chT": "武凰威",
+        "eng": "Imperial Phoenix"
+      },
+      "final_name": {
+        "chS": "武凰威【破】",
+        "chT": "武凰威【破】",
+        "eng": "Imperial Phoenix EX"
+      },
+      "limit_name": {
+        "chS": "武凰威【破】",
+        "chT": "武凰威【破】",
+        "eng": "Imperial Phoenix EX"
+      },
+      "details": {
+        "chS": "仿照遥远古国的至宝制成的弩炮。\r\n以灭星龙的鳞片拼成凤羽，\r\n每一片都由工匠亲手打磨。",
+        "chT": "仿照遙遠古國的至寶制成的弩炮。\r\n以滅星龍的鱗片拼成鳳羽，\r\n每一片都由工匠親手打磨。",
+        "eng": "An Arbiter Estrellian light bowgun built for precision high-impact fire."
+      },
+      "final_details": {
+        "chS": "古国的城门早已化作尘土，\r\n这柄弩炮却仍能发出当年\r\n一击破城时的那声凤鸣。",
+        "chT": "古國的城門早已化作塵土，\r\n這柄弩炮卻仍能發出當年\r\n一擊破城時的那聲鳳鳴。",
+        "eng": "An Arbiter Estrellian light bowgun built for precision high-impact fire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 340,
+          "affinity": -50,
+          "slots": 3,
+          "deviation": 0,
+          "reload_speed": 6,
+          "recoil": 7,
+          "special_shots": [
+            18,
+            38,
+            4,
+            0,
+            0
+          ],
+          "unique_shell": [
+            35,
+            47,
+            39,
+            74,
+            74
+          ],
+          "unique_have_shell_count": [
+            15,
+            6,
+            15,
+            0,
+            0
+          ],
+          "unique_shell_count": [
+            3,
+            2,
+            3,
+            0,
+            0
+          ],
+          "load_shell_count": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            0
+          ],
+          "load_enable_shell": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0
+        },
+        {
+          "attack": 370,
+          "affinity": -100,
+          "slots": 3,
+          "deviation": 0,
+          "reload_speed": 6,
+          "recoil": 7,
+          "special_shots": [
+            18,
+            38,
+            4,
+            0,
+            0
+          ],
+          "unique_shell": [
+            35,
+            47,
+            39,
+            74,
+            74
+          ],
+          "unique_have_shell_count": [
+            15,
+            6,
+            15,
+            0,
+            0
+          ],
+          "unique_shell_count": [
+            3,
+            2,
+            3,
+            0,
+            0
+          ],
+          "load_shell_count": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            3,
+            3,
+            2,
+            1,
+            2,
+            2,
+            0
+          ],
+          "load_enable_shell": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "defense": 0
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60117,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w06",
+      "model": "mhol\\arb\\w06\\main",
+      "pwl": {}
+    }
+  ]
+}

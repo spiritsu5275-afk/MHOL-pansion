@@ -1,0 +1,123 @@
+{
+  "weapon": 2,
+  "equipments": [
+    {
+      "id": 55113,
+      "sort_id": 55113,
+      "sound_request": 56,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "先锋秘匣【拉普拉斯】",
+        "chT": "先锋秘匣【拉普拉斯】",
+        "eng": "Laplace Casket"
+      },
+      "final_name": {
+        "chS": "先锋秘匣【傅立叶】",
+        "chT": "先锋秘匣【傅立叶】",
+        "eng": "Laplace Casket EX"
+      },
+      "limit_name": {
+        "chS": "先锋秘匣【傅立叶】",
+        "chT": "先锋秘匣【傅立叶】",
+        "eng": "Laplace Casket EX"
+      },
+      "details": {
+        "chS": "饰有奇异纹样的灭星龙大锤。\r\n相传古时有工匠远赴东方，\r\n将秘匣的制法带回了故乡。",
+        "chT": "飾有奇異紋樣的滅星龍大錘。\r\n相傳古時有工匠遠赴東方，\r\n將秘匣的制法帶回了故鄉。",
+        "eng": "An Arbiter Estrellian hammer sealed with swirling blue starfire."
+      },
+      "final_details": {
+        "chS": "工匠在秘匣上又添了一道纹饰。\r\n自此每敲击一次，匣中便传出\r\n数十声轻重不一的回响。",
+        "chT": "工匠在秘匣上又添了一道紋飾。\r\n自此每敲擊一次，匣中便傳出\r\n數十聲輕重不一的回響。",
+        "eng": "An Arbiter Estrellian hammer sealed with swirling blue starfire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60114,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w02",
+      "model": "mhol\\arb\\w02\\main",
+      "pwl": {}
+    }
+  ]
+}

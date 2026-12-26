@@ -1,0 +1,300 @@
+{
+  "weapon": 6,
+  "equipments": [
+    {
+      "id": 55204,
+      "model_id": 316,
+      "sort_id": 55204,
+      "sound_request": 20,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 0,
+      "element2": 0,
+      "name": {
+        "chS": "荧煌辉耀【阳电】",
+        "chT": "螢煌輝耀【陽電】",
+        "eng": "Brilliance Boltgun"
+      },
+      "final_name": {
+        "chS": "荧煌辉耀【阴电】",
+        "chT": "螢煌輝耀【陰電】",
+        "eng": "Brilliance Boltgun EX"
+      },
+      "limit_name": {
+        "chS": "荧煌辉耀【阴电】",
+        "chT": "螢煌輝耀【陰電】",
+        "eng": "Brilliance Boltgun EX"
+      },
+      "details": {
+        "chS": "以电甲虫甲壳锻造的弩。\r\n蓄电角为武器提供雷电之力。",
+        "chT": "以電甲蟲甲壳鍛造的弩。\r\n蓄電角为武器提供雷電之力。",
+        "eng": "A Lightenna light bowgun engineered for rapid thunder volleys."
+      },
+      "final_details": {
+        "chS": "用电甲虫的超极电角强化的弩。\r\n挥动时可听到雷鸣般的响声。",
+        "chT": "用電甲蟲的超極電角强化的弩。\r\n挥动时可听到雷鳴般的響声。",
+        "eng": "A Lightenna light bowgun engineered for rapid thunder volleys. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 320,
+          "affinity": 15,
+          "slots": 3,
+          "deviation": 0,
+          "reload_speed": 6,
+          "recoil": 7,
+          "special_shots": [
+            16,
+            37,
+            2,
+            44,
+            0
+          ],
+          "unique_shell": [
+            53,
+            45,
+            39,
+            74,
+            74
+          ],
+          "unique_have_shell_count": [
+            55,
+            55,
+            6,
+            0,
+            0
+          ],
+          "unique_shell_count": [
+            6,
+            6,
+            3,
+            0,
+            0
+          ],
+          "load_shell_count": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            1,
+            2,
+            2,
+            3
+          ],
+          "load_enable_shell": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60206,
+                1
+              ],
+              [
+                60208,
+                2
+              ],
+              [
+                60209,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 340,
+          "affinity": 15,
+          "slots": 3,
+          "deviation": 0,
+          "reload_speed": 6,
+          "recoil": 7,
+          "special_shots": [
+            16,
+            37,
+            2,
+            44,
+            0
+          ],
+          "unique_shell": [
+            53,
+            45,
+            39,
+            74,
+            74
+          ],
+          "unique_have_shell_count": [
+            55,
+            55,
+            6,
+            0,
+            0
+          ],
+          "unique_shell_count": [
+            6,
+            6,
+            3,
+            0,
+            0
+          ],
+          "load_shell_count": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            0,
+            3,
+            3,
+            2,
+            1,
+            2,
+            2,
+            3
+          ],
+          "load_enable_shell": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60200,
+            3
+          ],
+          [
+            60201,
+            2
+          ],
+          [
+            60202,
+            2
+          ],
+          [
+            60205,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nby\\w06",
+      "model": "mhol\\nby\\w06\\main",
+      "pwl": {}
+    }
+  ]
+}

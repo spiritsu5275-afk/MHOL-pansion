@@ -1,0 +1,125 @@
+{
+  "weapon": 3,
+  "equipments": [
+    {
+      "id": 55303,
+      "sort_id": 55303,
+      "sound_request": 34,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 2,
+      "element2": 0,
+      "name": {
+        "chS": "名切·枪术无用",
+        "chT": "名切·槍術無用",
+        "eng": "Meikiri Spear"
+      },
+      "final_name": {
+        "chS": "名切·御手杵",
+        "chT": "名切·御手杵",
+        "eng": "Meikiri Spear EX"
+      },
+      "limit_name": {
+        "chS": "名切·御手杵",
+        "chT": "名切·御手杵",
+        "eng": "Meikiri Spear EX"
+      },
+      "details": {
+        "chS": "以葵盾蟹甲壳与晶爪锻造的长枪。\r\n蕴含浑厚水流与坚固防壁。",
+        "chT": "以葵盾蟹甲殼與晶爪锻造的長槍。\r\n蕴含浑厚水流與堅固防壁。",
+        "eng": "A Gonngenn Hermitaur lance forged from ebony shell and silver horn."
+      },
+      "final_details": {
+        "chS": "以葵晶票券与葵结晶强化的长枪。\r\n荧光结晶沿着刃脊闪耀。",
+        "chT": "以葵晶票券與葵结晶強化的長槍。\r\n螢光结晶沿着刃脊闪耀。",
+        "eng": "A Gonngenn Hermitaur lance forged from ebony shell and silver horn. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 40,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60307,
+                2
+              ]
+            ]
+          },
+          "defense": 30,
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 48,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "defense": 40,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            3
+          ],
+          [
+            60301,
+            3
+          ],
+          [
+            60305,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\kdx\\w03",
+      "model": "mhol\\kdx\\w03\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\kdx\\w03\\sub",
+      "model_id": 322
+    }
+  ]
+}

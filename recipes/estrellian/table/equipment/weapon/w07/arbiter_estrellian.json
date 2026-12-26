@@ -1,0 +1,123 @@
+{
+  "weapon": 7,
+  "equipments": [
+    {
+      "id": 55116,
+      "sort_id": 55116,
+      "sound_request": 20,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "霸刀【枯海】",
+        "chT": "霸刀【枯海】",
+        "eng": "Sovereign Drysea"
+      },
+      "final_name": {
+        "chS": "霸刀【吞天】",
+        "chT": "霸刀【吞天】",
+        "eng": "Sovereign Drysea EX"
+      },
+      "limit_name": {
+        "chS": "霸刀【吞天】",
+        "chT": "霸刀【吞天】",
+        "eng": "Sovereign Drysea EX"
+      },
+      "details": {
+        "chS": "用灭星龙的刚牙打磨的太刀，\r\n充满王者之气。传说拔刀之际，\r\n连沧海也为之枯竭。",
+        "chT": "用滅星龍的剛牙打磨的太刀，\r\n充滿王者之氣。傳說拔刀之際，\r\n連滄海也為之枯竭。",
+        "eng": "An Arbiter Estrellian long sword whose edge shimmers with pale blue flame."
+      },
+      "final_details": {
+        "chS": "霸刀出鞘，刀身映出满天星斗。\r\n待到收刀入鞘，举头再望，\r\n夜空中竟已一星不留。",
+        "chT": "霸刀出鞘，刀身映出滿天星斗。\r\n待到收刀入鞘，舉頭再望，\r\n夜空中竟已一星不留。",
+        "eng": "An Arbiter Estrellian long sword whose edge shimmers with pale blue flame. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60118,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w07",
+      "model": "mhol\\arb\\w07\\main",
+      "pwl": {}
+    }
+  ]
+}

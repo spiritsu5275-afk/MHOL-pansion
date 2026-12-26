@@ -1,0 +1,40 @@
+{
+  "quests": [
+    {
+      "quest_id": 16000301,
+      "category": "hub",
+      "star": 13,
+      "prowler": false,
+      "group": [
+        0,
+        0,
+        0
+      ],
+      "unlock": {
+        "kind": "always"
+      },
+      "required_species": 663,
+      "icons": [
+        60512
+      ]
+    },
+    {
+      "quest_id": 16000302,
+      "category": "hub",
+      "star": 14,
+      "prowler": false,
+      "group": [
+        0,
+        0,
+        0
+      ],
+      "unlock": {
+        "kind": "locked"
+      },
+      "required_species": 663,
+      "icons": [
+        60512
+      ]
+    }
+  ]
+}

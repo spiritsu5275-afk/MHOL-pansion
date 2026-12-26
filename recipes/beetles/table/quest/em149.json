@@ -1,0 +1,62 @@
+{
+  "quests": [
+    {
+      "quest_id": 16000201,
+      "category": "hub",
+      "star": 13,
+      "prowler": false,
+      "group": [
+        0,
+        0,
+        0
+      ],
+      "unlock": {
+        "kind": "always"
+      },
+      "required_species": 149,
+      "icons": [
+        60490
+      ]
+    },
+    {
+      "quest_id": 16000202,
+      "category": "hub",
+      "star": 14,
+      "prowler": false,
+      "group": [
+        0,
+        0,
+        0
+      ],
+      "unlock": {
+        "kind": "locked"
+      },
+      "required_species": 405,
+      "icons": [
+        60491
+      ]
+    },
+    {
+      "quest_id": 16000203,
+      "category": "hub",
+      "star": 14,
+      "prowler": false,
+      "group": [
+        0,
+        0,
+        0
+      ],
+      "unlock": {
+        "kind": "locked"
+      },
+      "required_species": [
+        149,
+        405
+      ],
+      "icons": [
+        60490,
+        60491
+      ]
+    }
+  ]
+}

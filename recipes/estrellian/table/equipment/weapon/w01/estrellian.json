@@ -1,0 +1,104 @@
+{
+  "weapon": 1,
+  "equipments": [
+    {
+      "id": 55101,
+      "sort_id": 55101,
+      "sound_request": 46,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "流星坠",
+        "chT": "流星墜",
+        "eng": "Meteor Fall"
+      },
+      "final_name": {
+        "chS": "流星坠【暴雨】",
+        "chT": "流星墜【暴雨】",
+        "eng": "Meteor Fall EX"
+      },
+      "limit_name": {
+        "chS": "流星坠【暴雨】",
+        "chT": "流星墜【暴雨】",
+        "eng": "Meteor Fall EX"
+      },
+      "details": {
+        "chS": "以星龙素材打造的片手。\r\n星羽蝶的微光沿着纹路流动。",
+        "chT": "以星龍素材打造的片手。\r\n星羽蝶的微光沿着纹路流动。",
+        "eng": "A sword and shield crafted from Estrellian carapace, light as a falling star."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的星龙片手。\r\n光芒如群星汇聚。",
+        "chT": "以乾元玉强化的星龍片手。\r\n光芒如群星汇聚。",
+        "eng": "A sword and shield crafted from Estrellian carapace, light as a falling star. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 290,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 23,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                2
+              ],
+              [
+                60104,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 10,
+          "slots": 2,
+          "element_value": 25,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            3
+          ],
+          [
+            60104,
+            2
+          ],
+          [
+            60101,
+            1
+          ],
+          [
+            60100,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\est\\w01",
+      "model": "mhol\\est\\w01\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\est\\w01\\sub"
+    }
+  ]
+}

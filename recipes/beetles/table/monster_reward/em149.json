@@ -1,0 +1,186 @@
+{
+  "rewards": [
+    {
+      "species": 149,
+      "rank": 4,
+      "groups": [
+        {
+          "condition": "capture",
+          "entries": [
+            {
+              "item": 60200,
+              "quantity": 1,
+              "weight": 17
+            },
+            {
+              "item": 60201,
+              "quantity": 1,
+              "weight": 13
+            },
+            {
+              "item": 60202,
+              "quantity": 1,
+              "weight": 12
+            },
+            {
+              "item": 60203,
+              "quantity": 1,
+              "weight": 10
+            },
+            {
+              "item": 60204,
+              "quantity": 1,
+              "weight": 10
+            },
+            {
+              "item": 60205,
+              "quantity": 1,
+              "weight": 12
+            },
+            {
+              "item": 60206,
+              "quantity": 1,
+              "weight": 5
+            },
+            {
+              "item": 60207,
+              "quantity": 1,
+              "weight": 9
+            },
+            {
+              "item": 60208,
+              "quantity": 1,
+              "weight": 7
+            },
+            {
+              "item": 60209,
+              "quantity": 1,
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "condition": "part_break_1",
+          "entries": [
+            {
+              "item": 60205,
+              "quantity": 1,
+              "weight": 82
+            },
+            {
+              "item": 60206,
+              "quantity": 1,
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "condition": "part_break_2",
+          "entries": [
+            {
+              "item": 60205,
+              "quantity": 1,
+              "weight": 55
+            },
+            {
+              "item": 60206,
+              "quantity": 1,
+              "weight": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "species": 405,
+      "rank": 4,
+      "groups": [
+        {
+          "condition": "capture",
+          "entries": [
+            {
+              "item": 60210,
+              "quantity": 1,
+              "weight": 17
+            },
+            {
+              "item": 60211,
+              "quantity": 1,
+              "weight": 13
+            },
+            {
+              "item": 60212,
+              "quantity": 1,
+              "weight": 12
+            },
+            {
+              "item": 60213,
+              "quantity": 1,
+              "weight": 10
+            },
+            {
+              "item": 60214,
+              "quantity": 1,
+              "weight": 10
+            },
+            {
+              "item": 60215,
+              "quantity": 1,
+              "weight": 12
+            },
+            {
+              "item": 60216,
+              "quantity": 1,
+              "weight": 5
+            },
+            {
+              "item": 60217,
+              "quantity": 1,
+              "weight": 9
+            },
+            {
+              "item": 60218,
+              "quantity": 1,
+              "weight": 7
+            },
+            {
+              "item": 60219,
+              "quantity": 1,
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "condition": "part_break_1",
+          "entries": [
+            {
+              "item": 60215,
+              "quantity": 1,
+              "weight": 82
+            },
+            {
+              "item": 60216,
+              "quantity": 1,
+              "weight": 18
+            }
+          ]
+        },
+        {
+          "condition": "part_break_2",
+          "entries": [
+            {
+              "item": 60215,
+              "quantity": 1,
+              "weight": 55
+            },
+            {
+              "item": 60216,
+              "quantity": 1,
+              "weight": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

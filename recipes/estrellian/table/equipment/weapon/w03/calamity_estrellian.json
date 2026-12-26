@@ -1,0 +1,104 @@
+{
+  "weapon": 3,
+  "equipments": [
+    {
+      "id": 55125,
+      "sort_id": 55125,
+      "sound_request": 34,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "妖宿戟【黯流】",
+        "chT": "妖宿戟【黯流】",
+        "eng": "Ominous Halberd"
+      },
+      "final_name": {
+        "chS": "夜叉明王金刚尽",
+        "chT": "夜叉明王金刚尽",
+        "eng": "Ominous Halberd EX"
+      },
+      "limit_name": {
+        "chS": "夜叉明王金刚尽",
+        "chT": "夜叉明王金刚尽",
+        "eng": "Ominous Halberd EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的长枪。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的长槍。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "A Calamity Estrellian lance pulsing with dark ember trails."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙长枪。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍长槍。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian lance pulsing with dark ember trails. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 36,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 38,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60128,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w03",
+      "model": "mhol\\cal\\w03\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\cal\\w03\\sub"
+    }
+  ]
+}

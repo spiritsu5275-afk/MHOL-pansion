@@ -1,0 +1,2244 @@
+{
+  "equipments": [
+    {
+      "id": 60050,
+      "part": 0,
+      "sort_id": 60050,
+      "model_id": 60050,
+      "name": {
+        "chS": "岩户【头冠】",
+        "chT": "岩戶【頭冠】",
+        "eng": "Iwato Helm"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Blademaster armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          85,
+          4
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\helm",
+        "female": "arc\\mhol\\kdx\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\helm",
+        "female": "mhol\\kdx\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 190
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60302,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em151:helm"
+        }
+      ]
+    },
+    {
+      "id": 60050,
+      "part": 1,
+      "sort_id": 60050,
+      "model_id": 60050,
+      "name": {
+        "chS": "岩户【胴体】",
+        "chT": "岩戶【胴體】",
+        "eng": "Iwato Mail"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Blademaster armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          85,
+          2
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          2
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\body",
+        "female": "arc\\mhol\\kdx\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\body",
+        "female": "mhol\\kdx\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 190
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60303,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60050,
+      "part": 2,
+      "sort_id": 60050,
+      "model_id": 60050,
+      "name": {
+        "chS": "岩户【笼手】",
+        "chT": "岩戶【籠手】",
+        "eng": "Iwato Vambraces"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Blademaster armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          85,
+          2
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\arm",
+        "female": "arc\\mhol\\kdx\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\arm",
+        "female": "mhol\\kdx\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 190
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60304,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60050,
+      "part": 3,
+      "sort_id": 60050,
+      "model_id": 60050,
+      "name": {
+        "chS": "岩户【腰甲】",
+        "chT": "岩戶【腰甲】",
+        "eng": "Iwato Faulds"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Blademaster armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 3,
+      "skills": [
+        [
+          85,
+          1
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\wst",
+        "female": "arc\\mhol\\kdx\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\wst",
+        "female": "mhol\\kdx\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 190
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60305,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60050,
+      "part": 4,
+      "sort_id": 60050,
+      "model_id": 60050,
+      "name": {
+        "chS": "岩户【具足】",
+        "chT": "岩戶【具足】",
+        "eng": "Iwato Greaves"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Blademaster armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          85,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\leg",
+        "female": "arc\\mhol\\kdx\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\leg",
+        "female": "mhol\\kdx\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 190
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60302,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60051,
+      "part": 0,
+      "sort_id": 60051,
+      "model_id": 60051,
+      "name": {
+        "chS": "阳景【面兜】",
+        "chT": "陽景【面兜】",
+        "eng": "Yokage Cap"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Gunner armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          3
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\helm",
+        "female": "arc\\mhol\\kdx\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\helm",
+        "female": "mhol\\kdx\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 120
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60302,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em151:helm"
+        }
+      ]
+    },
+    {
+      "id": 60051,
+      "part": 1,
+      "sort_id": 60051,
+      "model_id": 60051,
+      "name": {
+        "chS": "阳景【胴体】",
+        "chT": "陽景【胴體】",
+        "eng": "Yokage Vest"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Gunner armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          3
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          2
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\body",
+        "female": "arc\\mhol\\kdx\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\body",
+        "female": "mhol\\kdx\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 120
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60303,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60051,
+      "part": 2,
+      "sort_id": 60051,
+      "model_id": 60051,
+      "name": {
+        "chS": "阳景【锁甲】",
+        "chT": "陽景【锁甲】",
+        "eng": "Yokage Guards"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Gunner armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\arm",
+        "female": "arc\\mhol\\kdx\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\arm",
+        "female": "mhol\\kdx\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 120
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60304,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60051,
+      "part": 3,
+      "sort_id": 60051,
+      "model_id": 60051,
+      "name": {
+        "chS": "阳景【腰铠】",
+        "chT": "陽景【腰鎧】",
+        "eng": "Yokage Coat"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Gunner armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 3,
+      "skills": [
+        [
+          49,
+          1
+        ],
+        [
+          46,
+          2
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\wst",
+        "female": "arc\\mhol\\kdx\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\wst",
+        "female": "mhol\\kdx\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 120
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60305,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60051,
+      "part": 4,
+      "sort_id": 60051,
+      "model_id": 60051,
+      "name": {
+        "chS": "阳景【具足】",
+        "chT": "陽景【具足】",
+        "eng": "Yokage Leggings"
+      },
+      "details": {
+        "chS": "葵盾蟹防具·三件「葵晶散射」\r\n攻击概率抛射结晶爆裂；五件强化。\r\n超特票券可在工房打造岩户/阳景·S。",
+        "chT": "葵盾蟹防具·三件「葵晶散射」\r\n攻擊概率拋射结晶爆裂；五件強化。\r\n超特票券可在工房打造岩戶/陽景·S。",
+        "eng": "Gonngenn Hermitaur Gunner armor. 3pc: Crystal Scatter; 5pc: Crystal Burst."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 14500,
+      "rarity": 8,
+      "slots": 1,
+      "skills": [
+        [
+          49,
+          3
+        ],
+        [
+          46,
+          2
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          2
+        ],
+        [
+          94,
+          1
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\leg",
+        "female": "arc\\mhol\\kdx\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\leg",
+        "female": "mhol\\kdx\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60308,
+                1
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60305,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 120
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            2
+          ],
+          [
+            60301,
+            2
+          ],
+          [
+            60302,
+            2
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60052,
+      "part": 0,
+      "sort_id": 60052,
+      "model_id": 60052,
+      "name": {
+        "chS": "岩户【头冠】·S",
+        "chT": "岩戶【頭冠】·S",
+        "eng": "Iwato Helm S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Blademaster armor with enhanced defense and slots. Mixes freely with base Iwato."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          85,
+          4
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          4
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\helm",
+        "female": "arc\\mhol\\kdx\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\helm",
+        "female": "mhol\\kdx\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em151:helm"
+        }
+      ]
+    },
+    {
+      "id": 60052,
+      "part": 1,
+      "sort_id": 60052,
+      "model_id": 60052,
+      "name": {
+        "chS": "岩户【胴体】·S",
+        "chT": "岩戶【胴體】·S",
+        "eng": "Iwato Mail S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Blademaster armor with enhanced defense and slots. Mixes freely with base Iwato."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          85,
+          3
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          90,
+          3
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\body",
+        "female": "arc\\mhol\\kdx\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\body",
+        "female": "mhol\\kdx\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60052,
+      "part": 2,
+      "sort_id": 60052,
+      "model_id": 60052,
+      "name": {
+        "chS": "岩户【笼手】·S",
+        "chT": "岩戶【籠手】·S",
+        "eng": "Iwato Vambraces S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Blademaster armor with enhanced defense and slots. Mixes freely with base Iwato."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          85,
+          3
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          3
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\arm",
+        "female": "arc\\mhol\\kdx\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\arm",
+        "female": "mhol\\kdx\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60052,
+      "part": 3,
+      "sort_id": 60052,
+      "model_id": 60052,
+      "name": {
+        "chS": "岩户【腰甲】·S",
+        "chT": "岩戶【腰甲】·S",
+        "eng": "Iwato Faulds S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Blademaster armor with enhanced defense and slots. Mixes freely with base Iwato."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          85,
+          2
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          3
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\wst",
+        "female": "arc\\mhol\\kdx\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\wst",
+        "female": "mhol\\kdx\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60052,
+      "part": 4,
+      "sort_id": 60052,
+      "model_id": 60052,
+      "name": {
+        "chS": "岩户【具足】·S",
+        "chT": "岩戶【具足】·S",
+        "eng": "Iwato Greaves S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Blademaster armor with enhanced defense and slots. Mixes freely with base Iwato."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          85,
+          3
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          90,
+          3
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mk\\leg",
+        "female": "arc\\mhol\\kdx\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mk\\leg",
+        "female": "mhol\\kdx\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60053,
+      "part": 0,
+      "sort_id": 60053,
+      "model_id": 60053,
+      "name": {
+        "chS": "阳景【面兜】·S",
+        "chT": "陽景【面兜】·S",
+        "eng": "Yokage Cap S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Gunner armor with enhanced defense and slots. Mixes freely with base Yokage."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          4
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\helm",
+        "female": "arc\\mhol\\kdx\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\helm",
+        "female": "mhol\\kdx\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 120,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em151:helm"
+        }
+      ]
+    },
+    {
+      "id": 60053,
+      "part": 1,
+      "sort_id": 60053,
+      "model_id": 60053,
+      "name": {
+        "chS": "阳景【胴体】·S",
+        "chT": "陽景【胴體】·S",
+        "eng": "Yokage Vest S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Gunner armor with enhanced defense and slots. Mixes freely with base Yokage."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          3
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\body",
+        "female": "arc\\mhol\\kdx\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\body",
+        "female": "mhol\\kdx\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 120,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60053,
+      "part": 2,
+      "sort_id": 60053,
+      "model_id": 60053,
+      "name": {
+        "chS": "阳景【锁甲】·S",
+        "chT": "陽景【锁甲】·S",
+        "eng": "Yokage Guards S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Gunner armor with enhanced defense and slots. Mixes freely with base Yokage."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          2
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\arm",
+        "female": "arc\\mhol\\kdx\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\arm",
+        "female": "mhol\\kdx\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 120,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60053,
+      "part": 3,
+      "sort_id": 60053,
+      "model_id": 60053,
+      "name": {
+        "chS": "阳景【腰铠】·S",
+        "chT": "陽景【腰鎧】·S",
+        "eng": "Yokage Coat S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Gunner armor with enhanced defense and slots. Mixes freely with base Yokage."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          49,
+          2
+        ],
+        [
+          46,
+          2
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\wst",
+        "female": "arc\\mhol\\kdx\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\wst",
+        "female": "mhol\\kdx\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 120,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    },
+    {
+      "id": 60053,
+      "part": 4,
+      "sort_id": 60053,
+      "model_id": 60053,
+      "name": {
+        "chS": "阳景【具足】·S",
+        "chT": "陽景【具足】·S",
+        "eng": "Yokage Leggings S"
+      },
+      "details": {
+        "chS": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」双晶抛射与强化伤害。\r\n可与岩户/阳景基础套混搭计件。",
+        "chT": "超特葵盾蟹防具·三件「葵晶散射」\r\n五件「葵晶爆裂」雙晶拋射與強化伤害。\r\n可與岩戶/陽景基础套混搭计件。",
+        "eng": "EX Gonngenn Hermitaur Gunner armor with enhanced defense and slots. Mixes freely with base Yokage."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          49,
+          3
+        ],
+        [
+          46,
+          4
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          115,
+          3
+        ],
+        [
+          94,
+          3
+        ]
+      ],
+      "resistances": [
+        0,
+        4,
+        -2,
+        -4,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\kdx\\mg\\leg",
+        "female": "arc\\mhol\\kdx\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\kdx\\mg\\leg",
+        "female": "mhol\\kdx\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 120,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60307,
+                2
+              ],
+              [
+                60306,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60310,
+            1
+          ],
+          [
+            60308,
+            2
+          ],
+          [
+            60309,
+            1
+          ],
+          [
+            60307,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em151:crystal"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "id": 60210,
+      "sort_id": 60210,
+      "name": {
+        "chS": "绯甲虫的重壳",
+        "chT": "緋甲蟲的重殼",
+        "eng": "Poikilos Cortex"
+      },
+      "description": {
+        "chS": "绯甲虫的坚硬外壳，表面的流线型构\r\n造减小了空气的阻力。",
+        "chT": "緋甲蟲的堅硬外殼，表面的流線型構\r\n造減小了空氣的阻力。",
+        "eng": "Scarlet armored carapace of a Poikilos Lightenna, imbued with dragon energy."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60211,
+      "sort_id": 60211,
+      "name": {
+        "chS": "绯甲虫的斩羽",
+        "chT": "緋甲蟲的斬羽",
+        "eng": "Poikilos Razorwing"
+      },
+      "description": {
+        "chS": "绯甲虫用来飞行的部分，因为便于加\r\n工，用途十分广泛。",
+        "chT": "緋甲蟲用來飛行的部分，因為便于加\r\n工，用途十分廣泛。",
+        "eng": "Crimson wing blade of a Poikilos Lightenna that leaves trailing dragon sparks."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 5,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60212,
+      "sort_id": 60212,
+      "name": {
+        "chS": "噬龙浓汁",
+        "chT": "噬龍濃汁",
+        "eng": "Dragonbane Nectar"
+      },
+      "description": {
+        "chS": "绯甲虫体内的特殊液体，与空气摩擦\r\n后会产生静电。",
+        "chT": "緋甲蟲體內的特殊液體，與空氣摩擦\r\n後会產生靜電。",
+        "eng": "Corrosive dragon-charged nectar harvested from a Poikilos Lightenna."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60213,
+      "sort_id": 60213,
+      "name": {
+        "chS": "绯甲虫的重颚",
+        "chT": "緋甲蟲的重顎",
+        "eng": "Poikilos Heavy Jaw"
+      },
+      "description": {
+        "chS": "绯甲虫的口器，结实的构造可以轻易\r\n咬碎石块。",
+        "chT": "緋甲蟲的口器，结实的構造可以輕易\r\n咬碎石块。",
+        "eng": "Scarlet mandible of a Poikilos Lightenna, tempered by dragonfire."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60214,
+      "sort_id": 60214,
+      "name": {
+        "chS": "绯甲虫的刚尾须",
+        "chT": "緋甲蟲的剛尾鬚",
+        "eng": "Poikilos Lash"
+      },
+      "description": {
+        "chS": "绯甲虫的尾部，飞行时可以保持身体\r\n平衡。",
+        "chT": "緋甲蟲的尾部，飛行時可以保持身體\r\n平衡。",
+        "eng": "Barbed scarlet tail of a Poikilos Lightenna."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60215,
+      "sort_id": 60215,
+      "name": {
+        "chS": "绯甲虫的刚角",
+        "chT": "緋甲蟲的剛角",
+        "eng": "Poikilos Hardhorn"
+      },
+      "description": {
+        "chS": "绯甲虫头部突击的长尖角，具有良好\r\n的绝缘性能。",
+        "chT": "緋甲蟲頭部突擊的長尖角，具有良好\r\n的絕緣性能。",
+        "eng": "Crimson horn of a Poikilos Lightenna that channels volatile dragon bolts."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60216,
+      "sort_id": 60216,
+      "name": {
+        "chS": "绯甲虫的噬龙角",
+        "chT": "緋甲蟲的噬龍角",
+        "eng": "Poikilos Dragonhorn"
+      },
+      "description": {
+        "chS": "绯甲虫头部长出的短角，可以分泌特\r\n殊的精华液。",
+        "chT": "緋甲蟲頭部長出的短角，可以分泌特\r\n殊的精华液。",
+        "eng": "Rare dragon-infused horn of a Poikilos Lightenna. Crackles with crimson lightning."
+      },
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 1,
+      "sell_price": 6500,
+      "buy_price": 40000
+    },
+    {
+      "id": 60217,
+      "sort_id": 60217,
+      "name": {
+        "chS": "绯甲虫的甲壳素",
+        "chT": "緋甲蟲的甲殼素",
+        "eng": "Poikilos Chitin"
+      },
+      "description": {
+        "chS": "绯甲虫体内的特殊物质，对增加体质\r\n有不可思议的作用，有时也被用来增\r\n加武具强度。",
+        "chT": "緋甲蟲體內的特殊物質，对增加體質\r\n有不可思议的作用，有時也被用來增\r\n加武具強度。",
+        "eng": "Scarlet chitin from a Poikilos Lightenna, resistant to elemental overload."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60218,
+      "sort_id": 60218,
+      "name": {
+        "chS": "绯甲虫的刃壳",
+        "chT": "緋甲蟲的刃殼",
+        "eng": "Poikilos Bladecarapace"
+      },
+      "description": {
+        "chS": "绯甲虫体表极其稀有的外壳，锋利程\r\n度远超其他甲壳。",
+        "chT": "緋甲蟲體表極其稀有的外殼，鋒利程\r\n度远超其他甲殼。",
+        "eng": "Sharp crimson armor plate from a Poikilos Lightenna."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60219,
+      "sort_id": 60219,
+      "name": {
+        "chS": "绯甲虫的噬龙针",
+        "chT": "緋甲蟲的噬龍針",
+        "eng": "Poikilos Dragonneedle"
+      },
+      "description": {
+        "chS": "绯甲虫尾部的尖针，蕴含了大量的灭\r\n龙之力，是所有龙种的克星。",
+        "chT": "緋甲蟲尾部的尖針，蕴含了大量的灭\r\n龍之力，是所有龍種的克星。",
+        "eng": "Crimson barb from a Poikilos Lightenna that discharges dragon energy."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 1,
+      "sell_price": 2400,
+      "buy_price": 40000
+    },
+    {
+      "id": 60220,
+      "sort_id": 60220,
+      "rarity": 9,
+      "max_carry": 99,
+      "icon_type": 36,
+      "icon_color": 7,
+      "sell_price": 10000,
+      "buy_price": 100000,
+      "name": {
+        "chS": "赤青票券",
+        "chT": "赤青票券",
+        "eng": "Crimson & Azure Ticket"
+      },
+      "description": {
+        "chS": "在灵峰讨伐电甲虫与绯甲虫，\r\n完成超特殊许可「双雷交锋」的证明。",
+        "chT": "在靈峰討伐電甲蟲與緋甲蟲，\r\n完成超特殊許可「雙雷交鋒」的證明。",
+        "eng": "Proof of surviving the Twin Storm EX hunt. Used to forge ultimate Lightenna R gear."
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55211,
+      "model_id": 317,
+      "sort_id": 55211,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "逆转时序之剑・正",
+        "chT": "逆转时序之劍・正",
+        "eng": "Chrono Reversal Blade"
+      },
+      "final_name": {
+        "chS": "逆转时序之剑・反",
+        "chT": "逆转时序之劍・反",
+        "eng": "Chrono Reversal Blade EX"
+      },
+      "limit_name": {
+        "chS": "逆转时序之剑・反",
+        "chT": "逆转时序之劍・反",
+        "eng": "Chrono Reversal Blade EX"
+      },
+      "details": {
+        "chS": "以绯甲虫甲壳锻造的大剑。\r\n赤红的纹路中流动着龙气。",
+        "chT": "以緋甲蟲甲壳鍛造的大劍。\r\n赤红的纹路中流动着龍气。",
+        "eng": "A Poikilos Lightenna greatsword brimming with crimson dragon lightning."
+      },
+      "final_details": {
+        "chS": "用绯甲虫的噬龙角强化的大剑。\r\n出击时迸发深红色的龙气。",
+        "chT": "用緋甲蟲的噬龍角强化的大劍。\r\n出擊时迸发深红色的龍气。",
+        "eng": "A Poikilos Lightenna greatsword brimming with crimson dragon lightning. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60216,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            3
+          ],
+          [
+            60211,
+            2
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60215,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nbyr\\w00",
+      "model": "mhol\\nbyr\\w00\\main",
+      "pwl": {}
+    }
+  ]
+}

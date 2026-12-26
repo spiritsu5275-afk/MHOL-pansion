@@ -1,0 +1,124 @@
+{
+  "weapon": 1,
+  "equipments": [
+    {
+      "id": 55112,
+      "sort_id": 55112,
+      "sound_request": 46,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "碎星斩",
+        "chT": "碎星斩",
+        "eng": "Starshatter Edge"
+      },
+      "final_name": {
+        "chS": "碎星斩【经纬】",
+        "chT": "碎星斩【经纬】",
+        "eng": "Starshatter Edge EX"
+      },
+      "limit_name": {
+        "chS": "碎星斩【经纬】",
+        "chT": "碎星斩【经纬】",
+        "eng": "Starshatter Edge EX"
+      },
+      "details": {
+        "chS": "采用灭星龙素材打造的片手剑。\r\n剑光一闪，恰似流星坠地。",
+        "chT": "采用滅星龍素材打造的片手劍。\r\n劍光一閃，恰似流星墜地。",
+        "eng": "An Arbiter Estrellian sword and shield forged for relentless judgment."
+      },
+      "final_details": {
+        "chS": "横斩如纬，纵斩如经。\r\n待到漫天星光织成一张大网，\r\n猎物早已无处可逃。",
+        "chT": "橫斬如緯，縱斬如經。\r\n待到漫天星光織成一張大網，\r\n獵物早已無處可逃。",
+        "eng": "An Arbiter Estrellian sword and shield forged for relentless judgment. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60115,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w01",
+      "model": "mhol\\arb\\w01\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\arb\\w01\\sub"
+    }
+  ]
+}

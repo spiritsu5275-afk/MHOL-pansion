@@ -1,0 +1,126 @@
+{
+  "weapon": 9,
+  "equipments": [
+    {
+      "id": 55118,
+      "sort_id": 55118,
+      "sound_request": 23,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "荧惑星阵=八方",
+        "chT": "荧惑星阵=八方",
+        "eng": "Eightfold Star Array"
+      },
+      "final_name": {
+        "chS": "荧惑星阵=宙域",
+        "chT": "荧惑星阵=宙域",
+        "eng": "Eightfold Star Array EX"
+      },
+      "limit_name": {
+        "chS": "荧惑星阵=宙域",
+        "chT": "荧惑星阵=宙域",
+        "eng": "Eightfold Star Array EX"
+      },
+      "details": {
+        "chS": "以灭星龙素材制成的铳枪。\r\n传说一位东方骑士以身殉城，\r\n才铸成这件威震八方的圣兵。",
+        "chT": "以滅星龍素材制成的銃槍。\r\n傳說一位東方騎士以身殉城，\r\n才鑄成這件威震八方的圣兵。",
+        "eng": "An Arbiter Estrellian gunlance with reinforced shelling output."
+      },
+      "final_details": {
+        "chS": "东方的骑士早已长眠于城下。\r\n每逢荧惑当空，城头仍会响起\r\n这柄铳枪的轰鸣。",
+        "chT": "東方的騎士早已長眠于城下。\r\n每逢熒惑當空，城頭仍會響起\r\n這柄銃槍的轟鳴。",
+        "eng": "An Arbiter Estrellian gunlance with reinforced shelling output. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "shoot_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "shoot_level": 8,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60115,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w09",
+      "model": "mhol\\arb\\w09\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\arb\\w09\\sub"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "mhol_beetles"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+libm = "0.2"
+mhgu-sdk = { path = "d:/MHGU/_sdk/mhgu-mods/crates/mhgu-sdk" }
+mhfz-sdk = { path = "d:/MHGU/_sdk/mhgu-mods/crates/mhfz-sdk" }
+mhgu-forge = "1.5.0"
+

@@ -1,0 +1,10 @@
+[build]
+target = "armv7a-none-eabi.json"
+
+[target.'cfg(target_os = "switch")']
+rustflags = ["-C", "link-arg=-Tlink/switch32.ld", "-C", "link-arg=--build-id=sha1"]
+
+[unstable]
+build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
+json-target-spec = true

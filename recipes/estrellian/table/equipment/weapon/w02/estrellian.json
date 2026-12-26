@@ -1,0 +1,103 @@
+{
+  "weapon": 2,
+  "equipments": [
+    {
+      "id": 55102,
+      "sort_id": 55102,
+      "sound_request": 56,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "先锋兜锤",
+        "chT": "先锋兜錘",
+        "eng": "Vanguard Starhammer"
+      },
+      "final_name": {
+        "chS": "先锋兜锤・日冕",
+        "chT": "先锋兜錘・日冕",
+        "eng": "Vanguard Starhammer EX"
+      },
+      "limit_name": {
+        "chS": "先锋兜锤・日冕",
+        "chT": "先锋兜錘・日冕",
+        "eng": "Vanguard Starhammer EX"
+      },
+      "details": {
+        "chS": "以星龙素材打造的锤。\r\n星羽蝶的微光沿着纹路流动。",
+        "chT": "以星龍素材打造的錘。\r\n星羽蝶的微光沿着纹路流动。",
+        "eng": "A heavy hammer forged from Estrellian cortex that crushes foes like a comet."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的星龙锤。\r\n光芒如群星汇聚。",
+        "chT": "以乾元玉强化的星龍錘。\r\n光芒如群星汇聚。",
+        "eng": "A heavy hammer forged from Estrellian cortex that crushes foes like a comet. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 290,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 20,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                2
+              ],
+              [
+                60104,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 10,
+          "slots": 2,
+          "element_value": 25,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            3
+          ],
+          [
+            60104,
+            2
+          ],
+          [
+            60101,
+            2
+          ],
+          [
+            60100,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\est\\w02",
+      "model": "mhol\\est\\w02\\main",
+      "pwl": {}
+    }
+  ]
+}

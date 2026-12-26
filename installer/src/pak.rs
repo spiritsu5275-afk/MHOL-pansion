@@ -1,0 +1,375 @@
+//! Legal MHOL client verification & zero-unpack CryEngine PAK / unpacked directory reader.
+//! Strictly verifies the user owns a legitimate local MHOL client and supports direct
+//! streaming reads (Stored + Deflate) plus optional user-supplied PAK decryption config
+//! (`pak_decrypt.json`, zero hardcoded proprietary keys) without unpacking 20-30 GB to disk.
+use flate2::read::DeflateDecoder;
+use serde::Deserialize;
+use std::collections::HashMap;
+use std::fs::{self, File};
+use std::io::{Read, Seek, SeekFrom};
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ClientKind {
+    PakArchive { pak_count: usize, encrypted_paks: usize },
+    UnpackedDirectory,
+    Hybrid { pak_count: usize, encrypted_paks: usize },
+}
+
+#[derive(Debug, Clone)]
+pub struct ClientProbe {
+    pub kind: ClientKind,
+    pub indexed_files: usize,
+    pub verified_modules: Vec<String>,
+    pub missing_by_module: Vec<(String, Vec<String>)>,
+}
+
+/// Optional user-supplied decryption config (`pak_decrypt.json`) for encrypted local PAK containers.
+/// Never bundles proprietary keys; users who own a legal encrypted client may supply a local key file.
+#[derive(Debug, Clone, Deserialize)]
+pub struct PakDecryptConfig {
+    #[serde(default)]
+    pub xor_key_hex: Option<String>,
+}
+
+impl PakDecryptConfig {
+    fn load_optional(root: &Path) -> Option<Self> {
+        for candidate in [root.join("pak_decrypt.json"), PathBuf::from("pak_decrypt.json")] {
+            if candidate.is_file() {
+                if let Ok(raw) = fs::read_to_string(&candidate) {
+                    if let Ok(cfg) = serde_json::from_str::<Self>(&raw) {
+                        return Some(cfg);
+                    }
+                }
+            }
+        }
+        None
+    }
+
+    fn xor_bytes(&self) -> Option<Vec<u8>> {
+        let hex = self.xor_key_hex.as_deref()?.trim();
+        if hex.is_empty() || !hex.len().is_multiple_of(2) {
+            return None;
+        }
+        let mut out = Vec::with_capacity(hex.len() / 2);
+        for pair in hex.as_bytes().chunks_exact(2) {
+            let s = std::str::from_utf8(pair).ok()?;
+            out.push(u8::from_str_radix(s, 16).ok()?);
+        }
+        Some(out)
+    }
+}
+
+pub struct ClientIndex {
+    entries: HashMap<String, SourceLoc>,
+    pub pak_count: usize,
+    pub encrypted_paks: usize,
+    decrypt_xor: Option<Vec<u8>>,
+}
+
+#[derive(Debug, Clone)]
+pub enum SourceLoc {
+    Disk(PathBuf),
+    Pak {
+        pak_path: PathBuf,
+        local_header_offset: u64,
+        compressed_size: u64,
+        uncompressed_size: u64,
+        method: u16,
+        encrypted: bool,
+    },
+}
+
+fn norm(s: &str) -> String {
+    s.replace('\\', "/")
+        .trim_start_matches('/')
+        .to_ascii_lowercase()
+}
+
+fn read_u16_le(b: &[u8], off: usize) -> u16 {
+    u16::from_le_bytes([b[off], b[off + 1]])
+}
+
+fn read_u32_le(b: &[u8], off: usize) -> u32 {
+    u32::from_le_bytes([b[off], b[off + 1], b[off + 2], b[off + 3]])
+}
+
+fn index_pak_file(pak_path: &Path, out: &mut HashMap<String, SourceLoc>) -> Result<bool, String> {
+    let mut f = File::open(pak_path).map_err(|e| format!("open {}: {e}", pak_path.display()))?;
+    let len = f.metadata().map_err(|e| e.to_string())?.len();
+    if len < 22 {
+        return Ok(false);
+    }
+
+    let tail_len = len.min(65557) as usize;
+    f.seek(SeekFrom::End(-(tail_len as i64)))
+        .map_err(|e| e.to_string())?;
+    let mut tail = vec![0u8; tail_len];
+    f.read_exact(&mut tail).map_err(|e| e.to_string())?;
+
+    let mut eocd_pos = None;
+    for i in (0..=tail_len - 22).rev() {
+        if tail[i..i + 4] == [0x50, 0x4b, 0x05, 0x06] {
+            eocd_pos = Some(i);
+            break;
+        }
+    }
+    let Some(pos) = eocd_pos else {
+        return Ok(true);
+    };
+
+    let cd_size = read_u32_le(&tail, pos + 12) as usize;
+    let cd_offset = read_u32_le(&tail, pos + 16) as u64;
+    if cd_offset + (cd_size as u64) > len {
+        return Ok(true);
+    }
+
+    f.seek(SeekFrom::Start(cd_offset))
+        .map_err(|e| e.to_string())?;
+    let mut cd = vec![0u8; cd_size];
+    f.read_exact(&mut cd).map_err(|e| e.to_string())?;
+
+    let mut cur = 0usize;
+    let mut any_encrypted = false;
+    while cur + 46 <= cd.len() {
+        if cd[cur..cur + 4] != [0x50, 0x4b, 0x01, 0x02] {
+            break;
+        }
+        let gp_flag = read_u16_le(&cd, cur + 8);
+        let method = read_u16_le(&cd, cur + 10);
+        let comp_size = read_u32_le(&cd, cur + 20) as u64;
+        let uncomp_size = read_u32_le(&cd, cur + 24) as u64;
+        let name_len = read_u16_le(&cd, cur + 28) as usize;
+        let extra_len = read_u16_le(&cd, cur + 30) as usize;
+        let comment_len = read_u16_le(&cd, cur + 32) as usize;
+        let lfh_off = read_u32_le(&cd, cur + 42) as u64;
+        let name_start = cur + 46;
+        let name_end = name_start + name_len;
+        if name_end > cd.len() {
+            break;
+        }
+        let encrypted = (gp_flag & 1) != 0;
+        if encrypted {
+            any_encrypted = true;
+        }
+        if let Ok(raw_name) = std::str::from_utf8(&cd[name_start..name_end]) {
+            let key = norm(raw_name);
+            if !key.ends_with('/') {
+                out.insert(
+                    key,
+                    SourceLoc::Pak {
+                        pak_path: pak_path.to_path_buf(),
+                        local_header_offset: lfh_off,
+                        compressed_size: comp_size,
+                        uncompressed_size: uncomp_size,
+                        method,
+                        encrypted,
+                    },
+                );
+            }
+        }
+        cur = name_end + extra_len + comment_len;
+    }
+    Ok(any_encrypted)
+}
+
+fn scan_dir(root: &Path, dir: &Path, depth: usize, idx: &mut ClientIndex) {
+    if depth > 8 {
+        return;
+    }
+    let Ok(rd) = fs::read_dir(dir) else {
+        return;
+    };
+    for ent in rd.flatten() {
+        let p = ent.path();
+        let Ok(ft) = ent.file_type() else {
+            continue;
+        };
+        if ft.is_dir() {
+            scan_dir(root, &p, depth + 1, idx);
+        } else if ft.is_file() {
+            let ext = p
+                .extension()
+                .and_then(|s| s.to_str())
+                .map(|s| s.to_ascii_lowercase())
+                .unwrap_or_default();
+            if ext == "pak" {
+                idx.pak_count += 1;
+                if let Ok(enc) = index_pak_file(&p, &mut idx.entries) {
+                    if enc {
+                        idx.encrypted_paks += 1;
+                    }
+                }
+            } else if matches!(
+                ext.as_str(),
+                "chr" | "cgf" | "dds" | "caf" | "xml" | "fsb" | "png" | "mtl"
+            ) {
+                if let Ok(rel) = p.strip_prefix(root) {
+                    let full_key = norm(&rel.to_string_lossy());
+                    idx.entries.insert(full_key.clone(), SourceLoc::Disk(p.clone()));
+                    for anchor in ["objects/", "animations/", "sounds/", "libs/", "ui/"] {
+                        if let Some(pos) = full_key.find(anchor) {
+                            idx.entries
+                                .entry(full_key[pos..].to_string())
+                                .or_insert_with(|| SourceLoc::Disk(p.clone()));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+impl ClientIndex {
+    pub fn open(root: &Path) -> Result<Self, String> {
+        if !root.is_dir() {
+            return Err(format!("MHOL client path does not exist: {}", root.display()));
+        }
+        let decrypt_xor = PakDecryptConfig::load_optional(root).and_then(|c| c.xor_bytes());
+        let mut idx = Self {
+            entries: HashMap::new(),
+            pak_count: 0,
+            encrypted_paks: 0,
+            decrypt_xor,
+        };
+        scan_dir(root, root, 0, &mut idx);
+        Ok(idx)
+    }
+
+    fn locate(&self, logical_path: &str) -> Option<&SourceLoc> {
+        let needle = norm(logical_path);
+        if let Some(loc) = self.entries.get(&needle) {
+            return Some(loc);
+        }
+        let suffix = format!("/{needle}");
+        self.entries
+            .iter()
+            .find(|(k, _)| k.ends_with(&suffix))
+            .map(|(_, v)| v)
+    }
+
+    pub fn has_asset(&self, logical_path: &str) -> bool {
+        let needle = norm(logical_path);
+        if self.entries.contains_key(&needle) {
+            return true;
+        }
+        if needle.ends_with('/') {
+            return self
+                .entries
+                .keys()
+                .any(|k| k.starts_with(&needle) || k.contains(&format!("/{needle}")));
+        }
+        self.locate(logical_path).is_some()
+    }
+
+    /// List all indexed logical paths containing `prefix` and ending with `ext` (case-insensitive).
+    pub fn list_matching(&self, prefix: &str, ext: &str) -> Vec<String> {
+        let p = norm(prefix);
+        let e = ext.to_ascii_lowercase();
+        let mut out: Vec<String> = self
+            .entries
+            .keys()
+            .filter(|k| (k.starts_with(&p) || k.contains(&format!("/{p}"))) && k.ends_with(&e))
+            .cloned()
+            .collect();
+        out.sort();
+        out.dedup();
+        out
+    }
+
+    /// Stream-read an asset directly from disk or inside a CryEngine `.pak` (Stored / Deflate).
+    pub fn read_bytes(&self, logical_path: &str) -> Result<Vec<u8>, String> {
+        let loc = self
+            .locate(logical_path)
+            .ok_or_else(|| format!("Asset not found in MHOL client: {logical_path}"))?;
+        match loc {
+            SourceLoc::Disk(p) => fs::read(p).map_err(|e| format!("read {}: {e}", p.display())),
+            SourceLoc::Pak {
+                pak_path,
+                local_header_offset,
+                compressed_size,
+                uncompressed_size,
+                method,
+                encrypted,
+            } => {
+                if *encrypted && self.decrypt_xor.is_none() {
+                    return Err(format!(
+                        "Encrypted PAK entry {logical_path} in {} requires unpacked client or pak_decrypt.json",
+                        pak_path.display()
+                    ));
+                }
+                let mut f = File::open(pak_path)
+                    .map_err(|e| format!("open {}: {e}", pak_path.display()))?;
+                f.seek(SeekFrom::Start(*local_header_offset))
+                    .map_err(|e| e.to_string())?;
+                let mut lfh = [0u8; 30];
+                f.read_exact(&mut lfh).map_err(|e| e.to_string())?;
+                if lfh[0..4] != [0x50, 0x4b, 0x03, 0x04] {
+                    return Err(format!("Invalid ZIP local header in {}", pak_path.display()));
+                }
+                let name_len = read_u16_le(&lfh, 26) as u64;
+                let extra_len = read_u16_le(&lfh, 28) as u64;
+                f.seek(SeekFrom::Current((name_len + extra_len) as i64))
+                    .map_err(|e| e.to_string())?;
+                let mut raw = vec![0u8; *compressed_size as usize];
+                f.read_exact(&mut raw).map_err(|e| e.to_string())?;
+                if *encrypted {
+                    if let Some(key) = &self.decrypt_xor {
+                        for (i, b) in raw.iter_mut().enumerate() {
+                            *b ^= key[i % key.len()];
+                        }
+                    }
+                }
+                match *method {
+                    0 => Ok(raw),
+                    8 => {
+                        let mut out = Vec::with_capacity(*uncompressed_size as usize);
+                        let mut dec = DeflateDecoder::new(&raw[..]);
+                        dec.read_to_end(&mut out)
+                            .map_err(|e| format!("deflate {logical_path}: {e}"))?;
+                        Ok(out)
+                    }
+                    m => Err(format!("Unsupported PAK compression method {m} for {logical_path}")),
+                }
+            }
+        }
+    }
+
+    pub fn probe(&self, selected_modules: &[(&str, &[&str])]) -> ClientProbe {
+        let has_disk = self.entries.values().any(|v| matches!(v, SourceLoc::Disk(_)));
+        let kind = match (self.pak_count > 0, has_disk) {
+            (true, false) => ClientKind::PakArchive {
+                pak_count: self.pak_count,
+                encrypted_paks: self.encrypted_paks,
+            },
+            (false, _) => ClientKind::UnpackedDirectory,
+            (true, true) => ClientKind::Hybrid {
+                pak_count: self.pak_count,
+                encrypted_paks: self.encrypted_paks,
+            },
+        };
+
+        let mut verified = Vec::new();
+        let mut missing_by_module = Vec::new();
+        for (mod_id, reqs) in selected_modules {
+            let mut missing = Vec::new();
+            for r in *reqs {
+                if !self.has_asset(r) {
+                    missing.push((*r).to_string());
+                }
+            }
+            if missing.is_empty() {
+                verified.push((*mod_id).to_string());
+            } else {
+                missing_by_module.push(((*mod_id).to_string(), missing));
+            }
+        }
+
+        ClientProbe {
+            kind,
+            indexed_files: self.entries.len(),
+            verified_modules: verified,
+            missing_by_module,
+        }
+    }
+}

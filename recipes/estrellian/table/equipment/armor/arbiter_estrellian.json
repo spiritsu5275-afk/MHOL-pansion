@@ -1,0 +1,1824 @@
+{
+  "equipments": [
+    {
+      "id": 60014,
+      "part": 0,
+      "sort_id": 60014,
+      "model_id": 60014,
+      "name": {
+        "chS": "折威【铁胄】・S",
+        "chT": "折威【铁胄】・S",
+        "eng": "Zhewei Helm S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的头盔。\r\n胄顶的一抹金光，\r\n在猎人队伍中格外醒目。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的頭盔。\r\n胄頂的一抹金光，\r\n在獵人隊伍中格外醒目。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Blademaster armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\helm",
+        "female": "arc\\mhol\\arb\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\helm",
+        "female": "mhol\\arb\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60119,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60014,
+      "part": 1,
+      "sort_id": 60014,
+      "model_id": 60014,
+      "name": {
+        "chS": "折威【束甲】・S",
+        "chT": "折威【束甲】・S",
+        "eng": "Zhewei Mail S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的胸部防具。\r\n层层腹甲紧扣，鳞片开合之间，\r\n露出一线灿烂的金色。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的胸部防具。\r\n層層腹甲緊扣，鱗片開合之間，\r\n露出一線燦爛的金色。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Blademaster armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\body",
+        "female": "arc\\mhol\\arb\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\body",
+        "female": "mhol\\arb\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60115,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60014,
+      "part": 2,
+      "sort_id": 60014,
+      "model_id": 60014,
+      "name": {
+        "chS": "折威【披膊】・S",
+        "chT": "折威【披膊】・S",
+        "eng": "Zhewei Vambraces S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腕部防具。\r\n工匠把金线藏在甲片之下，\r\n举剑时才看得见羽蝶的纹样。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腕部防具。\r\n工匠把金線藏在甲片之下，\r\n舉劍時才看得見羽蝶的紋樣。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Blademaster armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          109,
+          4
+        ],
+        [
+          110,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\arm",
+        "female": "arc\\mhol\\arb\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\arm",
+        "female": "mhol\\arb\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60120,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60014,
+      "part": 3,
+      "sort_id": 60014,
+      "model_id": 60014,
+      "name": {
+        "chS": "折威【袍肚】・S",
+        "chT": "折威【袍肚】・S",
+        "eng": "Zhewei Faulds S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腰部防具。\r\n腰间绣着一双金色蝶翼，\r\n猎人转身时，羽蝶也随之起舞。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腰部防具。\r\n腰間繡著一雙金色蝶翼，\r\n獵人轉身時，羽蝶也隨之起舞。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Blademaster armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          109,
+          4
+        ],
+        [
+          110,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\wst",
+        "female": "arc\\mhol\\arb\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\wst",
+        "female": "mhol\\arb\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60118,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60014,
+      "part": 4,
+      "sort_id": 60014,
+      "model_id": 60014,
+      "name": {
+        "chS": "折威【胫甲】・S",
+        "chT": "折威【胫甲】・S",
+        "eng": "Zhewei Greaves S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腿部防具。\r\n金色的鳞片一路排至足尖，\r\n奔跑时恰似流星掠过草丛。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腿部防具。\r\n金色的鱗片一路排至足尖，\r\n奔跑時恰似流星掠過草叢。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Blademaster armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\leg",
+        "female": "arc\\mhol\\arb\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\leg",
+        "female": "mhol\\arb\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 190,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60117,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60015,
+      "part": 0,
+      "sort_id": 60015,
+      "model_id": 60015,
+      "name": {
+        "chS": "帝廷【兜鏊】・S",
+        "chT": "帝廷【兜鏊】・S",
+        "eng": "Diting Cap S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的战帽。\r\n帽檐遮去了耀眼的日光，\r\n只在边上留下一抹金色。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的戰帽。\r\n帽檐遮去了耀眼的日光，\r\n只在邊上留下一抹金色。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Gunner armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\helm",
+        "female": "arc\\mhol\\arb\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\helm",
+        "female": "mhol\\arb\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60119,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60015,
+      "part": 1,
+      "sort_id": 60015,
+      "model_id": 60015,
+      "name": {
+        "chS": "帝廷【护甲】・S",
+        "chT": "帝廷【護甲】・S",
+        "eng": "Diting Vest S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的胸部防具。\r\n胸前的金纹随呼吸起伏，\r\n宛如一只停在枝头的羽蝶。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的胸部防具。\r\n胸前的金紋隨呼吸起伏，\r\n宛如一只停在枝頭的羽蝶。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Gunner armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\body",
+        "female": "arc\\mhol\\arb\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\body",
+        "female": "mhol\\arb\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60115,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60015,
+      "part": 2,
+      "sort_id": 60015,
+      "model_id": 60015,
+      "name": {
+        "chS": "帝廷【蟒袖】・S",
+        "chT": "帝廷【蟒袖】・S",
+        "eng": "Diting Guards S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腕部防具。\r\n袖口饰有细密的金鳞，\r\n引弓时一片片舒展开来。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腕部防具。\r\n袖口飾有細密的金鱗，\r\n引弓時一片片舒展開來。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Gunner armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          109,
+          4
+        ],
+        [
+          110,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\arm",
+        "female": "arc\\mhol\\arb\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\arm",
+        "female": "mhol\\arb\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60120,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60015,
+      "part": 3,
+      "sort_id": 60015,
+      "model_id": 60015,
+      "name": {
+        "chS": "帝廷【笏带】・S",
+        "chT": "帝廷【笏带】・S",
+        "eng": "Diting Coat S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腰部防具。\r\n腰带上缀有金色的蝶翅，\r\n风向稍变，蝶翅便轻轻颤动。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腰部防具。\r\n腰帶上綴有金色的蝶翅，\r\n風向稍變，蝶翅便輕輕顫動。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Gunner armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          109,
+          4
+        ],
+        [
+          110,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\wst",
+        "female": "arc\\mhol\\arb\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\wst",
+        "female": "mhol\\arb\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60118,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60015,
+      "part": 4,
+      "sort_id": 60015,
+      "model_id": 60015,
+      "name": {
+        "chS": "帝廷【卫足】・S",
+        "chT": "帝廷【卫足】・S",
+        "eng": "Diting Leggings S"
+      },
+      "details": {
+        "chS": "使用灭星龙素材打造的腿部防具。\r\n足踝处只嵌了一片金鳞，\r\n俯身潜行时便隐入草间。\r\n升至LV2需超特灭星龙票券一张。",
+        "chT": "使用滅星龍素材打造的腿部防具。\r\n足踝處只嵌了一片金鱗，\r\n俯身潛行時便隱入草間。\r\n升至LV2需超特滅星龍票券一張。",
+        "eng": "Arbiter Estrellian Gunner armor. Upgrade to Lv2 (R) with an EX Arbiter Ticket to unlock set skills."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 13000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          191,
+          2
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\leg",
+        "female": "arc\\mhol\\arb\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\leg",
+        "female": "mhol\\arb\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60125,
+                1
+              ],
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            2
+          ],
+          [
+            60112,
+            2
+          ],
+          [
+            60117,
+            1
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60016,
+      "part": 0,
+      "sort_id": 60016,
+      "model_id": 60016,
+      "name": {
+        "chS": "折威【铁胄】・R",
+        "chT": "折威【铁胄】・R",
+        "eng": "Zhewei Helm R"
+      },
+      "details": {
+        "chS": "灭星龙的刚角高踞胄顶。\r\n角尖的金光为同伴指引归途。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "滅星龍的剛角高踞胄頂。\r\n角尖的金光為同伴指引歸途。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Blademaster armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\helm",
+        "female": "arc\\mhol\\arb\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\helm",
+        "female": "mhol\\arb\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 190
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60016,
+      "part": 1,
+      "sort_id": 60016,
+      "model_id": 60016,
+      "name": {
+        "chS": "折威【束甲】・R",
+        "chT": "折威【束甲】・R",
+        "eng": "Zhewei Mail R"
+      },
+      "details": {
+        "chS": "灭星龙的重腹甲护住胸膛，\r\n甲上的金纹恰似一片星空。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "滅星龍的重腹甲護住胸膛，\r\n甲上的金紋恰似一片星空。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Blademaster armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\body",
+        "female": "arc\\mhol\\arb\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\body",
+        "female": "mhol\\arb\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 190
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60016,
+      "part": 2,
+      "sort_id": 60016,
+      "model_id": 60016,
+      "name": {
+        "chS": "折威【披膊】・R",
+        "chT": "折威【披膊】・R",
+        "eng": "Zhewei Vambraces R"
+      },
+      "details": {
+        "chS": "以灭星龙的厚鳞层层披覆。\r\n挥剑时，金蝶沿着手臂飞起。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "以滅星龍的厚鱗層層披覆。\r\n揮劍時，金蝶沿著手臂飛起。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Blademaster armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          4
+        ],
+        [
+          77,
+          4
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          109,
+          5
+        ],
+        [
+          110,
+          5
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\arm",
+        "female": "arc\\mhol\\arb\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\arm",
+        "female": "mhol\\arb\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 190
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60016,
+      "part": 3,
+      "sort_id": 60016,
+      "model_id": 60016,
+      "name": {
+        "chS": "折威【袍肚】・R",
+        "chT": "折威【袍肚】・R",
+        "eng": "Zhewei Faulds R"
+      },
+      "details": {
+        "chS": "以星羽蝶的翅织成的腰甲。\r\n夜色越深，蝶翼越是明亮。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "以星羽蝶的翅織成的腰甲。\r\n夜色越深，蝶翼越是明亮。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Blademaster armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          4
+        ],
+        [
+          77,
+          4
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          109,
+          5
+        ],
+        [
+          110,
+          5
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\wst",
+        "female": "arc\\mhol\\arb\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\wst",
+        "female": "mhol\\arb\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 190
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60016,
+      "part": 4,
+      "sort_id": 60016,
+      "model_id": 60016,
+      "name": {
+        "chS": "折威【胫甲】・R",
+        "chT": "折威【胫甲】・R",
+        "eng": "Zhewei Greaves R"
+      },
+      "details": {
+        "chS": "灭星龙的金鳞紧贴双腿，\r\n踏过夜露，身后留下一串星光。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "滅星龍的金鱗緊貼雙腿，\r\n踏過夜露，身后留下一串星光。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Blademaster armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mk\\leg",
+        "female": "arc\\mhol\\arb\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\arb\\mk\\leg",
+        "female": "mhol\\arb\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 190
+        },
+        {
+          "defense": 230
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60017,
+      "part": 0,
+      "sort_id": 60017,
+      "model_id": 60017,
+      "name": {
+        "chS": "帝廷【兜鏊】・R",
+        "chT": "帝廷【兜鏊】・R",
+        "eng": "Diting Cap R"
+      },
+      "details": {
+        "chS": "射手帽檐下垂着一对蝶翼，\r\n隔着金色的薄翅也能望见远星。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "射手帽檐下垂著一對蝶翼，\r\n隔著金色的薄翅也能望見遠星。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Gunner armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\helm",
+        "female": "arc\\mhol\\arb\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\helm",
+        "female": "mhol\\arb\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60017,
+      "part": 1,
+      "sort_id": 60017,
+      "model_id": 60017,
+      "name": {
+        "chS": "帝廷【护甲】・R",
+        "chT": "帝廷【護甲】・R",
+        "eng": "Diting Vest R"
+      },
+      "details": {
+        "chS": "射手胸前的金蝶敛起双翼。\r\n屏息之时，连星光也静止了。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "射手胸前的金蝶斂起雙翼。\r\n屏息之時，連星光也靜止了。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Gunner armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\body",
+        "female": "arc\\mhol\\arb\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\body",
+        "female": "mhol\\arb\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60017,
+      "part": 2,
+      "sort_id": 60017,
+      "model_id": 60017,
+      "name": {
+        "chS": "帝廷【蟒袖】・R",
+        "chT": "帝廷【蟒袖】・R",
+        "eng": "Diting Guards R"
+      },
+      "details": {
+        "chS": "射手袖上的金鳞叠成蟒纹，\r\n每当弦响，金蟒便昂首欲出。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "射手袖上的金鱗疊成蟒紋，\r\n每當弦響，金蟒便昂首欲出。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Gunner armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          4
+        ],
+        [
+          77,
+          4
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          109,
+          5
+        ],
+        [
+          110,
+          5
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\arm",
+        "female": "arc\\mhol\\arb\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\arm",
+        "female": "mhol\\arb\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60017,
+      "part": 3,
+      "sort_id": 60017,
+      "model_id": 60017,
+      "name": {
+        "chS": "帝廷【笏带】・R",
+        "chT": "帝廷【笏带】・R",
+        "eng": "Diting Coat R"
+      },
+      "details": {
+        "chS": "射手腰间的蝶翼薄如轻纱，\r\n连箭羽带起的微风也能察觉。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "射手腰間的蝶翼薄如輕紗，\r\n連箭羽帶起的微風也能察覺。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Gunner armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          76,
+          4
+        ],
+        [
+          77,
+          4
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          109,
+          5
+        ],
+        [
+          110,
+          5
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\wst",
+        "female": "arc\\mhol\\arb\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\wst",
+        "female": "mhol\\arb\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    },
+    {
+      "id": 60017,
+      "part": 4,
+      "sort_id": 60017,
+      "model_id": 60017,
+      "name": {
+        "chS": "帝廷【卫足】・R",
+        "chT": "帝廷【卫足】・R",
+        "eng": "Diting Leggings R"
+      },
+      "details": {
+        "chS": "射手循着星光无声前行，\r\n足边的金蝶仍在酣睡。\r\nLV2三件【灭星龙之力】\r\nLV2五件【灭星龙之魂】",
+        "chT": "射手循著星光無聲前行，\r\n足邊的金蝶仍在酣睡。\r\nLV2三件【滅星龍之力】\r\nLV2五件【滅星龍之魂】",
+        "eng": "Ultimate Arbiter Estrellian R Gunner armor. Activates Arbiter's Power (3pc) and Arbiter's Soul (5pc)."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 21000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          76,
+          3
+        ],
+        [
+          77,
+          3
+        ],
+        [
+          191,
+          3
+        ],
+        [
+          108,
+          4
+        ],
+        [
+          96,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        0,
+        5
+      ],
+      "archive": {
+        "male": "arc\\mhol\\arb\\mg\\leg",
+        "female": "arc\\mhol\\arb\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\arb\\mg\\leg",
+        "female": "mhol\\arb\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 150
+        }
+      ],
+      "traits": [
+        {
+          "template": "estrellian:arbiter_power"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "weapon": 0,
+  "equipments": [
+    {
+      "id": 55111,
+      "sort_id": 55111,
+      "sound_request": 51,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "毁灭冲击=行星",
+        "chT": "毁灭冲击=行星",
+        "eng": "Planetary Ruin"
+      },
+      "final_name": {
+        "chS": "毁灭冲击=恒星",
+        "chT": "毁灭冲击=恒星",
+        "eng": "Planetary Ruin EX"
+      },
+      "limit_name": {
+        "chS": "毁灭冲击=恒星",
+        "chT": "毁灭冲击=恒星",
+        "eng": "Planetary Ruin EX"
+      },
+      "details": {
+        "chS": "仿照灭星龙的形态打造的大剑，\r\n每一次斩击都会使大地震撼。",
+        "chT": "仿照滅星龍的形態打造的大劍，\r\n每一次斬擊都會使大地震撼。",
+        "eng": "An Arbiter Estrellian greatsword brimming with destructive starfire."
+      },
+      "final_details": {
+        "chS": "将灭星龙的乾元玉嵌入剑身。\r\n一剑挥下，耀眼的星光散尽，\r\n大地仍在震颤。",
+        "chT": "將滅星龍的乾元玉嵌入劍身。\r\n一劍揮下，耀眼的星光散盡，\r\n大地仍在震顫。",
+        "eng": "An Arbiter Estrellian greatsword brimming with destructive starfire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60119,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w00",
+      "model": "mhol\\arb\\w00\\main",
+      "pwl": {}
+    }
+  ]
+}

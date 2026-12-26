@@ -1,0 +1,125 @@
+{
+  "weapon": 9,
+  "equipments": [
+    {
+      "id": 55218,
+      "model_id": 317,
+      "sort_id": 55218,
+      "sound_request": 23,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 2,
+      "name": {
+        "chS": "轰击五星・圣银",
+        "chT": "轰擊五星・圣銀",
+        "eng": "Five-Star Silver Cannon"
+      },
+      "final_name": {
+        "chS": "轰击五星・圣金",
+        "chT": "轰擊五星・圣金",
+        "eng": "Five-Star Silver Cannon EX"
+      },
+      "limit_name": {
+        "chS": "轰击五星・圣金",
+        "chT": "轰擊五星・圣金",
+        "eng": "Five-Star Silver Cannon EX"
+      },
+      "details": {
+        "chS": "以绯甲虫甲壳锻造的铳枪。\r\n赤红的纹路中流动着龙气。",
+        "chT": "以緋甲蟲甲壳鍛造的銃槍。\r\n赤红的纹路中流动着龍气。",
+        "eng": "A Poikilos Lightenna gunlance engineered for devastating burst shells."
+      },
+      "final_details": {
+        "chS": "用绯甲虫的噬龙角强化的铳枪。\r\n出击时迸发深红色的龙气。",
+        "chT": "用緋甲蟲的噬龍角强化的銃槍。\r\n出擊时迸发深红色的龍气。",
+        "eng": "A Poikilos Lightenna gunlance engineered for devastating burst shells. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 84,
+          "sharpness_level": 10,
+          "shoot_level": 4,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60216,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 119,
+          "sharpness_level": 10,
+          "shoot_level": 4,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            3
+          ],
+          [
+            60211,
+            2
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60215,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nbyr\\w09",
+      "model": "mhol\\nbyr\\w09\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\nbyr\\w09\\sub"
+    }
+  ]
+}

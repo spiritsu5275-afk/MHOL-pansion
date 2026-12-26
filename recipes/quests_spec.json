@@ -1,0 +1,2216 @@
+{
+  "schema": "mhol-pansion-quests-spec-v1",
+  "zero_asset_distribution": true,
+  "quests": [
+    {
+      "module": "mhol-estrellian",
+      "quest_id": 16000101,
+      "template_quest_id": 11345,
+      "map_id": 13,
+      "quest_type": 1,
+      "star": 13,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 21300,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        113,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          113,
+          0,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          113,
+          1,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          0,
+          100,
+          0,
+          0,
+          3
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m13em113_00",
+        "b_m13em113_01",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931130",
+        "rem_230082",
+        "rem_530033",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m13em113_00",
+          "area": 3,
+          "yaw": 6.0,
+          "pos": [
+            -371.0,
+            180.0,
+            -2414.0
+          ]
+        },
+        {
+          "name": "b_m13em113_01",
+          "area": 3,
+          "yaw": -39.0,
+          "pos": [
+            -476.0,
+            180.0,
+            -2469.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931130",
+          "flags": [
+            1,
+            12,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60100,
+              1,
+              40
+            ],
+            [
+              60101,
+              1,
+              16
+            ],
+            [
+              60102,
+              1,
+              13
+            ],
+            [
+              60103,
+              1,
+              9
+            ],
+            [
+              60104,
+              1,
+              3
+            ],
+            [
+              60105,
+              1,
+              4
+            ],
+            [
+              60106,
+              1,
+              4
+            ],
+            [
+              60107,
+              1,
+              4
+            ],
+            [
+              60108,
+              1,
+              4
+            ],
+            [
+              60109,
+              1,
+              1
+            ],
+            [
+              60110,
+              1,
+              1
+            ],
+            [
+              60111,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "Advanced: Estrellian",
+          "client": "Hunters Guild",
+          "description": "Estrellian is a mystery. This\r\nfiery creature has a restless\r\ntemper to match its flames.",
+          "objective": "Slay an Estrellian",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "Expert : Estrellian",
+          "client": "Guilde",
+          "description": "L’Estrellian reste un mystère.\r\nCette créature de feu a un\r\ntempérament tout aussi ardent.",
+          "objective": "Terrasser un Estrellian",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "Profi: Estrellian",
+          "client": "Jägergilde",
+          "description": "Der Estrellian ist ein Rätsel.\r\nDieses feurige Wesen hat ein\r\nebenso hitziges Gemüt.",
+          "objective": "Erlege einen Estrellian",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "Avanzata: Estrellian",
+          "client": "Gilda",
+          "description": "L’Estrellian è un mistero.\r\nQuesta creatura di fuoco ha un\r\ntemperamento altrettanto\r\nardente.",
+          "objective": "Uccidi un Estrellian",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "Avanzada: Estrellian",
+          "client": "Gremio",
+          "description": "El Estrellian es un misterio.\r\nEsta criatura de fuego tiene un\r\ncarácter igual de ardiente.",
+          "objective": "Abate a un Estrellian",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "摘星之人",
+          "client": "娜西卡",
+          "description": "終於一切就緒，\r\n在大家的祝福下，\r\n出發前往與星龍做了斷吧。",
+          "objective": "討伐星龍",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "摘星之人",
+          "client": "娜西卡",
+          "description": "终于一切就绪，\r\n在大家的祝福下，\r\n出发前往与星龙做了断吧。",
+          "objective": "讨伐星龙",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-estrellian",
+      "quest_id": 16000102,
+      "template_quest_id": 11408,
+      "map_id": 5,
+      "quest_type": 1,
+      "star": 13,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 21300,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        113,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          113,
+          4,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          113,
+          5,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          0,
+          100,
+          0,
+          0,
+          3
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m05em113_04",
+        "b_m05em113_05",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931135",
+        "rem_230082",
+        "rem_530033",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m05em113_04",
+          "area": 7,
+          "yaw": 51.0,
+          "pos": [
+            -2833.0,
+            20.0,
+            2303.0
+          ]
+        },
+        {
+          "name": "b_m05em113_05",
+          "area": 7,
+          "yaw": 6.0,
+          "pos": [
+            -2938.0,
+            20.0,
+            2248.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931135",
+          "flags": [
+            1,
+            12,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60126,
+              1,
+              40
+            ],
+            [
+              60127,
+              1,
+              16
+            ],
+            [
+              60128,
+              1,
+              13
+            ],
+            [
+              60129,
+              1,
+              9
+            ],
+            [
+              60130,
+              1,
+              3
+            ],
+            [
+              60131,
+              1,
+              4
+            ],
+            [
+              60132,
+              1,
+              4
+            ],
+            [
+              60133,
+              1,
+              4
+            ],
+            [
+              60134,
+              1,
+              4
+            ],
+            [
+              60135,
+              1,
+              1
+            ],
+            [
+              60136,
+              1,
+              1
+            ],
+            [
+              60137,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "Advanced: Doom Estrellian",
+          "client": "Hunters Guild",
+          "description": "Shrouded in mystery, the pale\r\nEstrellian brings disaster to\r\nthe dunes. Take it down!",
+          "objective": "Slay a Doom Estrellian",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "Expert : Doom Estrellian",
+          "client": "Guilde",
+          "description": "Le mystérieux Estrellian pâle\r\nsème le malheur dans les dunes.\r\nMettez fin à sa menace !",
+          "objective": "Tuer un Doom Estrellian",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "Profi: Doom Estrellian",
+          "client": "Jägergilde",
+          "description": "Der bleiche Estrellian bringt\r\nUnheil in die Dünen.\r\nErlege ihn!",
+          "objective": "Erlege einen Doom Estrellian",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "Avanzata: Doom Estrellian",
+          "client": "Gilda",
+          "description": "Il misterioso Estrellian pallido\r\nporta sventura tra le dune.\r\nFermalo!",
+          "objective": "Uccidi un Doom Estrellian",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "Avanzada: Doom Estrellian",
+          "client": "Gremio",
+          "description": "El misterioso Estrellian pálido\r\ntrae la desgracia a las dunas.\r\n¡Acaba con él!",
+          "objective": "Abate a un Doom Estrellian",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "星界的虛空",
+          "client": "克麗絲",
+          "description": "游離在群落外的亞種禍星龍，\r\n脾性比星龍更為凶暴。\r\n當然，這是一場相對安全的狩獵，\r\n如果遇到危險不妨大聲喊出來。",
+          "objective": "討伐禍星龍",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "星界的虚空",
+          "client": "克丽丝",
+          "description": "游离在群落外的亚种祸星龙，\r\n脾性比星龙更为凶暴。\r\n当然，这是一场相对安全的狩猎，\r\n如果遇到危险不妨大声喊出来。",
+          "objective": "讨伐祸星龙",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-estrellian",
+      "quest_id": 16000103,
+      "template_quest_id": 11408,
+      "map_id": 80,
+      "quest_type": 1,
+      "star": 14,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 28200,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        113,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          113,
+          2,
+          0,
+          0,
+          1,
+          92,
+          105,
+          87,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          113,
+          3,
+          0,
+          0,
+          1,
+          71,
+          97,
+          86,
+          0,
+          100,
+          0,
+          0,
+          3
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m80em113_02",
+        "b_m80em113_03",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931132",
+        "rem_230082",
+        "rem_530033",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m80em113_02",
+          "area": 7,
+          "yaw": 51.0,
+          "pos": [
+            -2833.0,
+            20.0,
+            2303.0
+          ]
+        },
+        {
+          "name": "b_m80em113_03",
+          "area": 7,
+          "yaw": 6.0,
+          "pos": [
+            -3056.0,
+            20.0,
+            2240.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931132",
+          "flags": [
+            1,
+            12,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60112,
+              1,
+              33
+            ],
+            [
+              60113,
+              1,
+              16
+            ],
+            [
+              60114,
+              1,
+              13
+            ],
+            [
+              60115,
+              1,
+              9
+            ],
+            [
+              60116,
+              1,
+              10
+            ],
+            [
+              60117,
+              1,
+              4
+            ],
+            [
+              60118,
+              1,
+              4
+            ],
+            [
+              60119,
+              1,
+              4
+            ],
+            [
+              60120,
+              1,
+              4
+            ],
+            [
+              60122,
+              1,
+              1
+            ],
+            [
+              60123,
+              1,
+              1
+            ],
+            [
+              60124,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "Advanced: Arbiter Estrellian",
+          "client": "Hunters Guild",
+          "description": "An enigmatic dragon that siphons\r\nhunters' fighting spirit to\r\nunleash devastating dragon\r\nenergy.",
+          "objective": "Slay an Arbiter Estrellian",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "Expert : Estrellian Arbitre",
+          "client": "Guilde",
+          "description": "Un dragon énigmatique qui\r\nabsorbe l'énergie des chasseurs\r\npour déchaîner sa fureur\r\ndraconique.",
+          "objective": "Terrasser un Estrellian Arbitre",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "Profi: Arbiter-Estrellian",
+          "client": "Jägergilde",
+          "description": "Ein geheimnisvoller Drache, der\r\ndie Kampfkraft der Jäger\r\nabsorbiert.",
+          "objective": "Erlege einen Arbiter-Estrellian",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "Avanzata: Estrellian Arbitro",
+          "client": "Gilda",
+          "description": "Un drago enigmatico che assorbe\r\nlo spirito dei cacciatori per\r\nscatenare energia draconica.",
+          "objective": "Uccidi un Estrellian Arbitro",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "Avanzada: Estrellian Árbitro",
+          "client": "Gremio",
+          "description": "Un enigmático dragón que absorbe\r\nla energía de los cazadores para\r\ndesatar su furia.",
+          "objective": "Abate a un Estrellian Árbitro",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "至高的執法者",
+          "client": "里奧",
+          "description": "快看！這幾份目擊報告裡，\r\n連羽蝶的花紋都畫得一模一樣！\r\n錯不了，這回是滅星龍！\r\n獵人，出發時可得叫上我啊！",
+          "objective": "討伐滅星龍",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "至高的执法者",
+          "client": "里奥",
+          "description": "快看！这几份目击报告里，\r\n连羽蝶的花纹都画得一模一样！\r\n错不了，这回是灭星龙！\r\n猎人，出发时可得叫上我啊！",
+          "objective": "讨伐灭星龙",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-estrellian",
+      "quest_id": 16000104,
+      "template_quest_id": 11408,
+      "map_id": 16,
+      "quest_type": 1,
+      "star": 14,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 28200,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        113,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          113,
+          2,
+          0,
+          0,
+          1,
+          115,
+          122,
+          118,
+          0,
+          112,
+          0,
+          16,
+          3
+        ],
+        [
+          113,
+          3,
+          0,
+          0,
+          1,
+          92,
+          115,
+          87,
+          0,
+          100,
+          0,
+          0,
+          3
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m16em113_02",
+        "b_m16em113_03",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931133",
+        "rem_230082",
+        "rem_931134",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m16em113_02",
+          "area": 1,
+          "yaw": 0.0,
+          "pos": [
+            343.0,
+            16.0,
+            -2087.0
+          ]
+        },
+        {
+          "name": "b_m16em113_03",
+          "area": 1,
+          "yaw": -45.0,
+          "pos": [
+            120.0,
+            16.0,
+            -2150.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931133",
+          "flags": [
+            1,
+            9,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60124,
+              1,
+              14
+            ],
+            [
+              60121,
+              1,
+              14
+            ],
+            [
+              60122,
+              1,
+              16
+            ],
+            [
+              60123,
+              1,
+              16
+            ],
+            [
+              60113,
+              1,
+              4
+            ],
+            [
+              60112,
+              1,
+              3
+            ],
+            [
+              60119,
+              1,
+              9
+            ],
+            [
+              60120,
+              1,
+              9
+            ],
+            [
+              60116,
+              1,
+              15
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "name": "rem_931134",
+          "flags": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "entries": [
+            [
+              2151,
+              6,
+              30
+            ],
+            [
+              2151,
+              7,
+              50
+            ],
+            [
+              2151,
+              8,
+              20
+            ],
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              60125,
+              1,
+              100
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "[EX] Arbiter Estrellian",
+          "client": "Hunters Guild",
+          "description": "An EX-class Arbiter Estrellian\r\nreigning over the Sanctuary.\r\nMaster the Hunter Art duel and\r\ninterrupt its Supernova!\r\nNo Accel Axe, Magnet Spike\r\nor Tonfa allowed.",
+          "objective": "Slay the EX Arbiter Estrellian",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "[EX] Estrellian Arbitre",
+          "client": "Guilde",
+          "description": "Un Estrellian Arbitre de classe\r\nEX régnant sur le Sanctuaire.\r\nArmes interdites : Accel Axe,\r\nMagnet Spike et Tonfa.",
+          "objective": "Terrasser l'Estrellian Arbitre EX",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "[EX] Arbiter-Estrellian",
+          "client": "Jägergilde",
+          "description": "Ein Arbiter-Estrellian der EX-\r\nKlasse herrscht über das\r\nHeiligtum.\r\nNicht erlaubt: Accel Axe,\r\nMagnet Spike und Tonfa.",
+          "objective": "Erlege den EX-Arbiter-Estrellian",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "[EX] Estrellian Arbitro",
+          "client": "Gilda",
+          "description": "Un Estrellian Arbitro di classe\r\nEX domina il Santuario.\r\nArmi vietate: Accel Axe,\r\nMagnet Spike e Tonfa.",
+          "objective": "Uccidi l'Estrellian Arbitro EX",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "[EX] Estrellian Árbitro",
+          "client": "Gremio",
+          "description": "Un Estrellian Árbitro de clase\r\nEX reina sobre el Santuario.\r\nNo se permiten Accel Axe,\r\nMagnet Spike ni Tonfa.",
+          "objective": "Abate al Estrellian Árbitro EX",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "【超特殊許可】星之屑",
+          "client": "維薩恩學城的學者",
+          "description": "有人說滅星龍預示著災禍，\r\n也有人奉牠為先知。\r\n昨夜，禁足地的羽蝶遮住了星光。\r\n獵人，請你再去一趟。\r\n禁用爆速斧、磁斬錘和穿龍棍。",
+          "objective": "討伐滅星龍",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "【超特殊许可】星之屑",
+          "client": "维萨恩学城的学者",
+          "description": "有人说灭星龙预示着灾祸，\r\n也有人奉它为先知。\r\n昨夜，禁足地的羽蝶遮住了星光。\r\n猎人，请你再去一趟。\r\n禁用爆速斧、磁斩锤和穿龙棍。",
+          "objective": "讨伐灭星龙",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-beetles",
+      "quest_id": 16000201,
+      "template_quest_id": 11345,
+      "map_id": 13,
+      "quest_type": 0,
+      "star": 13,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 21300,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        149,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          149,
+          0,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m13em149_00",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931490",
+        "rem_230082",
+        "rem_530033",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m13em149_00",
+          "area": 3,
+          "yaw": 6.0,
+          "pos": [
+            -371.0,
+            180.0,
+            -2414.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931490",
+          "flags": [
+            1,
+            10,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60200,
+              1,
+              18
+            ],
+            [
+              60201,
+              1,
+              14
+            ],
+            [
+              60202,
+              1,
+              11
+            ],
+            [
+              60203,
+              1,
+              10
+            ],
+            [
+              60204,
+              1,
+              10
+            ],
+            [
+              60205,
+              1,
+              10
+            ],
+            [
+              60206,
+              1,
+              4
+            ],
+            [
+              60207,
+              1,
+              9
+            ],
+            [
+              60208,
+              1,
+              8
+            ],
+            [
+              60209,
+              1,
+              6
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "The Lightning Collector",
+          "client": "Hunters' Guild",
+          "description": "Avoid the charged orbs.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Lightenna",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "The Lightning Collector",
+          "client": "Hunters' Guild",
+          "description": "Avoid the charged orbs.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Lightenna",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "The Lightning Collector",
+          "client": "Hunters' Guild",
+          "description": "Avoid the charged orbs.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Lightenna",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "The Lightning Collector",
+          "client": "Hunters' Guild",
+          "description": "Avoid the charged orbs.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Lightenna",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "The Lightning Collector",
+          "client": "Hunters' Guild",
+          "description": "Avoid the charged orbs.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Lightenna",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "雷電搜集者",
+          "client": "獵人公会",
+          "description": "雷声在远处響起，電球悬在空中。\r\n当心带電后追来的异極電球。\r\n瞄准触角，削弱它的電磁炮！",
+          "objective": "狩獵1頭電甲蟲",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "雷电搜集者",
+          "client": "猎人公会",
+          "description": "雷声在远处响起，电球悬在空中。\r\n当心带电后追来的异极电球。\r\n瞄准触角，削弱它的电磁炮！",
+          "objective": "狩猎1头电甲虫",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-beetles",
+      "quest_id": 16000202,
+      "template_quest_id": 11408,
+      "map_id": 5,
+      "quest_type": 0,
+      "star": 14,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 21300,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        149,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          149,
+          1,
+          0,
+          0,
+          1,
+          86,
+          103,
+          87,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m05em149_01",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931491",
+        "rem_230082",
+        "rem_530033",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m05em149_01",
+          "area": 7,
+          "yaw": 51.0,
+          "pos": [
+            -2833.0,
+            20.0,
+            2303.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931491",
+          "flags": [
+            1,
+            10,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60210,
+              1,
+              18
+            ],
+            [
+              60211,
+              1,
+              14
+            ],
+            [
+              60212,
+              1,
+              11
+            ],
+            [
+              60213,
+              1,
+              10
+            ],
+            [
+              60214,
+              1,
+              10
+            ],
+            [
+              60215,
+              1,
+              10
+            ],
+            [
+              60216,
+              1,
+              4
+            ],
+            [
+              60217,
+              1,
+              9
+            ],
+            [
+              60218,
+              1,
+              8
+            ],
+            [
+              60219,
+              1,
+              6
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "Dragonflash Warrior",
+          "client": "Hunters' Guild",
+          "description": "Watch for the red drones.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Poikilos Lightenna",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "Dragonflash Warrior",
+          "client": "Hunters' Guild",
+          "description": "Watch for the red drones.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Poikilos Lightenna",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "Dragonflash Warrior",
+          "client": "Hunters' Guild",
+          "description": "Watch for the red drones.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Poikilos Lightenna",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "Dragonflash Warrior",
+          "client": "Hunters' Guild",
+          "description": "Watch for the red drones.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Poikilos Lightenna",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "Dragonflash Warrior",
+          "client": "Hunters' Guild",
+          "description": "Watch for the red drones.\r\nBreak the horn to weaken its cannon.",
+          "objective": "Hunt Poikilos Lightenna",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "龍閃的戰士",
+          "client": "獵人公会",
+          "description": "沙丘上升起数点红光。\r\n浮游炮一旦散开，就要留意脚下！\r\n破坏蓄能的角，削弱電磁炮的威力。",
+          "objective": "狩獵1頭緋甲蟲",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "龙闪的战士",
+          "client": "猎人公会",
+          "description": "沙丘上升起数点红光。\r\n浮游炮一旦散开，就要留意脚下！\r\n破坏蓄能的角，削弱电磁炮的威力。",
+          "objective": "狩猎1头绯甲虫",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-beetles",
+      "quest_id": 16000203,
+      "template_quest_id": 11425,
+      "map_id": 18,
+      "quest_type": 1,
+      "star": 14,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 48000,
+      "objective_bytes": [
+        1,
+        0,
+        1,
+        149,
+        0,
+        1,
+        0,
+        1,
+        149,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          149,
+          0,
+          0,
+          0,
+          1,
+          115,
+          122,
+          118,
+          0,
+          108,
+          0,
+          16,
+          3
+        ],
+        [
+          149,
+          1,
+          0,
+          0,
+          1,
+          115,
+          122,
+          118,
+          0,
+          108,
+          0,
+          16,
+          3
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m18em149_00",
+        "b_m18em149_01",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931492",
+        "rem_230082",
+        "rem_931493",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m18em149_00",
+          "area": 1,
+          "yaw": 90.0,
+          "pos": [
+            -1050.0,
+            8.0,
+            -1100.0
+          ]
+        },
+        {
+          "name": "b_m18em149_01",
+          "area": 1,
+          "yaw": -90.0,
+          "pos": [
+            2250.0,
+            30.0,
+            -300.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931492",
+          "flags": [
+            1,
+            20,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60200,
+              2,
+              9
+            ],
+            [
+              60201,
+              2,
+              8
+            ],
+            [
+              60202,
+              2,
+              7
+            ],
+            [
+              60203,
+              2,
+              6
+            ],
+            [
+              60204,
+              2,
+              5
+            ],
+            [
+              60205,
+              2,
+              4
+            ],
+            [
+              60206,
+              2,
+              4
+            ],
+            [
+              60207,
+              2,
+              3
+            ],
+            [
+              60208,
+              2,
+              2
+            ],
+            [
+              60209,
+              2,
+              2
+            ],
+            [
+              60210,
+              2,
+              9
+            ],
+            [
+              60211,
+              2,
+              8
+            ],
+            [
+              60212,
+              2,
+              7
+            ],
+            [
+              60213,
+              2,
+              6
+            ],
+            [
+              60214,
+              2,
+              5
+            ],
+            [
+              60215,
+              2,
+              4
+            ],
+            [
+              60216,
+              2,
+              4
+            ],
+            [
+              60217,
+              2,
+              3
+            ],
+            [
+              60218,
+              2,
+              2
+            ],
+            [
+              60219,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "name": "rem_931493",
+          "flags": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "entries": [
+            [
+              2151,
+              6,
+              30
+            ],
+            [
+              2151,
+              7,
+              50
+            ],
+            [
+              2151,
+              8,
+              20
+            ],
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              60220,
+              1,
+              100
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "EX: Twin Lightning",
+          "client": "Hunters' Guild",
+          "description": "Two beetles circle the Sacred Pinnacle.\r\nRun outside the violet ring!",
+          "objective": "Slay a Lightenna and\r\na Poikilos Lightenna",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "EX: Twin Lightning",
+          "client": "Hunters' Guild",
+          "description": "Two beetles circle the Sacred Pinnacle.\r\nRun outside the violet ring!",
+          "objective": "Slay a Lightenna and\r\na Poikilos Lightenna",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "EX: Twin Lightning",
+          "client": "Hunters' Guild",
+          "description": "Two beetles circle the Sacred Pinnacle.\r\nRun outside the violet ring!",
+          "objective": "Slay a Lightenna and\r\na Poikilos Lightenna",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "EX: Twin Lightning",
+          "client": "Hunters' Guild",
+          "description": "Two beetles circle the Sacred Pinnacle.\r\nRun outside the violet ring!",
+          "objective": "Slay a Lightenna and\r\na Poikilos Lightenna",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "EX: Twin Lightning",
+          "client": "Hunters' Guild",
+          "description": "Two beetles circle the Sacred Pinnacle.\r\nRun outside the violet ring!",
+          "objective": "Slay a Lightenna and\r\na Poikilos Lightenna",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "超特殊许可・雙雷交锋",
+          "client": "獵人公会",
+          "description": "靈峰上，雙蟲振翅盘旋。\r\n紫色雷环一现，立刻撤到环外！",
+          "objective": "讨伐電甲蟲和緋甲蟲各1頭",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "超特殊许可・双雷交锋",
+          "client": "猎人公会",
+          "description": "灵峰上，双虫振翅盘旋。\r\n紫色雷环一现，立刻撤到环外！",
+          "objective": "讨伐电甲虫和绯甲虫各1头",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-aoi-hermitaur",
+      "quest_id": 16000301,
+      "template_quest_id": 11408,
+      "map_id": 6,
+      "quest_type": 0,
+      "star": 13,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 21300,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        151,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          151,
+          2,
+          0,
+          0,
+          1,
+          71,
+          92,
+          86,
+          2,
+          100,
+          0,
+          16,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m06em151_02",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931512",
+        "rem_000000",
+        "rem_000000",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m06em151_02",
+          "area": 5,
+          "yaw": -20.0,
+          "pos": [
+            118.0,
+            3.0,
+            -758.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931512",
+          "flags": [
+            1,
+            10,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60300,
+              1,
+              16
+            ],
+            [
+              60301,
+              1,
+              14
+            ],
+            [
+              60302,
+              1,
+              12
+            ],
+            [
+              60303,
+              1,
+              11
+            ],
+            [
+              60304,
+              1,
+              10
+            ],
+            [
+              60305,
+              1,
+              10
+            ],
+            [
+              60306,
+              1,
+              8
+            ],
+            [
+              60307,
+              1,
+              8
+            ],
+            [
+              60308,
+              1,
+              6
+            ],
+            [
+              60309,
+              1,
+              5
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "Lone Crystal Shell",
+          "client": "Guild Researcher",
+          "description": "A Lone Species of Daimyo Hermitaur\r\nwearing a rare White Monoblos skull.\r\nHard cave crystals armor its claws,\r\nand sudden guards and counters make\r\nit formidable. Investigate on the island!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "Lone Crystal Shell",
+          "client": "Guild Researcher",
+          "description": "A Lone Species of Daimyo Hermitaur\r\nwearing a rare White Monoblos skull.\r\nHard cave crystals armor its claws,\r\nand sudden guards and counters make\r\nit formidable. Investigate on the island!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "Lone Crystal Shell",
+          "client": "Guild Researcher",
+          "description": "A Lone Species of Daimyo Hermitaur\r\nwearing a rare White Monoblos skull.\r\nHard cave crystals armor its claws,\r\nand sudden guards and counters make\r\nit formidable. Investigate on the island!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "Lone Crystal Shell",
+          "client": "Guild Researcher",
+          "description": "A Lone Species of Daimyo Hermitaur\r\nwearing a rare White Monoblos skull.\r\nHard cave crystals armor its claws,\r\nand sudden guards and counters make\r\nit formidable. Investigate on the island!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "Lone Crystal Shell",
+          "client": "Guild Researcher",
+          "description": "A Lone Species of Daimyo Hermitaur\r\nwearing a rare White Monoblos skull.\r\nHard cave crystals armor its claws,\r\nand sudden guards and counters make\r\nit formidable. Investigate on the island!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "獨行晶甲·葵盾蟹",
+          "client": "獵人公會調查員",
+          "description": "大名盾蟹的獨行種，選用了稀有的\r\n白一角龍頭殼作為背甲。\r\n其雙鉗覆蓋著硬度極高的洞穴晶石，\r\n出其不意的防禦與反擊令其立於不敗。\r\n此番孤島現身，請務必查明其底細。",
+          "objective": "狩獵1隻葵盾蟹",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "独行晶甲·葵盾蟹",
+          "client": "猎人公会调查员",
+          "description": "大名盾蟹的独行种，选用了稀有的\r\n白一角龙头壳作为背甲。\r\n其双钳覆盖着硬度极高的洞穴晶石，\r\n出其不意的防御与反击令其立于不败。\r\n此番孤岛现身，请务必查明其底细。",
+          "objective": "狩猎1只葵盾蟹",
+          "sub_objective": "无"
+        }
+      }
+    },
+    {
+      "module": "mhol-aoi-hermitaur",
+      "quest_id": 16000302,
+      "template_quest_id": 11408,
+      "map_id": 19,
+      "quest_type": 0,
+      "star": 14,
+      "rank": 5,
+      "time_limit": 0,
+      "fee": 0,
+      "zenny": 34800,
+      "objective_bytes": [
+        0,
+        0,
+        1,
+        151,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boss_rows": [
+        [
+          151,
+          2,
+          0,
+          0,
+          1,
+          126,
+          125,
+          116,
+          0,
+          120,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "qdl_boss_slots": [
+        "b_m19em151_02",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00",
+        "b_m00em000_00"
+      ],
+      "qdl_rem_slots": [
+        "rem_931513",
+        "rem_000000",
+        "rem_931514",
+        "rem_000000",
+        "rem_000000"
+      ],
+      "spawns": [
+        {
+          "name": "b_m19em151_02",
+          "area": 1,
+          "yaw": 171.0,
+          "pos": [
+            226.0,
+            -23.0,
+            2647.0
+          ]
+        },
+        {
+          "name": "b_m00em000_00",
+          "area": 0,
+          "yaw": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "custom_rems": [
+        {
+          "name": "rem_931513",
+          "flags": [
+            1,
+            10,
+            0,
+            0
+          ],
+          "entries": [
+            [
+              60300,
+              2,
+              16
+            ],
+            [
+              60301,
+              2,
+              14
+            ],
+            [
+              60302,
+              2,
+              12
+            ],
+            [
+              60303,
+              2,
+              11
+            ],
+            [
+              60304,
+              2,
+              10
+            ],
+            [
+              60305,
+              2,
+              10
+            ],
+            [
+              60306,
+              2,
+              8
+            ],
+            [
+              60307,
+              2,
+              8
+            ],
+            [
+              60308,
+              2,
+              6
+            ],
+            [
+              60309,
+              2,
+              5
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "name": "rem_931514",
+          "flags": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "entries": [
+            [
+              2151,
+              6,
+              30
+            ],
+            [
+              2151,
+              7,
+              50
+            ],
+            [
+              2151,
+              8,
+              20
+            ],
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              60310,
+              1,
+              100
+            ],
+            [
+              0,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "messages": {
+        "eng": {
+          "title": "EX: Shattering Gold Crystals",
+          "client": "Guild Master",
+          "description": "An ancient Gonngenn Hermitaur whose\r\nclaws have fully fused with crystal\r\nhas appeared on Ingle Isle! When enraged,\r\nits golden-lit crystals shatter violently\r\non impact. Only seasoned hunters may apply!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "None"
+        },
+        "fre": {
+          "title": "EX: Shattering Gold Crystals",
+          "client": "Guild Master",
+          "description": "An ancient Gonngenn Hermitaur whose\r\nclaws have fully fused with crystal\r\nhas appeared on Ingle Isle! When enraged,\r\nits golden-lit crystals shatter violently\r\non impact. Only seasoned hunters may apply!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Rien"
+        },
+        "ger": {
+          "title": "EX: Shattering Gold Crystals",
+          "client": "Guild Master",
+          "description": "An ancient Gonngenn Hermitaur whose\r\nclaws have fully fused with crystal\r\nhas appeared on Ingle Isle! When enraged,\r\nits golden-lit crystals shatter violently\r\non impact. Only seasoned hunters may apply!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "-"
+        },
+        "ita": {
+          "title": "EX: Shattering Gold Crystals",
+          "client": "Guild Master",
+          "description": "An ancient Gonngenn Hermitaur whose\r\nclaws have fully fused with crystal\r\nhas appeared on Ingle Isle! When enraged,\r\nits golden-lit crystals shatter violently\r\non impact. Only seasoned hunters may apply!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Nessuno"
+        },
+        "spa": {
+          "title": "EX: Shattering Gold Crystals",
+          "client": "Guild Master",
+          "description": "An ancient Gonngenn Hermitaur whose\r\nclaws have fully fused with crystal\r\nhas appeared on Ingle Isle! When enraged,\r\nits golden-lit crystals shatter violently\r\non impact. Only seasoned hunters may apply!",
+          "objective": "Hunt a Gonngenn Hermitaur",
+          "sub_objective": "Ninguno"
+        },
+        "chT": {
+          "title": "【超特殊許可】金晶迸裂的葵盾",
+          "client": "獵人公會總管",
+          "description": "歷經漫長歲月、雙鉗與晶石完全密合的\r\n古老葵盾蟹，竟現身於熔岩島！\r\n發怒時鉗部血流透過晶石泛起金光，\r\n極不穩定的晶石受衝撞便會迸裂爆炸。\r\n唯有身經百戰的獵人，方能接下此役！",
+          "objective": "狩獵1隻葵盾蟹",
+          "sub_objective": "無"
+        },
+        "chS": {
+          "title": "【超特殊许可】金晶迸裂的葵盾",
+          "client": "猎人公会总管",
+          "description": "历经漫长岁月、双钳与晶石完全密合的\r\n古老葵盾蟹，竟现身于熔岩岛！\r\n发怒时钳部血流透过晶石泛起金光，\r\n极不稳定的晶石受冲撞便会迸裂爆炸。\r\n唯有身经百战的猎人，方能接下此役！",
+          "objective": "狩猎1只葵盾蟹",
+          "sub_objective": "无"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "weapon": 10,
+  "equipments": [
+    {
+      "id": 55219,
+      "model_id": 317,
+      "sort_id": 55219,
+      "sound_request": 23,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "薄暮渡鸦・殳",
+        "chT": "薄暮渡鸦・殳",
+        "eng": "Dusk Raven Bow"
+      },
+      "final_name": {
+        "chS": "薄暮渡鸦・弋",
+        "chT": "薄暮渡鸦・弋",
+        "eng": "Dusk Raven Bow EX"
+      },
+      "limit_name": {
+        "chS": "薄暮渡鸦・弋",
+        "chT": "薄暮渡鸦・弋",
+        "eng": "Dusk Raven Bow EX"
+      },
+      "details": {
+        "chS": "以绯甲虫甲壳锻造的弓。\r\n赤红的纹路中流动着龙气。",
+        "chT": "以緋甲蟲甲壳鍛造的弓。\r\n赤红的纹路中流动着龍气。",
+        "eng": "A Poikilos Lightenna bow strung with conductive scarlet filaments."
+      },
+      "final_details": {
+        "chS": "用绯甲虫的噬龙角强化的弓。\r\n出击时迸发深红色的龙气。",
+        "chT": "用緋甲蟲的噬龍角强化的弓。\r\n出擊时迸发深红色的龍气。",
+        "eng": "A Poikilos Lightenna bow strung with conductive scarlet filaments. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 320,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            2,
+            3,
+            4,
+            19
+          ],
+          "coatings": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60216,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 340,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            2,
+            3,
+            4,
+            19
+          ],
+          "coatings": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            3
+          ],
+          [
+            60211,
+            2
+          ],
+          [
+            60213,
+            2
+          ],
+          [
+            60215,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nbyr\\w10",
+      "model": "mhol\\nbyr\\w10\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\nbyr\\w10\\sub"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Rust build outputs
+**/target/
+**/*.rs.bk
+
+# Compiled binaries (distributed via GitHub Releases, not tracked in git)
+*.exe
+*.nro
+*.pdb
+*.dll
+
+# Release archives & local runtime state
+*.zip
+*.sha256
+.mhol-pansion-state.json
+pak_decrypt.json
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# Zero-asset safety net: never commit copyrighted game assets
+*.arc
+*.dds
+*.tex
+*.mod
+*.lmt
+*.chr
+*.cgf
+*.caf
+*.fsb
+*.wav
+*.ogg
+*.pak

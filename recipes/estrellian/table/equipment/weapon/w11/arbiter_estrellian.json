@@ -1,0 +1,124 @@
+{
+  "weapon": 11,
+  "equipments": [
+    {
+      "id": 55120,
+      "sort_id": 55120,
+      "sound_request": 39,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "星曜【微】",
+        "chT": "星曜【微】",
+        "eng": "Starlight Twins: Faint"
+      },
+      "final_name": {
+        "chS": "星曜【茕】",
+        "chT": "星曜【茕】",
+        "eng": "Starlight Twins: Faint EX"
+      },
+      "limit_name": {
+        "chS": "星曜【茕】",
+        "chT": "星曜【茕】",
+        "eng": "Starlight Twins: Faint EX"
+      },
+      "details": {
+        "chS": "用灭星龙素材锻造的弧形双刀。\r\n刃上虽只留有一点微光，\r\n舞动时却足以照亮四周。",
+        "chT": "用滅星龍素材鍛造的弧形雙刀。\r\n刃上雖只留有一點微光，\r\n舞動時卻足以照亮四周。",
+        "eng": "Arbiter Estrellian dual blades forged from azure starfire wings."
+      },
+      "final_details": {
+        "chS": "两柄弯刀，一明一暗。\r\n猎物眼中只有一颗孤星，\r\n另一柄刀已悄然绕至身后。",
+        "chT": "兩柄彎刀，一明一暗。\r\n獵物眼中只有一顆孤星，\r\n另一柄刀已悄然繞至身后。",
+        "eng": "Arbiter Estrellian dual blades forged from azure starfire wings. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60120,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w11",
+      "model": "mhol\\arb\\w11\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\arb\\w11\\sub"
+    }
+  ]
+}

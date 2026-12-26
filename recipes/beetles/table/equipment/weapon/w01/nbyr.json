@@ -1,0 +1,123 @@
+{
+  "weapon": 1,
+  "equipments": [
+    {
+      "id": 55212,
+      "model_id": 317,
+      "sort_id": 55212,
+      "sound_request": 46,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "玫瑰骑士誓约・三律",
+        "chT": "玫瑰骑士誓约・三律",
+        "eng": "Rose Knight's Oath"
+      },
+      "final_name": {
+        "chS": "玫瑰骑士誓约・五德",
+        "chT": "玫瑰骑士誓约・五德",
+        "eng": "Rose Knight's Oath EX"
+      },
+      "limit_name": {
+        "chS": "玫瑰骑士誓约・五德",
+        "chT": "玫瑰骑士誓约・五德",
+        "eng": "Rose Knight's Oath EX"
+      },
+      "details": {
+        "chS": "以绯甲虫甲壳锻造的片手。\r\n赤红的纹路中流动着龙气。",
+        "chT": "以緋甲蟲甲壳鍛造的片手。\r\n赤红的纹路中流动着龍气。",
+        "eng": "A Poikilos Lightenna sword and shield adorned with scarlet barbs."
+      },
+      "final_details": {
+        "chS": "用绯甲虫的噬龙角强化的片手。\r\n出击时迸发深红色的龙气。",
+        "chT": "用緋甲蟲的噬龍角强化的片手。\r\n出擊时迸发深红色的龍气。",
+        "eng": "A Poikilos Lightenna sword and shield adorned with scarlet barbs. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60216,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            3
+          ],
+          [
+            60211,
+            2
+          ],
+          [
+            60213,
+            2
+          ],
+          [
+            60215,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nbyr\\w01",
+      "model": "mhol\\nbyr\\w01\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\nbyr\\w01\\sub"
+    }
+  ]
+}

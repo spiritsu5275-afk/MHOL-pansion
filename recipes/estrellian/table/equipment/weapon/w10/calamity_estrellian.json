@@ -1,0 +1,144 @@
+{
+  "weapon": 10,
+  "equipments": [
+    {
+      "id": 55130,
+      "sort_id": 55130,
+      "sound_request": 23,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "摄魔紫焰改",
+        "chT": "摄魔紫焰改",
+        "eng": "Violet Soulflame Bow"
+      },
+      "final_name": {
+        "chS": "摄魔紫焰【座】",
+        "chT": "摄魔紫焰【座】",
+        "eng": "Violet Soulflame Bow EX"
+      },
+      "limit_name": {
+        "chS": "摄魔紫焰【座】",
+        "chT": "摄魔紫焰【座】",
+        "eng": "Violet Soulflame Bow EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的弓。妖光在苍白的\r\n甲壳间流动。",
+        "chT": "禍星龍素材鑄成的弓。妖光在苍白的\r\n甲殼间流动。",
+        "eng": "A Calamity Estrellian bow whose arrows sear targets with cursed fire."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙弓。寒光映出\r\n星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍弓。寒光映出\r\n星羽蝶的轮廓。",
+        "eng": "A Calamity Estrellian bow whose arrows sear targets with cursed fire. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 260,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 24,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            7,
+            13,
+            8,
+            4
+          ],
+          "coatings": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 26,
+          "arc_shot": 1,
+          "charge_levels": 3,
+          "charge_shots": [
+            7,
+            13,
+            8,
+            4
+          ],
+          "coatings": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60131,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w10",
+      "model": "mhol\\cal\\w10\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\cal\\w10\\sub"
+    }
+  ]
+}

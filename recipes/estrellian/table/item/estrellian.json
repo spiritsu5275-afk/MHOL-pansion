@@ -1,0 +1,764 @@
+{
+  "items": [
+    {
+      "id": 60100,
+      "sort_id": 60100,
+      "name": {
+        "chS": "星光的浓汁",
+        "chT": "星光的濃汁",
+        "eng": "Starlight Nectar"
+      },
+      "description": {
+        "chS": "在星龙和星羽蝶身上发现的体液，\r\n浓度更高，发出的光芒越强。",
+        "chT": "在星龍和星羽蝶身上發現的體液，\r\n濃度更高，發出的光芒越強。",
+        "eng": "Starlight Nectar.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 4,
+      "sell_price": 2000,
+      "buy_price": 20000
+    },
+    {
+      "id": 60101,
+      "sort_id": 60101,
+      "name": {
+        "chS": "星龙的重腹甲",
+        "chT": "星龍的重腹甲",
+        "eng": "Estrellian Plating"
+      },
+      "description": {
+        "chS": "星龙具有更高韧性和厚度的腹部\r\n甲壳，可以用来制作装备。",
+        "chT": "星龍具有更高韌性和厚度的腹部\r\n甲殼，可以用來製作裝備。",
+        "eng": "Estrellian Plating.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 4,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60102,
+      "sort_id": 60102,
+      "name": {
+        "chS": "星龙的刚角",
+        "chT": "星龍的剛角",
+        "eng": "Estrellian Hardhorn"
+      },
+      "description": {
+        "chS": "无比坚硬的星龙角，\r\n研磨后似乎有锻造意外的其他功\r\n效。",
+        "chT": "無比堅硬的星龍角，\r\n研磨後似乎有鍛造意外的其他功\r\n效。",
+        "eng": "Estrellian Hardhorn.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 4,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60103,
+      "sort_id": 60103,
+      "name": {
+        "chS": "星龙的重壳",
+        "chT": "星龍的重殼",
+        "eng": "Estrellian Cortex"
+      },
+      "description": {
+        "chS": "星龙体表厚重的甲壳，\r\n全身仅有某些部位没有包覆，\r\n是很令人头疼的。",
+        "chT": "星龍體表厚重的甲殼，\r\n全身僅有某些部位沒有包覆，\r\n是很令人頭疼的。",
+        "eng": "Estrellian Cortex.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 4,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60104,
+      "sort_id": 60104,
+      "name": {
+        "chS": "降星之厚龙鳞",
+        "chT": "降星之厚龍鱗",
+        "eng": "Starfall Shard"
+      },
+      "description": {
+        "chS": "星龙身上非常稀有的鳞片，\r\n闪烁着银河般的光辉，\r\n被原住民认为是群星眷顾的证明。",
+        "chT": "星龍身上非常稀有的鱗片，\r\n閃爍著銀河般的光輝，\r\n被原住民認為是群星眷顧的證明。",
+        "eng": "Starfall Shard.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 12,
+      "icon_color": 4,
+      "sell_price": 3870,
+      "buy_price": 38700
+    },
+    {
+      "id": 60105,
+      "sort_id": 60105,
+      "name": {
+        "chS": "星羽蝶的韧羽翅",
+        "chT": "星羽蝶的韌羽翅",
+        "eng": "Starwing Razorwing"
+      },
+      "description": {
+        "chS": "共生在星龙身上的星羽蝶的翅膀，\r\n更薄呈现半透明的色彩，\r\n更加的漂亮。",
+        "chT": "共生在星龍身上的星羽蝶的翅膀，\r\n更薄呈現半透明的色彩，\r\n更加的漂亮。",
+        "eng": "Starwing Razorwing.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 4,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60106,
+      "sort_id": 60106,
+      "name": {
+        "chS": "星龙的绝尾",
+        "chT": "星龍的絕尾",
+        "eng": "Estrellian Lash"
+      },
+      "description": {
+        "chS": "长且有力的星龙尾部，\r\n一旦被甩到可能会重伤。",
+        "chT": "長且有力的星龍尾部，\r\n一旦被甩到可能會重傷。",
+        "eng": "Estrellian Lash.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 4,
+      "sell_price": 3300,
+      "buy_price": 33000
+    },
+    {
+      "id": 60107,
+      "sort_id": 60107,
+      "name": {
+        "chS": "不灭的龙血",
+        "chT": "不滅的龍血",
+        "eng": "Undying Blood"
+      },
+      "description": {
+        "chS": "星龙的血液，一直保持着相当的\r\n温度，似乎可以一直这样保存下\r\n去直到世界毁灭。",
+        "chT": "星龍的血液，一直保持著相當的\r\n溫度，似乎可以一直這樣保存下\r\n去直到世界毀滅。",
+        "eng": "Undying Blood.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 4,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60108,
+      "sort_id": 60108,
+      "name": {
+        "chS": "星龙的刚爪",
+        "chT": "星龍的剛爪",
+        "eng": "Estrellian Hardclaw"
+      },
+      "description": {
+        "chS": "前端锋利的星龙尖爪，\r\n巨大的掌也能造成伤害。",
+        "chT": "前端鋒利的星龍尖爪，\r\n巨大的掌也能造成傷害。",
+        "eng": "Estrellian Hardclaw.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 4,
+      "sell_price": 4740,
+      "buy_price": 47400
+    },
+    {
+      "id": 60109,
+      "sort_id": 60109,
+      "name": {
+        "chS": "星龙的变血",
+        "chT": "星龍的變血",
+        "eng": "Shifting Blood"
+      },
+      "description": {
+        "chS": "这种血液的成分异常的怪异，\r\n因为它会不时的变换不同的成分，\r\n实在是加工极难。",
+        "chT": "這種血液的成分異常的怪異，\r\n因為它會不時的變換不同的成分，\r\n實在是加工極難。",
+        "eng": "Shifting Blood.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 4,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60110,
+      "sort_id": 60110,
+      "name": {
+        "chS": "星龙的荒壳",
+        "chT": "星龍的荒殼",
+        "eng": "Estrellian Husk"
+      },
+      "description": {
+        "chS": "这种外壳上的凹槽可以产生大量\r\n形变，又能瞬间恢复原装实在神\r\n奇。",
+        "chT": "這種外殼上的凹槽可以產生大量\r\n形變，又能瞬間恢復原裝實在神\r\n奇。",
+        "eng": "Estrellian Husk.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 4,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60111,
+      "sort_id": 60111,
+      "name": {
+        "chS": "星龙的乾元玉",
+        "chT": "星龍的乾元玉",
+        "eng": "Estrellian Mantle"
+      },
+      "description": {
+        "chS": "经过长时间而形成的生命结晶，\r\n力量的源泉。",
+        "chT": "經過長時間而形成的生命結晶，\r\n力量的源泉。",
+        "eng": "Estrellian Mantle.\r\nG-Rank Estrellian material."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 17,
+      "icon_color": 4,
+      "sell_price": 12000,
+      "buy_price": 120000
+    },
+    {
+      "id": 60112,
+      "sort_id": 60112,
+      "name": {
+        "chS": "灭星龙的厚鳞",
+        "chT": "滅星龍的厚鱗",
+        "eng": "Arbiter Thickscale"
+      },
+      "description": {
+        "chS": "灭星龙厚重的鳞片，\r\n仔细观看的话每一个鳞片都闪耀\r\n着星辰的光芒。",
+        "chT": "滅星龍厚重的鱗片，\r\n仔细观看的话每一个鱗片都閃耀\r\n著星辰的光芒。",
+        "eng": "Arbiter Thickscale.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 12,
+      "icon_color": 7,
+      "sell_price": 3870,
+      "buy_price": 38700
+    },
+    {
+      "id": 60113,
+      "sort_id": 60113,
+      "name": {
+        "chS": "灭星龙的重壳",
+        "chT": "滅星龍的重殼",
+        "eng": "Arbiter Cortex"
+      },
+      "description": {
+        "chS": "灭星龙的鳞片凝聚成的厚重外壳，\r\n有效地保护了灭星龙的躯体。",
+        "chT": "滅星龍的鱗片凝聚成的厚重外殼，\r\n有效地保护了滅星龍的躯體。",
+        "eng": "Arbiter Cortex.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 7,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60114,
+      "sort_id": 60114,
+      "name": {
+        "chS": "灭星龙的刚牙",
+        "chT": "滅星龍的剛牙",
+        "eng": "Arbiter Hardfang"
+      },
+      "description": {
+        "chS": "灭星龙坚韧的牙齿，\r\n每一颗牙齿都有着不同的纹路。",
+        "chT": "滅星龍堅韌的牙齿，\r\n每一颗牙齿都有著不同的纹路。",
+        "eng": "Arbiter Hardfang.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 5,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 7,
+      "sell_price": 2100,
+      "buy_price": 21000
+    },
+    {
+      "id": 60115,
+      "sort_id": 60115,
+      "name": {
+        "chS": "灭星龙的重腹甲",
+        "chT": "滅星龍的重腹甲",
+        "eng": "Arbiter Plating"
+      },
+      "description": {
+        "chS": "灭星龙腹部厚重的甲壳，\r\n避免了灭星龙受到致命的打击。",
+        "chT": "滅星龍腹部厚重的甲殼，\r\n避免了滅星龍受到致命的打击。",
+        "eng": "Arbiter Plating.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 7,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60116,
+      "sort_id": 60116,
+      "name": {
+        "chS": "星辉之血",
+        "chT": "星輝之血",
+        "eng": "Starfire Blood"
+      },
+      "description": {
+        "chS": "灭星龙体内特殊的血液，\r\n散发着星辰的光芒无比美丽，\r\n但又带有着毁灭的气息。",
+        "chT": "滅星龍體内特殊的血液，\r\n散發著星辰的光芒無比美麗，\r\n但又带有著毀滅的氣息。",
+        "eng": "Starfire Blood.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 7,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60117,
+      "sort_id": 60117,
+      "name": {
+        "chS": "星羽蝶的星光翅",
+        "chT": "星羽蝶的星光翅",
+        "eng": "Arbiter Starwing"
+      },
+      "description": {
+        "chS": "共生在灭星龙身上的星羽蝶的翅\r\n膀，在夜空中飞翔犹如天上的繁\r\n星。",
+        "chT": "共生在滅星龍身上的星羽蝶的翅\r\n膀，在夜空中飞翔犹如天上的繁\r\n星。",
+        "eng": "Arbiter Starwing.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 7,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60118,
+      "sort_id": 60118,
+      "name": {
+        "chS": "灭星龙的韧尾",
+        "chT": "滅星龍的韌尾",
+        "eng": "Arbiter Lash"
+      },
+      "description": {
+        "chS": "长且有力的灭星龙尾部，\r\n一旦被甩到可能会重伤。",
+        "chT": "長且有力的滅星龍尾部，\r\n一旦被甩到可能會重傷。",
+        "eng": "Arbiter Lash.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 7,
+      "sell_price": 3300,
+      "buy_price": 33000
+    },
+    {
+      "id": 60119,
+      "sort_id": 60119,
+      "name": {
+        "chS": "灭星龙的刚角",
+        "chT": "滅星龍的剛角",
+        "eng": "Arbiter Hardhorn"
+      },
+      "description": {
+        "chS": "灭星龙头部的尖角，\r\n在夜晚会散发出淡淡的光芒。",
+        "chT": "滅星龍頭部的尖角，\r\n在夜晚會散發出淡淡的光芒。",
+        "eng": "Arbiter Hardhorn.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 7,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60120,
+      "sort_id": 60120,
+      "name": {
+        "chS": "灭星龙的刚爪",
+        "chT": "滅星龍的剛爪",
+        "eng": "Arbiter Hardclaw"
+      },
+      "description": {
+        "chS": "灭星龙刚硬的前爪，\r\n可以轻易撕碎任何已知矿石，\r\n锐不可当。",
+        "chT": "滅星龍剛硬的前爪，\r\n可以轻易撕碎任何已知矿石，\r\n銳不可當。",
+        "eng": "Arbiter Hardclaw.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 7,
+      "sell_price": 4740,
+      "buy_price": 47400
+    },
+    {
+      "id": 60121,
+      "sort_id": 60121,
+      "name": {
+        "chS": "星光大宝玉",
+        "chT": "星光大寶玉",
+        "eng": "Starlight Gem"
+      },
+      "description": {
+        "chS": "灭星龙体内特殊的结晶，\r\n内部闪耀的纹路与星空的排布几\r\n乎一致，是一个未解之谜。",
+        "chT": "滅星龍體内特殊的結晶，\r\n内部閃耀的纹路与星空的排布几\r\n乎一致，是一个未解之谜。",
+        "eng": "Starlight Gem.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 6,
+      "max_carry": 99,
+      "icon_type": 28,
+      "icon_color": 7,
+      "sell_price": 8000,
+      "buy_price": 80000
+    },
+    {
+      "id": 60122,
+      "sort_id": 60122,
+      "name": {
+        "chS": "灭星龙的变血",
+        "chT": "滅星龍的變血",
+        "eng": "Arbiter Shiftblood"
+      },
+      "description": {
+        "chS": "灭星龙体内非常极少的一种血液，\r\n与星辉之血不同，\r\n充满了生命的气息。",
+        "chT": "滅星龍體内非常極少的一種血液，\r\n与星輝之血不同，\r\n充满了生命的氣息。",
+        "eng": "Arbiter Shiftblood.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 7,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60123,
+      "sort_id": 60123,
+      "name": {
+        "chS": "灭星龙的荒壳",
+        "chT": "滅星龍的荒殼",
+        "eng": "Arbiter Husk"
+      },
+      "description": {
+        "chS": "灭星龙体表与众不同的外壳，\r\n充满了古老的气息，\r\n似乎诉说着不为人知的故事。",
+        "chT": "滅星龍體表与众不同的外殼，\r\n充满了古老的氣息，\r\n似乎诉说著不為人知的故事。",
+        "eng": "Arbiter Husk.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 7,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60124,
+      "sort_id": 60124,
+      "name": {
+        "chS": "灭星龙的乾元玉",
+        "chT": "滅星龍的乾元玉",
+        "eng": "Arbiter Mantle"
+      },
+      "description": {
+        "chS": "灭星龙体内无比稀有的结晶，\r\n内部的纹路似乎在演化着一些至\r\n高的规则，即便最聪明的学者也\r\n无法理解。",
+        "chT": "滅星龍體内無比稀有的結晶，\r\n内部的纹路似乎在演化著一些至\r\n高的规则，即便最聪明的学者也\r\n無法理解。",
+        "eng": "Arbiter Mantle.\r\nG-Rank Arbiter Estrellian material."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 17,
+      "icon_color": 7,
+      "sell_price": 12000,
+      "buy_price": 120000
+    },
+    {
+      "id": 60125,
+      "sort_id": 60125,
+      "name": {
+        "chS": "超特灭星龙票券",
+        "chT": "超特滅星龍票券",
+        "eng": "EX Arbiter Ticket"
+      },
+      "description": {
+        "chS": "讨伐超特灭星龙的证明。\r\n灭星龙武器或防具升至LV2时，\r\n每件需消耗一张。",
+        "chT": "討伐超特滅星龍的證明。\r\n滅星龍武器或防具升至LV2時，\r\n每件需消耗一張。",
+        "eng": "Rare material harvested from an MHOL monster (EX Arbiter Ticket)."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 36,
+      "icon_color": 7,
+      "sell_price": 10000,
+      "buy_price": 100000
+    },
+    {
+      "id": 60126,
+      "sort_id": 60126,
+      "name": {
+        "chS": "妖光的浓液",
+        "chT": "妖光的濃液",
+        "eng": "Calamity Nectar"
+      },
+      "description": {
+        "chS": "祸星龙和星羽蝶上发现的液体，散发\r\n着诡异妖娆的光芒。",
+        "chT": "禍星龍和星羽蝶上发现的液体，散发\r\n着诡异妖娆的光芒。",
+        "eng": "Eerie crimson nectar distilled by a Calamity Estrellian. Pulses with sinister heat."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 5,
+      "sell_price": 2000,
+      "buy_price": 20000
+    },
+    {
+      "id": 60127,
+      "sort_id": 60127,
+      "name": {
+        "chS": "祸星龙的韧翼",
+        "chT": "禍星龍的韌翼",
+        "eng": "Calamity Fellwing"
+      },
+      "description": {
+        "chS": "祸星龙的刚翼，具有高强度的韧性，\r\n适用于各种锻造的需求。",
+        "chT": "禍星龍的刚翼，具有高强度的韌性，\r\n适用于各种锻造的需求。",
+        "eng": "Tough wing membrane from a Calamity Estrellian, scorched with dark starlight."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60128,
+      "sort_id": 60128,
+      "name": {
+        "chS": "祸星龙的刚角",
+        "chT": "禍星龍的刚角",
+        "eng": "Calamity Hardhorn"
+      },
+      "description": {
+        "chS": "尖锐的祸星龙头部角，用来制作的防\r\n具很坚固，武器也相当优质。",
+        "chT": "尖銳的禍星龍頭部角，用来製作的防\r\n具很堅固，武器也相当优质。",
+        "eng": "Twisted G-rank horn of a Calamity Estrellian. Channels violent bursts of flare."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 5,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60129,
+      "sort_id": 60129,
+      "name": {
+        "chS": "祸星龙的重壳",
+        "chT": "禍星龍的重殼",
+        "eng": "Calamity Cortex"
+      },
+      "description": {
+        "chS": "祸星龙带有的坚硬背壳，覆盖整个身\r\n体的保护性能很好。",
+        "chT": "禍星龍带有的堅硬背殼，覆盖整个身\r\n体的保護性能很好。",
+        "eng": "Thick obsidian-crimson shell of a Calamity Estrellian. Nearly impervious to blades."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60130,
+      "sort_id": 60130,
+      "name": {
+        "chS": "灾星的厚龙鳞",
+        "chT": "災星的厚龍鱗",
+        "eng": "Calamity Thickscale"
+      },
+      "description": {
+        "chS": "祸星龙非常稀有的鳞片，见到它的人\r\n都感觉会有不好的事情要发生。",
+        "chT": "禍星龍非常稀有的鱗片，见到它的人\r\n都感觉会有不好的事情要发生。",
+        "eng": "Heavy scale shed by a Calamity Estrellian, glowing like dying embers."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 12,
+      "icon_color": 5,
+      "sell_price": 3870,
+      "buy_price": 38700
+    },
+    {
+      "id": 60131,
+      "sort_id": 60131,
+      "name": {
+        "chS": "星羽蝶的斩妖羽",
+        "chT": "星羽蝶的斩妖羽",
+        "eng": "Calamity Razorwing"
+      },
+      "description": {
+        "chS": "祸星龙的背翅，似乎并不支持如此庞\r\n大的身躯起飞，但相当有力。",
+        "chT": "禍星龍的背翅，似乎并不支持如此庞\r\n大的身躯起飞，但相当有力。",
+        "eng": "Razor-sharp wing from a Calamity Butterfly. Burns to the touch."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 5,
+      "sell_price": 6300,
+      "buy_price": 63000
+    },
+    {
+      "id": 60132,
+      "sort_id": 60132,
+      "name": {
+        "chS": "祸星龙的绝尾",
+        "chT": "禍星龍的絕尾",
+        "eng": "Calamity Lash"
+      },
+      "description": {
+        "chS": "较长的祸星龙尾部，相当适合作战使\r\n用。",
+        "chT": "较长的禍星龍尾部，相当适合作戰使\r\n用。",
+        "eng": "Whip-like tail of a Calamity Estrellian, ridged with scorching spines."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 13,
+      "icon_color": 5,
+      "sell_price": 3300,
+      "buy_price": 33000
+    },
+    {
+      "id": 60133,
+      "sort_id": 60133,
+      "name": {
+        "chS": "灾祸的龙血",
+        "chT": "災禍的龍血",
+        "eng": "Calamity Dragonblood"
+      },
+      "description": {
+        "chS": "祸星龙奇特的血液，翻腾的龙血无法\r\n分辨它的状态。",
+        "chT": "禍星龍奇特的血液，翻腾的龍血无法\r\n分辨它的状态。",
+        "eng": "Volatile elder-grade blood from a Calamity Estrellian."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 5,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60134,
+      "sort_id": 60134,
+      "name": {
+        "chS": "祸星龙的重爪",
+        "chT": "禍星龍的重爪",
+        "eng": "Calamity Hardclaw"
+      },
+      "description": {
+        "chS": "强力的祸星龙爪，比常见的个体还要\r\n更大，被当做上好的素材。",
+        "chT": "强力的禍星龍爪，比常见的个体还要\r\n更大，被当做上好的素材。",
+        "eng": "Jagged crimson claw of a Calamity Estrellian, capable of rending steel."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 10,
+      "icon_color": 5,
+      "sell_price": 4740,
+      "buy_price": 47400
+    },
+    {
+      "id": 60135,
+      "sort_id": 60135,
+      "name": {
+        "chS": "祸星龙的变血",
+        "chT": "禍星龍的變血",
+        "eng": "Calamity Shiftblood"
+      },
+      "description": {
+        "chS": "这种血液的成分异常的怪异，因为它\r\n会不时的变换不同的成分，实在是加\r\n工极难。",
+        "chT": "这种血液的成分异常的怪异，因为它\r\n会不时的變换不同的成分，实在是加\r\n工极难。",
+        "eng": "Mutating crimson blood that reacts violently to starlight energy."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 22,
+      "icon_color": 5,
+      "sell_price": 13500,
+      "buy_price": 135000
+    },
+    {
+      "id": 60136,
+      "sort_id": 60136,
+      "name": {
+        "chS": "祸星龙的荒壳",
+        "chT": "禍星龍的荒殼",
+        "eng": "Calamity Husk"
+      },
+      "description": {
+        "chS": "这种外壳上的凹槽可以产生大量形变\r\n，又能瞬间恢复原装实在神奇。",
+        "chT": "这种外殼上的凹槽可以产生大量形變\r\n，又能瞬间恢复原装实在神奇。",
+        "eng": "Hardened outer carapace left behind when a Calamity Estrellian unleashes its form."
+      },
+      "rarity": 7,
+      "max_carry": 99,
+      "icon_type": 50,
+      "icon_color": 5,
+      "sell_price": 3450,
+      "buy_price": 34500
+    },
+    {
+      "id": 60137,
+      "sort_id": 60137,
+      "name": {
+        "chS": "祸星龙的乾元玉",
+        "chT": "禍星龍的乾元玉",
+        "eng": "Calamity Mantle"
+      },
+      "description": {
+        "chS": "经过长时间而形成的生命结晶，力量\r\n的源泉。",
+        "chT": "经过长时间而形成的生命结晶，力量\r\n的源泉。",
+        "eng": "A mythic jewel formed within a Calamity Estrellian. Radiant with ominous power."
+      },
+      "rarity": 8,
+      "max_carry": 99,
+      "icon_type": 17,
+      "icon_color": 5,
+      "sell_price": 12000,
+      "buy_price": 120000
+    }
+  ]
+}

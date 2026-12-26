@@ -1,0 +1,1684 @@
+{
+  "equipments": [
+    {
+      "id": 60010,
+      "part": 0,
+      "sort_id": 60010,
+      "model_id": 60010,
+      "name": {
+        "chS": "星龙头盔・S",
+        "chT": "星龍頭盔・S",
+        "eng": "Estrellian Helm S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Blademaster armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 3,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\helm",
+        "female": "arc\\mhol\\est\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\helm",
+        "female": "mhol\\est\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 152
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60102,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60010,
+      "part": 1,
+      "sort_id": 60010,
+      "model_id": 60010,
+      "name": {
+        "chS": "星龙铠甲・S",
+        "chT": "星龍鎧甲・S",
+        "eng": "Estrellian Mail S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Blademaster armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\body",
+        "female": "arc\\mhol\\est\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\body",
+        "female": "mhol\\est\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 152
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60101,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60010,
+      "part": 2,
+      "sort_id": 60010,
+      "model_id": 60010,
+      "name": {
+        "chS": "星龙腕甲・S",
+        "chT": "星龍腕甲・S",
+        "eng": "Estrellian Vambraces S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Blademaster armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 0,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\arm",
+        "female": "arc\\mhol\\est\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\arm",
+        "female": "mhol\\est\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 152
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60108,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60010,
+      "part": 3,
+      "sort_id": 60010,
+      "model_id": 60010,
+      "name": {
+        "chS": "星龙腰甲・S",
+        "chT": "星龍腰甲・S",
+        "eng": "Estrellian Faulds S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Blademaster armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 0,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\wst",
+        "female": "arc\\mhol\\est\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\wst",
+        "female": "mhol\\est\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 152
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60106,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60010,
+      "part": 4,
+      "sort_id": 60010,
+      "model_id": 60010,
+      "name": {
+        "chS": "星龙腿甲・S",
+        "chT": "星龍腿甲・S",
+        "eng": "Estrellian Greaves S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Blademaster armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          2
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\leg",
+        "female": "arc\\mhol\\est\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\leg",
+        "female": "mhol\\est\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 122,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 152
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60105,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60011,
+      "part": 0,
+      "sort_id": 60011,
+      "model_id": 60011,
+      "name": {
+        "chS": "星龙战帽・S",
+        "chT": "星龍戰帽・S",
+        "eng": "Estrellian Cap S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Gunner armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 3,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\helm",
+        "female": "arc\\mhol\\est\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\helm",
+        "female": "mhol\\est\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 73,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 91
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60102,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60011,
+      "part": 1,
+      "sort_id": 60011,
+      "model_id": 60011,
+      "name": {
+        "chS": "星龙护甲・S",
+        "chT": "星龍護甲・S",
+        "eng": "Estrellian Vest S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Gunner armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\body",
+        "female": "arc\\mhol\\est\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\body",
+        "female": "mhol\\est\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 73,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 91
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60101,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60011,
+      "part": 2,
+      "sort_id": 60011,
+      "model_id": 60011,
+      "name": {
+        "chS": "星龙护手・S",
+        "chT": "星龍護手・S",
+        "eng": "Estrellian Guards S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Gunner armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 0,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          4
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\arm",
+        "female": "arc\\mhol\\est\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\arm",
+        "female": "mhol\\est\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 73,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 91
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60108,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60011,
+      "part": 3,
+      "sort_id": 60011,
+      "model_id": 60011,
+      "name": {
+        "chS": "星龙护腰・S",
+        "chT": "星龍護腰・S",
+        "eng": "Estrellian Coat S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Gunner armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 0,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\wst",
+        "female": "arc\\mhol\\est\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\wst",
+        "female": "mhol\\est\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 73,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 91
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60106,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60011,
+      "part": 4,
+      "sort_id": 60011,
+      "model_id": 60011,
+      "name": {
+        "chS": "星龙护腿・S",
+        "chT": "星龍護腿・S",
+        "eng": "Estrellian Leggings S"
+      },
+      "details": {
+        "chS": "星龙素材制成的防具。\r\n用乾元玉强化可升为星龙・R。",
+        "chT": "星龍素材製成的防具。\r\n用乾元玉强化可升为星龍・R。",
+        "eng": "Gunner armor forged from Estrellian materials. Upgrade to R with an Estrellian Mantle."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          2
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\leg",
+        "female": "arc\\mhol\\est\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\leg",
+        "female": "mhol\\est\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 73,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                1
+              ],
+              [
+                60107,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 91
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            2
+          ],
+          [
+            60104,
+            1
+          ],
+          [
+            60105,
+            1
+          ],
+          [
+            60100,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60012,
+      "part": 0,
+      "sort_id": 60012,
+      "model_id": 60012,
+      "name": {
+        "chS": "星龙头盔・R",
+        "chT": "星龍頭盔・R",
+        "eng": "Estrellian Helm R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Blademaster armor radiating steady starlight."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\helm",
+        "female": "arc\\mhol\\est\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\helm",
+        "female": "mhol\\est\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 152
+        }
+      ]
+    },
+    {
+      "id": 60012,
+      "part": 1,
+      "sort_id": 60012,
+      "model_id": 60012,
+      "name": {
+        "chS": "星龙铠甲・R",
+        "chT": "星龍鎧甲・R",
+        "eng": "Estrellian Mail R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Blademaster armor radiating steady starlight."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\body",
+        "female": "arc\\mhol\\est\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\body",
+        "female": "mhol\\est\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 152
+        }
+      ]
+    },
+    {
+      "id": 60012,
+      "part": 2,
+      "sort_id": 60012,
+      "model_id": 60012,
+      "name": {
+        "chS": "星龙腕甲・R",
+        "chT": "星龍腕甲・R",
+        "eng": "Estrellian Vambraces R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Blademaster armor radiating steady starlight."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          4
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\arm",
+        "female": "arc\\mhol\\est\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\arm",
+        "female": "mhol\\est\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 152
+        }
+      ]
+    },
+    {
+      "id": 60012,
+      "part": 3,
+      "sort_id": 60012,
+      "model_id": 60012,
+      "name": {
+        "chS": "星龙腰甲・R",
+        "chT": "星龍腰甲・R",
+        "eng": "Estrellian Faulds R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Blademaster armor radiating steady starlight."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\wst",
+        "female": "arc\\mhol\\est\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\wst",
+        "female": "mhol\\est\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 152
+        }
+      ]
+    },
+    {
+      "id": 60012,
+      "part": 4,
+      "sort_id": 60012,
+      "model_id": 60012,
+      "name": {
+        "chS": "星龙腿甲・R",
+        "chT": "星龍腿甲・R",
+        "eng": "Estrellian Greaves R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Blademaster armor radiating steady starlight."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          38,
+          2
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        4
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mk\\leg",
+        "female": "arc\\mhol\\est\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\est\\mk\\leg",
+        "female": "mhol\\est\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 122
+        },
+        {
+          "defense": 152
+        }
+      ]
+    },
+    {
+      "id": 60013,
+      "part": 0,
+      "sort_id": 60013,
+      "model_id": 60013,
+      "name": {
+        "chS": "星龙战帽・R",
+        "chT": "星龍戰帽・R",
+        "eng": "Estrellian Cap R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Gunner armor radiating steady starlight."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 3,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\helm",
+        "female": "arc\\mhol\\est\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\helm",
+        "female": "mhol\\est\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 73
+        },
+        {
+          "defense": 91
+        }
+      ]
+    },
+    {
+      "id": 60013,
+      "part": 1,
+      "sort_id": 60013,
+      "model_id": 60013,
+      "name": {
+        "chS": "星龙护甲・R",
+        "chT": "星龍護甲・R",
+        "eng": "Estrellian Vest R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Gunner armor radiating steady starlight."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\body",
+        "female": "arc\\mhol\\est\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\body",
+        "female": "mhol\\est\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 73
+        },
+        {
+          "defense": 91
+        }
+      ]
+    },
+    {
+      "id": 60013,
+      "part": 2,
+      "sort_id": 60013,
+      "model_id": 60013,
+      "name": {
+        "chS": "星龙护手・R",
+        "chT": "星龍護手・R",
+        "eng": "Estrellian Guards R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Gunner armor radiating steady starlight."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          4
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\arm",
+        "female": "arc\\mhol\\est\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\arm",
+        "female": "mhol\\est\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 73
+        },
+        {
+          "defense": 91
+        }
+      ]
+    },
+    {
+      "id": 60013,
+      "part": 3,
+      "sort_id": 60013,
+      "model_id": 60013,
+      "name": {
+        "chS": "星龙护腰・R",
+        "chT": "星龍護腰・R",
+        "eng": "Estrellian Coat R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Gunner armor radiating steady starlight."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          3
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\wst",
+        "female": "arc\\mhol\\est\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\wst",
+        "female": "mhol\\est\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 73
+        },
+        {
+          "defense": 91
+        }
+      ]
+    },
+    {
+      "id": 60013,
+      "part": 4,
+      "sort_id": 60013,
+      "model_id": 60013,
+      "name": {
+        "chS": "星龙护腿・R",
+        "chT": "星龍護腿・R",
+        "eng": "Estrellian Leggings R"
+      },
+      "details": {
+        "chS": "用星龙的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "chT": "用星龍的乾元玉强化的防具。\r\n甲片间闪烁着星羽蝶的光。",
+        "eng": "Refined Estrellian R Gunner armor radiating steady starlight."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          103,
+          2
+        ],
+        [
+          69,
+          2
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          95,
+          2
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "resistances": [
+        2,
+        -2,
+        0,
+        0,
+        3
+      ],
+      "archive": {
+        "male": "arc\\mhol\\est\\mg\\leg",
+        "female": "arc\\mhol\\est\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\est\\mg\\leg",
+        "female": "mhol\\est\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 73
+        },
+        {
+          "defense": 91
+        }
+      ]
+    }
+  ]
+}

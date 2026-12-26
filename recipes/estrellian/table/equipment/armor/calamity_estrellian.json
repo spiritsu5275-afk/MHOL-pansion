@@ -1,0 +1,1716 @@
+{
+  "equipments": [
+    {
+      "id": 60018,
+      "part": 0,
+      "sort_id": 60018,
+      "model_id": 60018,
+      "name": {
+        "chS": "祸星龙头盔·S",
+        "chT": "禍星龍頭盔·S",
+        "eng": "Calamity Helm S"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的头部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的頭部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Blademaster armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          1
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\helm",
+        "female": "arc\\mhol\\cal\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\helm",
+        "female": "mhol\\cal\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 124,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 154
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60128,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60018,
+      "part": 1,
+      "sort_id": 60018,
+      "model_id": 60018,
+      "name": {
+        "chS": "祸星龙铠甲·S",
+        "chT": "禍星龍鎧甲·S",
+        "eng": "Calamity Mail S"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的胸部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的胸部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Blademaster armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\body",
+        "female": "arc\\mhol\\cal\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\body",
+        "female": "mhol\\cal\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 124,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 154
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60127,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60018,
+      "part": 2,
+      "sort_id": 60018,
+      "model_id": 60018,
+      "name": {
+        "chS": "祸星龙腕甲·S",
+        "chT": "禍星龍腕甲·S",
+        "eng": "Calamity Vambraces S"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腕部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腕部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Blademaster armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\arm",
+        "female": "arc\\mhol\\cal\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\arm",
+        "female": "mhol\\cal\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 124,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 154
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60134,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60018,
+      "part": 3,
+      "sort_id": 60018,
+      "model_id": 60018,
+      "name": {
+        "chS": "祸星龙腰甲·S",
+        "chT": "禍星龍腰甲·S",
+        "eng": "Calamity Faulds S"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腰部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腰部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Blademaster armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\wst",
+        "female": "arc\\mhol\\cal\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\wst",
+        "female": "mhol\\cal\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 124,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 154
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60132,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60018,
+      "part": 4,
+      "sort_id": 60018,
+      "model_id": 60018,
+      "name": {
+        "chS": "祸星龙腿甲·S",
+        "chT": "禍星龍腿甲·S",
+        "eng": "Calamity Greaves S"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腿部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腿部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Blademaster armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\leg",
+        "female": "arc\\mhol\\cal\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\leg",
+        "female": "mhol\\cal\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 124,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 154
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60131,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60019,
+      "part": 0,
+      "sort_id": 60019,
+      "model_id": 60019,
+      "name": {
+        "chS": "祸星龙战帽·S",
+        "chT": "禍星龍戰帽·S",
+        "eng": "Calamity Cap S"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的头部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的頭部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Gunner armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          1
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\helm",
+        "female": "arc\\mhol\\cal\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\helm",
+        "female": "mhol\\cal\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 75,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 93
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60128,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60019,
+      "part": 1,
+      "sort_id": 60019,
+      "model_id": 60019,
+      "name": {
+        "chS": "祸星龙护甲·S",
+        "chT": "禍星龍護甲·S",
+        "eng": "Calamity Vest S"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的胸部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的胸部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Gunner armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\body",
+        "female": "arc\\mhol\\cal\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\body",
+        "female": "mhol\\cal\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 75,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 93
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60127,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60019,
+      "part": 2,
+      "sort_id": 60019,
+      "model_id": 60019,
+      "name": {
+        "chS": "祸星龙护手·S",
+        "chT": "禍星龍護手·S",
+        "eng": "Calamity Guards S"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腕部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腕部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Gunner armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\arm",
+        "female": "arc\\mhol\\cal\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\arm",
+        "female": "mhol\\cal\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 75,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 93
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60134,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60019,
+      "part": 3,
+      "sort_id": 60019,
+      "model_id": 60019,
+      "name": {
+        "chS": "祸星龙护腰·S",
+        "chT": "禍星龍護腰·S",
+        "eng": "Calamity Coat S"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腰部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腰部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Gunner armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          71,
+          2
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\wst",
+        "female": "arc\\mhol\\cal\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\wst",
+        "female": "mhol\\cal\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 75,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 93
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60132,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60019,
+      "part": 4,
+      "sort_id": 60019,
+      "model_id": 60019,
+      "name": {
+        "chS": "祸星龙护腿·S",
+        "chT": "禍星龍護腿·S",
+        "eng": "Calamity Leggings S"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腿部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腿部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Gunner armor forged from Calamity Estrellian materials, pulsing with crimson ember."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 11000,
+      "rarity": 8,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\leg",
+        "female": "arc\\mhol\\cal\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\leg",
+        "female": "mhol\\cal\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 75,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                1
+              ],
+              [
+                60133,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 93
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            2
+          ],
+          [
+            60130,
+            1
+          ],
+          [
+            60131,
+            1
+          ],
+          [
+            60126,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 60020,
+      "part": 0,
+      "sort_id": 60020,
+      "model_id": 60020,
+      "name": {
+        "chS": "祸星龙头盔·R",
+        "chT": "禍星龍頭盔·R",
+        "eng": "Calamity Helm R"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的头部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的頭部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Refined Calamity Estrellian R Blademaster armor tempered in starfire."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          5
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\helm",
+        "female": "arc\\mhol\\cal\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\helm",
+        "female": "mhol\\cal\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 124
+        },
+        {
+          "defense": 154
+        }
+      ]
+    },
+    {
+      "id": 60020,
+      "part": 1,
+      "sort_id": 60020,
+      "model_id": 60020,
+      "name": {
+        "chS": "祸星龙铠甲·R",
+        "chT": "禍星龍鎧甲·R",
+        "eng": "Calamity Mail R"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的胸部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的胸部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Refined Calamity Estrellian R Blademaster armor tempered in starfire."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\body",
+        "female": "arc\\mhol\\cal\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\body",
+        "female": "mhol\\cal\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 124
+        },
+        {
+          "defense": 154
+        }
+      ]
+    },
+    {
+      "id": 60020,
+      "part": 2,
+      "sort_id": 60020,
+      "model_id": 60020,
+      "name": {
+        "chS": "祸星龙腕甲·R",
+        "chT": "禍星龍腕甲·R",
+        "eng": "Calamity Vambraces R"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腕部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腕部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Refined Calamity Estrellian R Blademaster armor tempered in starfire."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\arm",
+        "female": "arc\\mhol\\cal\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\arm",
+        "female": "mhol\\cal\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 124
+        },
+        {
+          "defense": 154
+        }
+      ]
+    },
+    {
+      "id": 60020,
+      "part": 3,
+      "sort_id": 60020,
+      "model_id": 60020,
+      "name": {
+        "chS": "祸星龙腰甲·R",
+        "chT": "禍星龍腰甲·R",
+        "eng": "Calamity Faulds R"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腰部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腰部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Refined Calamity Estrellian R Blademaster armor tempered in starfire."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          4
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\wst",
+        "female": "arc\\mhol\\cal\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\wst",
+        "female": "mhol\\cal\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 124
+        },
+        {
+          "defense": 154
+        }
+      ]
+    },
+    {
+      "id": 60020,
+      "part": 4,
+      "sort_id": 60020,
+      "model_id": 60020,
+      "name": {
+        "chS": "祸星龙腿甲·R",
+        "chT": "禍星龍腿甲·R",
+        "eng": "Calamity Greaves R"
+      },
+      "details": {
+        "chS": "使用祸星龙素材打造的腿部防具，是\r\n队伍中最神秘的一抹白。",
+        "chT": "使用禍星龍素材打造的腿部防具，是\r\n队伍中最神秘的一抹白。",
+        "eng": "Refined Calamity Estrellian R Blademaster armor tempered in starfire."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -4,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mk\\leg",
+        "female": "arc\\mhol\\cal\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\cal\\mk\\leg",
+        "female": "mhol\\cal\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 124
+        },
+        {
+          "defense": 154
+        }
+      ]
+    },
+    {
+      "id": 60021,
+      "part": 0,
+      "sort_id": 60021,
+      "model_id": 60021,
+      "name": {
+        "chS": "祸星龙战帽·R",
+        "chT": "禍星龍戰帽·R",
+        "eng": "Calamity Cap R"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的头部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的頭部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Refined Calamity Estrellian R Gunner armor tempered in starfire."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          2
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          5
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\helm",
+        "female": "arc\\mhol\\cal\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\helm",
+        "female": "mhol\\cal\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 75
+        },
+        {
+          "defense": 93
+        }
+      ]
+    },
+    {
+      "id": 60021,
+      "part": 1,
+      "sort_id": 60021,
+      "model_id": 60021,
+      "name": {
+        "chS": "祸星龙护甲·R",
+        "chT": "禍星龍護甲·R",
+        "eng": "Calamity Vest R"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的胸部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的胸部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Refined Calamity Estrellian R Gunner armor tempered in starfire."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\body",
+        "female": "arc\\mhol\\cal\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\body",
+        "female": "mhol\\cal\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 75
+        },
+        {
+          "defense": 93
+        }
+      ]
+    },
+    {
+      "id": 60021,
+      "part": 2,
+      "sort_id": 60021,
+      "model_id": 60021,
+      "name": {
+        "chS": "祸星龙护手·R",
+        "chT": "禍星龍護手·R",
+        "eng": "Calamity Guards R"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腕部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腕部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Refined Calamity Estrellian R Gunner armor tempered in starfire."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          4
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\arm",
+        "female": "arc\\mhol\\cal\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\arm",
+        "female": "mhol\\cal\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 75
+        },
+        {
+          "defense": 93
+        }
+      ]
+    },
+    {
+      "id": 60021,
+      "part": 3,
+      "sort_id": 60021,
+      "model_id": 60021,
+      "name": {
+        "chS": "祸星龙护腰·R",
+        "chT": "禍星龍護腰·R",
+        "eng": "Calamity Coat R"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腰部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腰部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Refined Calamity Estrellian R Gunner armor tempered in starfire."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          4
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\wst",
+        "female": "arc\\mhol\\cal\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\wst",
+        "female": "mhol\\cal\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 75
+        },
+        {
+          "defense": 93
+        }
+      ]
+    },
+    {
+      "id": 60021,
+      "part": 4,
+      "sort_id": 60021,
+      "model_id": 60021,
+      "name": {
+        "chS": "祸星龙护腿·R",
+        "chT": "禍星龍護腿·R",
+        "eng": "Calamity Leggings R"
+      },
+      "details": {
+        "chS": "远程猎人装备，使用祸星龙素材打造\r\n的腿部防具，是队伍中最神秘的一抹\r\n白。",
+        "chT": "远程獵人装备，使用禍星龍素材打造\r\n的腿部防具，是队伍中最神秘的一抹\r\n白。",
+        "eng": "Refined Calamity Estrellian R Gunner armor tempered in starfire."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 18000,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          77,
+          3
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "resistances": [
+        2,
+        -3,
+        2,
+        2,
+        0
+      ],
+      "archive": {
+        "male": "arc\\mhol\\cal\\mg\\leg",
+        "female": "arc\\mhol\\cal\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\cal\\mg\\leg",
+        "female": "mhol\\cal\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 75
+        },
+        {
+          "defense": 93
+        }
+      ]
+    }
+  ]
+}

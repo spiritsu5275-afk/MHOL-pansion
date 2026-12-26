@@ -1,0 +1,125 @@
+{
+  "weapon": 12,
+  "equipments": [
+    {
+      "id": 55121,
+      "sort_id": 55121,
+      "sound_request": 34,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "织罗【纯色】",
+        "chT": "织羅【纯色】",
+        "eng": "Pureweave Starhorn"
+      },
+      "final_name": {
+        "chS": "十六夜织罗回音",
+        "chT": "十六夜织羅回音",
+        "eng": "Pureweave Starhorn EX"
+      },
+      "limit_name": {
+        "chS": "十六夜织罗回音",
+        "chT": "十六夜织羅回音",
+        "eng": "Pureweave Starhorn EX"
+      },
+      "details": {
+        "chS": "用灭星龙角和星羽蝶的翅制成的\r\n体鸣乐器。音色明亮，\r\n曾被当作礼物献给东方的公主。",
+        "chT": "用滅星龍角和星羽蝶的翅制成的\r\n體鳴樂器。音色明亮，\r\n曾被當作禮物獻給東方的公主。",
+        "eng": "An Arbiter Estrellian hunting horn echoing with serene astral harmony."
+      },
+      "final_details": {
+        "chS": "十六夜的月光下，笛声又起。\r\n曲中唱的是那位东方的公主，\r\n为护国境率众与魔龙缠斗的故事。",
+        "chT": "十六夜的月光下，笛聲又起。\r\n曲中唱的是那位東方的公主，\r\n為護國境率眾與魔龍纏斗的故事。",
+        "eng": "An Arbiter Estrellian hunting horn echoing with serene astral harmony. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "music_type": 40,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "music_type": 40,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60119,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w12",
+      "model": "mhol\\arb\\w12\\main",
+      "pwl": {}
+    }
+  ]
+}

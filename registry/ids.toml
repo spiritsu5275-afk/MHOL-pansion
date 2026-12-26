@@ -1,0 +1,69 @@
+# MHOL-pansion 全局号段宪章 (Global Content ID Registry)
+# 严禁在对外 1.0 发布后修改任何已分配 ID，确保中英文永久共享同一存档与联机协议。
+# 本号段同时避开：
+#   - GU 原版 (maps 0..27, species 1..88, items 0..2990, weapons 0..255, armor <1287, quests <10_000_000)
+#   - MHGU Definitive Edition v6+ (armor 1287..1999, legacy u8 icons 196..244)
+#   - super-wzk 边境/4U/XR (maps 60..79, items 20000..42999, weapons 4097..49999, armor 10000..29999, quests 11M/12M/14M)
+#   - mh4g-monsters (maps 28..37, items 40200..42650, armor 20000..20999, weapons 44000..49999, quests 414M)
+#   - mhxr-monsters (items 50000..54999, armor 50000..59999, quests 12M)
+#   - 3U/2G 独立怪 (maps 50..55, 90, items 6000..6999, quests 10011xxx)
+
+[meta]
+project = "MHOL-pansion"
+version = "1.0.0-alpha"
+sdk_min_date = "2026-12-25"
+
+[ranges]
+map_day      = [80, 89]           # 夜晚自动为 +100 (180..189)；预留扩容 91..99
+species_new  = [170, 199]         # 新原创怪基础号；1.0 保留已验证无冲突号 113, 149, 151
+quest        = [16000000, 16999999]
+icon_u32     = [60000, 61999]     # 旧版 u8 icon 一律置 0，不碰 DE 196..244 图集
+item         = [60000, 64999]
+armor_series = [60000, 62999]
+armor_model  = [60000, 62999]     # 自定义防具模型号（同步在 0x28715c 链式钩子中匹配）
+weapon_id    = [55000, 62999]
+bgm_cue      = [150, 199]
+
+[modules.core]
+dir = "mhol-core"
+items = [60000, 60099]
+
+[modules.maps]
+dir = "mhol-maps"
+estrellian_dunes_night = 80       # 原 m61d -> 迁至 m80d (100% 避开 MH4U 60..69)
+
+[modules.estrellian]
+dir = "mhol-estrellian"
+species_base = 113                # em113_00..05 (星龙/蝶/灭星龙/蝶/祸星龙/蝶)
+species_codes = [113, 369, 625, 881, 1137, 1393]
+required_map = 80
+quests = [16000101, 16000104]     # 4 任务：星龙 / 祸星龙 / 灭星龙 / [超特]灭星龙
+icons = [60130, 60131, 60132]     # 星龙 / 灭星龙 / 祸星龙
+items = [60100, 60149]            # 38 素材 (60100..60137)
+armor_series = [60010, 60029]     # 12 系列 (60010..60021)
+armor_models = [60010, 60029]     # 12 模型 (60010..60021)
+weapons = [55100, 55199]          # 33 武器 (55100..55132)
+bgm_cue = 150
+
+[modules.beetles]
+dir = "mhol-beetles"
+species_base = 149                # em149_00 (电甲虫), em149_01 (绯甲虫)
+species_codes = [149, 405]
+quests = [16000201, 16000203]     # 3 任务：电甲虫 / 绯甲虫 / 双虫风暴
+icons = [60490, 60491]            # 电甲虫 / 绯甲虫
+items = [60200, 60249]            # 21 素材 (60200..60220)
+armor_series = [60030, 60049]     # 8 系列 (60030..60037)
+armor_models = [60030, 60049]     # 8 模型 (60030..60037)
+weapons = [55200, 55299]          # 22 武器 (55200..55221)
+bgm_cue = 151
+
+[modules.aoi_hermitaur]
+dir = "mhol-aoi-hermitaur"
+species_base = 151                # em151_02 (葵盾蟹)
+species_codes = [663]
+quests = [16000301, 16000302]     # 2 任务：葵盾蟹 / [EX]葵盾蟹
+icons = [60512]                   # 葵盾蟹
+items = [60300, 60349]            # 11 素材 (60300..60310)
+armor_series = [60050, 60069]     # 4 系列 (60050..60053)
+armor_models = [60050, 60069]     # 4 模型 (60050..60053)
+weapons = [55300, 55399]          # 10 武器 (55300..55309)

@@ -1,0 +1,105 @@
+{
+  "weapon": 8,
+  "equipments": [
+    {
+      "id": 55106,
+      "sort_id": 55106,
+      "sound_request": 31,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "星之键刃【一文字】",
+        "chT": "星之鍵刃【一文字】",
+        "eng": "Star Keyblade Ichi"
+      },
+      "final_name": {
+        "chS": "星之键刃【十文字】",
+        "chT": "星之鍵刃【十文字】",
+        "eng": "Star Keyblade Ichi EX"
+      },
+      "limit_name": {
+        "chS": "星之键刃【十文字】",
+        "chT": "星之鍵刃【十文字】",
+        "eng": "Star Keyblade Ichi EX"
+      },
+      "details": {
+        "chS": "以星龙素材打造的斩斧。\r\n星羽蝶的微光沿着纹路流动。",
+        "chT": "以星龍素材打造的斩斧。\r\n星羽蝶的微光沿着纹路流动。",
+        "eng": "A switch axe forged from Estrellian wings, shifting smoothly between forms."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的星龙斩斧。\r\n光芒如群星汇聚。",
+        "chT": "以乾元玉强化的星龍斩斧。\r\n光芒如群星汇聚。",
+        "eng": "A switch axe forged from Estrellian wings, shifting smoothly between forms. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 290,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 18,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60111,
+                1
+              ],
+              [
+                60110,
+                1
+              ],
+              [
+                60109,
+                2
+              ],
+              [
+                60104,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "affinity": 10,
+          "slots": 2,
+          "element_value": 20,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60103,
+            3
+          ],
+          [
+            60104,
+            2
+          ],
+          [
+            60108,
+            1
+          ],
+          [
+            60100,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\est\\w08",
+      "model": "mhol\\est\\w08\\main",
+      "pwl": {
+        "gmk_mot_no": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,1844 @@
+{
+  "equipments": [
+    {
+      "id": 60034,
+      "part": 0,
+      "sort_id": 60034,
+      "model_id": 60034,
+      "name": {
+        "chS": "仙军头盔・S",
+        "chT": "仙軍頭盔・S",
+        "eng": "Crimsonflash Helm S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Blademaster armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          18,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\helm",
+        "female": "arc\\mhol\\nbyr\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\helm",
+        "female": "mhol\\nbyr\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60217,
+            1
+          ]
+        ]
+      },
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60034,
+      "part": 1,
+      "sort_id": 60034,
+      "model_id": 60034,
+      "name": {
+        "chS": "仙军铠甲・S",
+        "chT": "仙軍鎧甲・S",
+        "eng": "Crimsonflash Mail S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Blademaster armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          18,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\body",
+        "female": "arc\\mhol\\nbyr\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\body",
+        "female": "mhol\\nbyr\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60213,
+            2
+          ],
+          [
+            60218,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60034,
+      "part": 2,
+      "sort_id": 60034,
+      "model_id": 60034,
+      "name": {
+        "chS": "仙军腕甲・S",
+        "chT": "仙軍腕甲・S",
+        "eng": "Crimsonflash Vambraces S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Blademaster armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          31,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          82,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\arm",
+        "female": "arc\\mhol\\nbyr\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\arm",
+        "female": "mhol\\nbyr\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60214,
+            2
+          ],
+          [
+            60219,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60034,
+      "part": 3,
+      "sort_id": 60034,
+      "model_id": 60034,
+      "name": {
+        "chS": "仙军腰甲・S",
+        "chT": "仙軍腰甲・S",
+        "eng": "Crimsonflash Faulds S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Blademaster armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          31,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          82,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\wst",
+        "female": "arc\\mhol\\nbyr\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\wst",
+        "female": "mhol\\nbyr\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60215,
+            2
+          ],
+          [
+            60217,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60034,
+      "part": 4,
+      "sort_id": 60034,
+      "model_id": 60034,
+      "name": {
+        "chS": "仙军腿甲・S",
+        "chT": "仙軍腿甲・S",
+        "eng": "Crimsonflash Greaves S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Blademaster armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          32,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\leg",
+        "female": "arc\\mhol\\nbyr\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\leg",
+        "female": "mhol\\nbyr\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 170,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60218,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60035,
+      "part": 0,
+      "sort_id": 60035,
+      "model_id": 60035,
+      "name": {
+        "chS": "英灵战帽・S",
+        "chT": "英靈戰帽・S",
+        "eng": "Crimsonflash Cap S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Gunner armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          18,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\helm",
+        "female": "arc\\mhol\\nbyr\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\helm",
+        "female": "mhol\\nbyr\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60217,
+            1
+          ]
+        ]
+      },
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60035,
+      "part": 1,
+      "sort_id": 60035,
+      "model_id": 60035,
+      "name": {
+        "chS": "英灵护甲・S",
+        "chT": "英靈護甲・S",
+        "eng": "Crimsonflash Vest S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Gunner armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 1,
+      "skills": [
+        [
+          18,
+          3
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\body",
+        "female": "arc\\mhol\\nbyr\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\body",
+        "female": "mhol\\nbyr\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60213,
+            2
+          ],
+          [
+            60218,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60035,
+      "part": 2,
+      "sort_id": 60035,
+      "model_id": 60035,
+      "name": {
+        "chS": "英灵护手・S",
+        "chT": "英靈護手・S",
+        "eng": "Crimsonflash Guards S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Gunner armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          31,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          82,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\arm",
+        "female": "arc\\mhol\\nbyr\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\arm",
+        "female": "mhol\\nbyr\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60214,
+            2
+          ],
+          [
+            60219,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60035,
+      "part": 3,
+      "sort_id": 60035,
+      "model_id": 60035,
+      "name": {
+        "chS": "英灵护腰・S",
+        "chT": "英靈護腰・S",
+        "eng": "Crimsonflash Coat S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Gunner armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          31,
+          2
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          82,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          42,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\wst",
+        "female": "arc\\mhol\\nbyr\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\wst",
+        "female": "mhol\\nbyr\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60215,
+            2
+          ],
+          [
+            60217,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60035,
+      "part": 4,
+      "sort_id": 60035,
+      "model_id": 60035,
+      "name": {
+        "chS": "英灵护腿・S",
+        "chT": "英靈護腿・S",
+        "eng": "Crimsonflash Leggings S"
+      },
+      "details": {
+        "chS": "以绯甲虫素材打造的防具。\r\n升至LV2需赤青票券一张。",
+        "chT": "以緋甲蟲素材打造的防具。\r\n升至LV2需赤青票券一張。",
+        "eng": "Poikilos Lightenna Gunner armor infused with scarlet dragon lightning."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 15500,
+      "rarity": 9,
+      "slots": 2,
+      "skills": [
+        [
+          29,
+          2
+        ],
+        [
+          31,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          32,
+          3
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\leg",
+        "female": "arc\\mhol\\nbyr\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\leg",
+        "female": "mhol\\nbyr\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                2
+              ],
+              [
+                60216,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            2
+          ],
+          [
+            60211,
+            1
+          ],
+          [
+            60212,
+            2
+          ],
+          [
+            60218,
+            1
+          ]
+        ]
+      },
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60036,
+      "part": 0,
+      "sort_id": 60036,
+      "model_id": 60036,
+      "name": {
+        "chS": "仙军头盔・R",
+        "chT": "仙軍頭盔・R",
+        "eng": "Crimsonflash Helm R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Blademaster armor crackling with crimson arcs."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          18,
+          5
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\helm",
+        "female": "arc\\mhol\\nbyr\\fk\\helm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\helm",
+        "female": "mhol\\nbyr\\fk\\helm"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ]
+    },
+    {
+      "id": 60036,
+      "part": 1,
+      "sort_id": 60036,
+      "model_id": 60036,
+      "name": {
+        "chS": "仙军铠甲・R",
+        "chT": "仙軍鎧甲・R",
+        "eng": "Crimsonflash Mail R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Blademaster armor crackling with crimson arcs."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          18,
+          5
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\body",
+        "female": "arc\\mhol\\nbyr\\fk\\body"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\body",
+        "female": "mhol\\nbyr\\fk\\body"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60036,
+      "part": 2,
+      "sort_id": 60036,
+      "model_id": 60036,
+      "name": {
+        "chS": "仙军腕甲・R",
+        "chT": "仙軍腕甲・R",
+        "eng": "Crimsonflash Vambraces R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Blademaster armor crackling with crimson arcs."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          31,
+          5
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          82,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\arm",
+        "female": "arc\\mhol\\nbyr\\fk\\arm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\arm",
+        "female": "mhol\\nbyr\\fk\\arm"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60036,
+      "part": 3,
+      "sort_id": 60036,
+      "model_id": 60036,
+      "name": {
+        "chS": "仙军腰甲・R",
+        "chT": "仙軍腰甲・R",
+        "eng": "Crimsonflash Faulds R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Blademaster armor crackling with crimson arcs."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          31,
+          5
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          82,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\wst",
+        "female": "arc\\mhol\\nbyr\\fk\\wst"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\wst",
+        "female": "mhol\\nbyr\\fk\\wst"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60036,
+      "part": 4,
+      "sort_id": 60036,
+      "model_id": 60036,
+      "name": {
+        "chS": "仙军腿甲・R",
+        "chT": "仙軍腿甲・R",
+        "eng": "Crimsonflash Greaves R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Blademaster armor crackling with crimson arcs."
+      },
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          32,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mk\\leg",
+        "female": "arc\\mhol\\nbyr\\fk\\leg"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mk\\leg",
+        "female": "mhol\\nbyr\\fk\\leg"
+      },
+      "levels": [
+        {
+          "defense": 200
+        },
+        {
+          "defense": 200
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60037,
+      "part": 0,
+      "sort_id": 60037,
+      "model_id": 60037,
+      "name": {
+        "chS": "英灵战帽・R",
+        "chT": "英靈戰帽・R",
+        "eng": "Crimsonflash Cap R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Gunner armor crackling with crimson arcs."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          18,
+          5
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\helm",
+        "female": "arc\\mhol\\nbyr\\fg\\helm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\helm",
+        "female": "mhol\\nbyr\\fg\\helm"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ],
+      "effects": [
+        {
+          "template": "em149:helm"
+        }
+      ]
+    },
+    {
+      "id": 60037,
+      "part": 1,
+      "sort_id": 60037,
+      "model_id": 60037,
+      "name": {
+        "chS": "英灵护甲・R",
+        "chT": "英靈護甲・R",
+        "eng": "Crimsonflash Vest R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Gunner armor crackling with crimson arcs."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 2,
+      "skills": [
+        [
+          18,
+          5
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\body",
+        "female": "arc\\mhol\\nbyr\\fg\\body"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\body",
+        "female": "mhol\\nbyr\\fg\\body"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60037,
+      "part": 2,
+      "sort_id": 60037,
+      "model_id": 60037,
+      "name": {
+        "chS": "英灵护手・R",
+        "chT": "英靈護手・R",
+        "eng": "Crimsonflash Guards R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Gunner armor crackling with crimson arcs."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          31,
+          5
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          82,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\arm",
+        "female": "arc\\mhol\\nbyr\\fg\\arm"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\arm",
+        "female": "mhol\\nbyr\\fg\\arm"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60037,
+      "part": 3,
+      "sort_id": 60037,
+      "model_id": 60037,
+      "name": {
+        "chS": "英灵护腰・R",
+        "chT": "英靈護腰・R",
+        "eng": "Crimsonflash Coat R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Gunner armor crackling with crimson arcs."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          31,
+          5
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          82,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          42,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\wst",
+        "female": "arc\\mhol\\nbyr\\fg\\wst"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\wst",
+        "female": "mhol\\nbyr\\fg\\wst"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    },
+    {
+      "id": 60037,
+      "part": 4,
+      "sort_id": 60037,
+      "model_id": 60037,
+      "name": {
+        "chS": "英灵护腿・R",
+        "chT": "英靈護腿・R",
+        "eng": "Crimsonflash Leggings R"
+      },
+      "details": {
+        "chS": "绯甲虫・龙闪  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动双极之力。",
+        "chT": "緋甲蟲・龍閃  LV2\r\n二件蓄能，四件强化。L3+R3发射\r\n赤青各二件可发动雙極之力。",
+        "eng": "Ultimate Poikilos Lightenna R Gunner armor crackling with crimson arcs."
+      },
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "price": 19000,
+      "rarity": 10,
+      "slots": 3,
+      "skills": [
+        [
+          29,
+          5
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          26,
+          5
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          32,
+          5
+        ]
+      ],
+      "resistances": [
+        -2,
+        0,
+        0,
+        -4,
+        6
+      ],
+      "archive": {
+        "male": "arc\\mhol\\nbyr\\mg\\leg",
+        "female": "arc\\mhol\\nbyr\\fg\\leg"
+      },
+      "model": {
+        "male": "mhol\\nbyr\\mg\\leg",
+        "female": "mhol\\nbyr\\fg\\leg"
+      },
+      "levels": [
+        {
+          "defense": 130
+        },
+        {
+          "defense": 130
+        }
+      ],
+      "traits": [
+        {
+          "template": "em149:charge"
+        }
+      ]
+    }
+  ]
+}

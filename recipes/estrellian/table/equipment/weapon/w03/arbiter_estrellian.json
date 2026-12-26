@@ -1,0 +1,124 @@
+{
+  "weapon": 3,
+  "equipments": [
+    {
+      "id": 55114,
+      "sort_id": 55114,
+      "sound_request": 34,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 28000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "焯轮戟【蓝胤】",
+        "chT": "焯轮戟【蓝胤】",
+        "eng": "Azure Wheel Halberd"
+      },
+      "final_name": {
+        "chS": "威德明王阎曼德迦",
+        "chT": "威德明王阎曼德迦",
+        "eng": "Azure Wheel Halberd EX"
+      },
+      "limit_name": {
+        "chS": "威德明王阎曼德迦",
+        "chT": "威德明王阎曼德迦",
+        "eng": "Azure Wheel Halberd EX"
+      },
+      "details": {
+        "chS": "用灭星龙素材锻造的长枪，\r\n枪尖两侧弯曲的锋刃犹如弦月，\r\n隐隐透着一抹幽蓝。",
+        "chT": "用滅星龍素材鍛造的長槍，\r\n槍尖兩側彎曲的鋒刃猶如弦月，\r\n隱隱透著一抹幽藍。",
+        "eng": "An Arbiter Estrellian lance that pierces defenses with astral force."
+      },
+      "final_details": {
+        "chS": "以明王之名相称的长枪。\r\n两弯新月在枪尖合为一轮，\r\n有如明王怒目，群魔退散。",
+        "chT": "以明王之名相稱的長槍。\r\n兩彎新月在槍尖合為一輪，\r\n有如明王怒目，群魔退散。",
+        "eng": "An Arbiter Estrellian lance that pierces defenses with astral force. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 330,
+          "affinity": -50,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60124,
+                1
+              ],
+              [
+                60123,
+                1
+              ],
+              [
+                60122,
+                2
+              ],
+              [
+                60125,
+                1
+              ]
+            ]
+          },
+          "defense": 0,
+          "sharpness": [
+            50,
+            80,
+            120,
+            170,
+            230,
+            300,
+            450
+          ]
+        },
+        {
+          "attack": 360,
+          "affinity": -100,
+          "slots": 3,
+          "element_value": 30,
+          "sharpness_type": 132,
+          "sharpness_level": 10,
+          "defense": 0,
+          "sharpness": [
+            40,
+            70,
+            110,
+            160,
+            220,
+            290,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60113,
+            3
+          ],
+          [
+            60112,
+            3
+          ],
+          [
+            60119,
+            2
+          ],
+          [
+            60116,
+            2
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\arb\\w03",
+      "model": "mhol\\arb\\w03\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\arb\\w03\\sub"
+    }
+  ]
+}

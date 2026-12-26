@@ -1,0 +1,1080 @@
+//! Native Rust MT Framework binary retargeting & zero-cache synthesizers:
+//! 1. Zero-Asset Stage `m80d` (Dunes Night) builder directly from local MHGU `m01n`/`m01`.
+//! 2. Zero-Cache Quest Synthesizer: builds all 9 Chapter 1 quests (`q16000101..q16000302` +
+//!    loose `.ext`/`.qdl`/7-lang `.gmd`) directly from user's vanilla local MHGU romfs templates
+//!    + `recipes/quests_spec.json` (zero Capcom assets redistributed!).
+//! 3. Zero-Cache Monster ARC Synthesizer: converts CryEngine `.chr` + `.mtl` + `.dds` + `.png`
+//!    + `.fsb` directly from the user's local MHOL client into Switch `ARC v17` (`MOD`, `MRL`,
+//!    `TEX`, `LMT` pose, `hagi` carves `60xxx`, route templates, DSP-ADPCM audio) with HD/Lite sizing.
+//! 4. Fast-path retargeters for enemy ARCs (`hagi`), quest ARCs (`REM`/EXT/QDL/GMD), and `m61d->m80d`.
+use crate::cry_convert::{
+    convert_chr_to_gu_mod, convert_fsb5_pcm_to_gu_bank, parse_mtl_diffuse_paths, png_to_switch_tex,
+};
+use crate::pak::ClientIndex;
+use anyhow::{Context, Result, bail, ensure};
+use mhgu_resource::{
+    arc::{self, Asset},
+    lmt::{Track, Usage, Writer as LmtWriter},
+    mrl,
+    tex,
+};
+use serde::Deserialize;
+use std::collections::{BTreeMap, HashMap};
+use std::fs;
+use std::path::Path;
+
+pub const EXT: u32 = 0x1BBFD18E;
+pub const LINK: u32 = 0x00E0BB1C;
+pub const MESSAGE: u32 = 0x242BB29A;
+pub const REM: u32 = 0x5B3C302D;
+pub const HAGI: u32 = 0x33A84E14;
+pub const BOSS: u32 = 0x2553701D;
+
+const LANGS: &[&str] = &["chS", "chT", "eng", "fre", "ger", "ita", "spa"];
+
+#[derive(Debug, Deserialize)]
+pub struct IdRemap {
+    pub quests: HashMap<String, u32>,
+    pub items: HashMap<String, u16>,
+}
+
+impl IdRemap {
+    pub fn load(recipes_dir: &Path) -> Result<Self> {
+        let p = recipes_dir.join("id_remap.json");
+        let raw = fs::read_to_string(&p).with_context(|| format!("read {}", p.display()))?;
+        Ok(serde_json::from_str(&raw)?)
+    }
+
+    pub fn quest_map(&self) -> HashMap<u32, u32> {
+        self.quests
+            .iter()
+            .filter_map(|(k, &v)| k.parse::<u32>().ok().map(|kk| (kk, v)))
+            .collect()
+    }
+
+    pub fn item_map(&self) -> HashMap<u16, u16> {
+        self.items
+            .iter()
+            .filter_map(|(k, &v)| k.parse::<u16>().ok().map(|kk| (kk, v)))
+            .collect()
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct QuestsSpecFile {
+    pub quests: Vec<QuestSpec>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct QuestSpec {
+    pub module: String,
+    pub quest_id: u32,
+    pub template_quest_id: u32,
+    pub map_id: u8,
+    pub quest_type: u8,
+    pub star: u8,
+    pub rank: u8,
+    pub time_limit: u8,
+    pub fee: u32,
+    pub zenny: u32,
+    pub objective_bytes: Vec<u8>,
+    pub boss_rows: Vec<Vec<u8>>,
+    pub qdl_boss_slots: Vec<String>,
+    pub qdl_rem_slots: Vec<String>,
+    pub spawns: Vec<BossSpawnSpec>,
+    pub custom_rems: Vec<RemPoolSpec>,
+    pub messages: HashMap<String, QuestMessageSpec>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct BossSpawnSpec {
+    pub name: String,
+    pub area: u8,
+    pub yaw: f32,
+    pub pos: [f32; 3],
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RemPoolSpec {
+    pub name: String,
+    pub flags: Vec<u8>,
+    pub entries: Vec<[u16; 3]>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct QuestMessageSpec {
+    pub title: String,
+    pub client: String,
+    pub description: String,
+    pub objective: String,
+    pub sub_objective: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct MonstersSpecFile {
+    pub monsters: Vec<MonsterSpec>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct MonsterSpec {
+    pub module: String,
+    pub stem: String,
+    pub chr_path: String,
+    pub mtl_path: String,
+    pub icon_key: String,
+    pub icon_ol_candidates: Vec<String>,
+    pub route_template_enemy: String,
+    pub scale: f32,
+    pub hagi_carves: Vec<[u16; 3]>,
+}
+
+impl QuestsSpecFile {
+    pub fn load(recipes_dir: &Path) -> Result<Self> {
+        let p = recipes_dir.join("quests_spec.json");
+        let raw = fs::read_to_string(&p).with_context(|| format!("read {}", p.display()))?;
+        Ok(serde_json::from_str(&raw)?)
+    }
+}
+
+impl MonstersSpecFile {
+    pub fn load(recipes_dir: &Path) -> Result<Self> {
+        let p = recipes_dir.join("monsters_spec.json");
+        let raw = fs::read_to_string(&p).with_context(|| format!("read {}", p.display()))?;
+        Ok(serde_json::from_str(&raw)?)
+    }
+}
+
+/// Equal-length ASCII byte pattern replacement inside MT Framework stage binaries.
+fn replace_equal_bytes(buf: &mut [u8], from: &[u8], to: &[u8]) {
+    assert_eq!(from.len(), to.len());
+    if buf.len() < from.len() {
+        return;
+    }
+    let mut i = 0;
+    while i + from.len() <= buf.len() {
+        if &buf[i..i + from.len()] == from {
+            buf[i..i + to.len()].copy_from_slice(to);
+            i += from.len();
+        } else {
+            i += 1;
+        }
+    }
+}
+
+fn rewrite_stage_arc(raw: &[u8], pairs: &[(&str, &str)]) -> Result<Vec<u8>> {
+    let entries = arc::entries(raw)?;
+    let mut assets = Vec::with_capacity(entries.len());
+    for e in entries {
+        let mut name = e.name.to_string();
+        let mut data = e.unpack()?;
+        for &(from, to) in pairs {
+            name = name.replace(from, to);
+            if from.len() == to.len() {
+                replace_equal_bytes(&mut data, from.as_bytes(), to.as_bytes());
+            }
+        }
+        assets.push(Asset {
+            name,
+            kind: e.kind,
+            data,
+        });
+    }
+    arc::encode(&assets)
+}
+
+/// Zero-Asset Stage Builder: synthesizes `mhol-maps` (`m80d` Dunes Night) directly from
+/// the user's legitimate local MHGU `data/romfs/nativeNX/` (`m01n` / `m01`)!
+pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -> Result<usize> {
+    let src_stage = gu_romfs.join("arc/stage/m01n");
+    ensure!(
+        src_stage.is_dir(),
+        "GU native stage m01n not found at {}",
+        src_stage.display()
+    );
+
+    let mut pairs_owned: Vec<(String, String)> = vec![
+        ("m01n".into(), "m80d".into()),
+        ("m01d".into(), "m80d".into()),
+        ("m01_".into(), "m80_".into()),
+    ];
+    for a in 0..12 {
+        pairs_owned.push((format!("m01a{a:02}n"), format!("m80a{a:02}d")));
+        pairs_owned.push((format!("m01a{a:02}d"), format!("m80a{a:02}d")));
+    }
+    let pairs: Vec<(&str, &str)> = pairs_owned
+        .iter()
+        .map(|(a, b)| (a.as_str(), b.as_str()))
+        .collect();
+
+    let mut written = 0usize;
+    let dst_stage = mhol_maps_native.join("arc/stage/m80d");
+    fs::create_dir_all(&dst_stage)?;
+
+    for ent in fs::read_dir(&src_stage)? {
+        let ent = ent?;
+        let p = ent.path();
+        if !p.is_file() || p.extension().and_then(|s| s.to_str()) != Some("arc") {
+            continue;
+        }
+        let fname = ent.file_name().to_string_lossy().to_string();
+        let out_name = if fname.eq_ignore_ascii_case("m01n.arc") {
+            "m80d.arc".to_string()
+        } else {
+            fname
+        };
+        let rewritten = rewrite_stage_arc(&fs::read(&p)?, &pairs)?;
+        fs::write(dst_stage.join(out_name), rewritten)?;
+        written += 1;
+    }
+
+    let src_com = gu_romfs.join("loc/arc/stage/map_com/m01.arc");
+    if src_com.is_file() {
+        let dst_com = mhol_maps_native.join("loc/arc/stage/map_com/m80.arc");
+        fs::create_dir_all(dst_com.parent().unwrap())?;
+        fs::write(&dst_com, rewrite_stage_arc(&fs::read(&src_com)?, &pairs)?)?;
+        written += 1;
+    }
+
+    for &lang in LANGS {
+        let lcom = gu_romfs.join(format!("{lang}/arc/stage/map_com/m01_{lang}.arc"));
+        if lcom.is_file() {
+            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m80_{lang}.arc"));
+            fs::create_dir_all(dst.parent().unwrap())?;
+            fs::write(&dst, rewrite_stage_arc(&fs::read(&lcom)?, &pairs)?)?;
+            written += 1;
+        }
+        for src_ui_tag in ["m01n", "m01d"] {
+            let ui_dir = gu_romfs.join(format!("{lang}/arc/stage/mapUI/{src_ui_tag}"));
+            if !ui_dir.is_dir() {
+                continue;
+            }
+            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m80d"));
+            fs::create_dir_all(&dst_ui)?;
+            for ent in fs::read_dir(&ui_dir)? {
+                let ent = ent?;
+                let p = ent.path();
+                if p.is_file() && p.extension().and_then(|s| s.to_str()) == Some("arc") {
+                    fs::write(
+                        dst_ui.join(ent.file_name()),
+                        rewrite_stage_arc(&fs::read(&p)?, &pairs)?,
+                    )?;
+                    written += 1;
+                }
+            }
+            break;
+        }
+    }
+    Ok(written)
+}
+
+/// Retarget an existing `m61d` stage folder to `m80d` (equal-length m61 -> m80).
+pub fn retarget_m61_to_m80(src_native: &Path, mhol_maps_native: &Path) -> Result<usize> {
+    let pairs = &[("m61d", "m80d"), ("m61a", "m80a"), ("m61_", "m80_")];
+    let mut written = 0usize;
+
+    let src_stage = src_native.join("arc/stage/m61d");
+    if src_stage.is_dir() {
+        let dst_stage = mhol_maps_native.join("arc/stage/m80d");
+        fs::create_dir_all(&dst_stage)?;
+        for ent in fs::read_dir(&src_stage)? {
+            let ent = ent?;
+            let p = ent.path();
+            if p.is_file() && p.extension().and_then(|s| s.to_str()) == Some("arc") {
+                let out_name = ent.file_name().to_string_lossy().replace("m61d", "m80d");
+                fs::write(dst_stage.join(out_name), rewrite_stage_arc(&fs::read(&p)?, pairs)?)?;
+                written += 1;
+            }
+        }
+    }
+
+    let src_com = src_native.join("loc/arc/stage/map_com/m61.arc");
+    if src_com.is_file() {
+        let dst = mhol_maps_native.join("loc/arc/stage/map_com/m80.arc");
+        fs::create_dir_all(dst.parent().unwrap())?;
+        fs::write(&dst, rewrite_stage_arc(&fs::read(&src_com)?, pairs)?)?;
+        written += 1;
+    }
+
+    for &lang in LANGS {
+        let lcom = src_native.join(format!("{lang}/arc/stage/map_com/m61_{lang}.arc"));
+        if lcom.is_file() {
+            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m80_{lang}.arc"));
+            fs::create_dir_all(dst.parent().unwrap())?;
+            fs::write(&dst, rewrite_stage_arc(&fs::read(&lcom)?, pairs)?)?;
+            written += 1;
+        }
+        let ui_dir = src_native.join(format!("{lang}/arc/stage/mapUI/m61d"));
+        if ui_dir.is_dir() {
+            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m80d"));
+            fs::create_dir_all(&dst_ui)?;
+            for ent in fs::read_dir(&ui_dir)? {
+                let ent = ent?;
+                let p = ent.path();
+                if p.is_file() && p.extension().and_then(|s| s.to_str()) == Some("arc") {
+                    fs::write(
+                        dst_ui.join(ent.file_name()),
+                        rewrite_stage_arc(&fs::read(&p)?, pairs)?,
+                    )?;
+                    written += 1;
+                }
+            }
+        }
+    }
+    Ok(written)
+}
+
+/// Zero-Cache Quest Synthesizer: builds a complete Chapter 1 quest (`q{quest_id}.arc` +
+/// loose `.ext`, `.qdl`, 7-language `.gmd`) directly from a vanilla GU quest ARC template!
+pub fn synthesize_quest_from_gu_template(
+    gu_romfs: &Path,
+    spec: &QuestSpec,
+    dst_native: &Path,
+) -> Result<usize> {
+    let tpl_path = gu_romfs.join(format!("loc/arc/quest/q{:07}.arc", spec.template_quest_id));
+    ensure!(
+        tpl_path.is_file(),
+        "Vanilla GU quest template not found: {}",
+        tpl_path.display()
+    );
+    let tpl_raw = fs::read(&tpl_path)?;
+    let entries = arc::entries(&tpl_raw)?;
+    let old_s = format!("{:07}", spec.template_quest_id);
+    let new_s = spec.quest_id.to_string();
+
+    // Locate a template REM (184B) and template BOSS spawn block from the vanilla quest ARC
+    let rem_template = entries
+        .iter()
+        .find(|e| e.kind == REM)
+        .map(|e| e.unpack())
+        .transpose()?
+        .unwrap_or_else(|| vec![0u8; 184]);
+    let boss_template = entries
+        .iter()
+        .find(|e| e.kind == BOSS)
+        .map(|e| e.unpack())
+        .transpose()?
+        .unwrap_or_else(|| vec![0u8; 32]);
+
+    let mut assets: Vec<Asset> = Vec::with_capacity(entries.len() + spec.spawns.len() + spec.custom_rems.len());
+    let mut rem_count = 0usize;
+
+    for e in entries {
+        // Skip vanilla boss spawn entries; we emit the exact Chapter 1 spawns below
+        if e.kind == BOSS {
+            continue;
+        }
+        let mut name = e.name.replace(&old_s, &new_s);
+        let mut data = e.unpack()?;
+
+        match e.kind {
+            EXT => {
+                ensure!(data.len() >= 363, "unexpected EXT size {}", data.len());
+                data[12..16].copy_from_slice(&spec.quest_id.to_le_bytes());
+                data[16] = spec.quest_type;
+                data[18] = spec.star;
+                data[19] = spec.rank;
+                data[20] = spec.map_id;
+                data[21] = spec.time_limit;
+                if spec.objective_bytes.len() == 17 {
+                    data[29..46].copy_from_slice(&spec.objective_bytes);
+                }
+                data[53..57].copy_from_slice(&spec.fee.to_le_bytes());
+                data[57..61].copy_from_slice(&spec.zenny.to_le_bytes());
+                for (idx, row) in spec.boss_rows.iter().enumerate().take(2) {
+                    if row.len() == 13 {
+                        let start = 100 + idx * 13;
+                        data[start..start + 13].copy_from_slice(row);
+                    }
+                }
+                // Clear legacy u8 monster icon slots so MHGU-DE 196..244 atlas is untouched
+                data[214..219].fill(0);
+                // Rewrite the 7 embedded GMD references (223..363, stride 20: u32 tag + 16B ascii)
+                for i in 0..7 {
+                    let off = 223 + i * 20;
+                    let key_slice = &data[off + 4..off + 20];
+                    let end = key_slice.iter().position(|&b| b == 0).unwrap_or(16);
+                    if let Ok(key_str) = std::str::from_utf8(&key_slice[..end]) {
+                        let replaced = key_str.replace(&old_s, &new_s);
+                        let mut padded = [0u8; 16];
+                        let n = replaced.len().min(16);
+                        padded[..n].copy_from_slice(&replaced.as_bytes()[..n]);
+                        data[off + 4..off + 20].copy_from_slice(&padded);
+                    }
+                }
+                let out_ext = dst_native.join(format!("{}.ext", name.replace('\\', "/")));
+                fs::create_dir_all(out_ext.parent().unwrap())?;
+                fs::write(&out_ext, &data)?;
+            }
+            LINK => {
+                ensure!(data.len() >= 8 && (data.len() - 8) % 20 == 0, "unexpected QDL");
+                let mut qdl = data[..8].to_vec();
+                let count = (data.len() - 8) / 20;
+                for i in 0..count {
+                    let row = &data[8 + 20 * i..8 + 20 * (i + 1)];
+                    qdl.extend_from_slice(&row[..4]);
+                    let end = row[4..20].iter().position(|&b| b == 0).unwrap_or(16);
+                    let mut entry_name = std::str::from_utf8(&row[4..4 + end])?
+                        .replace(&old_s, &new_s);
+                    if i < spec.qdl_boss_slots.len() {
+                        entry_name = spec.qdl_boss_slots[i].clone();
+                    } else if (8..13).contains(&i) && (i - 8) < spec.qdl_rem_slots.len() {
+                        entry_name = spec.qdl_rem_slots[i - 8].clone();
+                    }
+                    let mut padded = [0u8; 16];
+                    let n = entry_name.len().min(16);
+                    padded[..n].copy_from_slice(&entry_name.as_bytes()[..n]);
+                    qdl.extend_from_slice(&padded);
+                }
+                data = qdl;
+                let out_qdl = dst_native.join(format!("{}.qdl", name.replace('\\', "/")));
+                fs::create_dir_all(out_qdl.parent().unwrap())?;
+                fs::write(&out_qdl, &data)?;
+            }
+            MESSAGE => {
+                let lang = name.split('\\').next().unwrap_or("eng");
+                let label_len = u32::from_le_bytes(data[36..40].try_into()?) as usize;
+                let start = 41 + label_len;
+                let old_label = std::str::from_utf8(&data[40..40 + label_len])?;
+                let new_label = old_label.replace(&old_s, &new_s);
+                let orig_body = std::str::from_utf8(&data[start..])?;
+                let mut fields: Vec<String> = orig_body.split('\0').take(7).map(String::from).collect();
+                while fields.len() < 7 {
+                    fields.push(String::new());
+                }
+                if let Some(m) = spec.messages.get(lang).or_else(|| spec.messages.get("eng")) {
+                    fields[0] = m.title.clone();
+                    fields[1] = m.client.clone();
+                    fields[2] = m.description.clone();
+                    fields[4] = m.objective.clone();
+                    fields[6] = m.sub_objective.clone();
+                }
+                let mut payload = Vec::new();
+                for f in &fields {
+                    payload.extend_from_slice(f.as_bytes());
+                    payload.push(0);
+                }
+                let mut rebuilt = data[..40].to_vec();
+                rebuilt[32..36].copy_from_slice(&(payload.len() as u32).to_le_bytes());
+                rebuilt[36..40].copy_from_slice(&(new_label.len() as u32).to_le_bytes());
+                rebuilt.extend_from_slice(new_label.as_bytes());
+                rebuilt.push(0);
+                rebuilt.extend_from_slice(&payload);
+                data = rebuilt;
+
+                let out_gmd = dst_native.join(format!("{}.gmd", name.replace('\\', "/")));
+                fs::create_dir_all(out_gmd.parent().unwrap())?;
+                fs::write(&out_gmd, &data)?;
+            }
+            REM => {
+                // Keep vanilla secondary REMs that are still referenced in qdl_rem_slots
+                let leaf = name.rsplit('\\').next().unwrap_or("");
+                if !spec.qdl_rem_slots.iter().any(|r| r == leaf) {
+                    continue;
+                }
+                if spec.custom_rems.iter().any(|r| r.name == leaf) {
+                    continue;
+                }
+            }
+            _ => {
+                name = name.replace("m61", "m80");
+            }
+        }
+        assets.push(Asset {
+            name,
+            kind: e.kind,
+            data,
+        });
+    }
+
+    // Emit Chapter 1 Boss Spawn blocks
+    for sp in &spec.spawns {
+        let mut blk = if boss_template.len() >= 32 {
+            boss_template.clone()
+        } else {
+            vec![0u8; 32]
+        };
+        blk[12] = sp.area;
+        blk[16..20].copy_from_slice(&sp.yaw.to_le_bytes());
+        blk[20..24].copy_from_slice(&sp.pos[0].to_le_bytes());
+        blk[24..28].copy_from_slice(&sp.pos[1].to_le_bytes());
+        blk[28..32].copy_from_slice(&sp.pos[2].to_le_bytes());
+        assets.push(Asset {
+            name: format!("quest\\boss\\setEmMain\\{}", sp.name),
+            kind: BOSS,
+            data: blk,
+        });
+    }
+
+    // Emit Chapter 1 Custom REM pools (remapped 60xxx items)
+    for r in &spec.custom_rems {
+        let mut blk = vec![0u8; 184];
+        let hdr_copy = rem_template.len().min(24);
+        blk[..hdr_copy].copy_from_slice(&rem_template[..hdr_copy]);
+        if r.flags.len() == 4 {
+            blk[8..12].copy_from_slice(&r.flags);
+        }
+        let mut off = 24usize;
+        for &[iid, qty, weight] in &r.entries {
+            if off + 4 > blk.len() {
+                break;
+            }
+            blk[off..off + 2].copy_from_slice(&iid.to_le_bytes());
+            blk[off + 2] = qty as u8;
+            blk[off + 3] = weight as u8;
+            off += 4;
+            if iid >= 60000 {
+                rem_count += 1;
+            }
+        }
+        assets.push(Asset {
+            name: format!("quest\\rem\\{}", r.name),
+            kind: REM,
+            data: blk,
+        });
+    }
+
+    let q_arc_path = dst_native.join(format!("loc/arc/quest/q{}.arc", spec.quest_id));
+    fs::create_dir_all(q_arc_path.parent().unwrap())?;
+    fs::write(&q_arc_path, arc::encode(&assets)?)?;
+    Ok(rem_count)
+}
+
+/// Build a GU `hagi` carve table (0x33a84e14) directly from remapped `[item_id, qty, weight]` rows.
+pub fn build_hagi_bytes(carves: &[[u16; 3]]) -> Vec<u8> {
+    let mut d = vec![0u8; 26 + 80 * 4];
+    d[0..4].copy_from_slice(&1.0f32.to_le_bytes());
+    d[4] = 9;
+    d[5] = 0;
+    for b in &mut d[6..26] {
+        *b = 255;
+    }
+    for j in 0..80 {
+        let o = 26 + j * 4;
+        d[o] = 255;
+        d[o + 1] = 255;
+    }
+    for (j, &[iid, qty, weight]) in carves.iter().enumerate().take(80) {
+        let o = 26 + j * 4;
+        d[o] = weight as u8;
+        d[o + 1] = qty as u8;
+        d[o + 2..o + 4].copy_from_slice(&iid.to_le_bytes());
+    }
+    d
+}
+
+/// Zero-Cache Monster ARC Synthesizer: converts a monster `.chr` + `.mtl` + `.dds` + `.png` + `.fsb`
+/// directly from the user's legitimate local MHOL client into a valid Switch `ARC v17`, merging
+/// native GU material shader & route templates from local `data/romfs/nativeNX/`!
+pub fn synthesize_monster_from_client(
+    idx: &ClientIndex,
+    gu_romfs: Option<&Path>,
+    spec: &MonsterSpec,
+    max_dim: u32,
+    dst_native: &Path,
+) -> Result<bool> {
+    let Ok(chr_bytes) = idx.read_bytes(&spec.chr_path) else {
+        return Ok(false);
+    };
+    let Ok(converted) = convert_chr_to_gu_mod(&chr_bytes, spec.scale * 100.0, &spec.stem) else {
+        return Ok(false);
+    };
+
+    let em_family = &spec.stem[..5]; // e.g. "em113", "em149", "em151"
+    let dir = format!("enemy\\{em_family}\\{}", spec.stem);
+    let mdl = format!("{dir}\\mod\\{}", spec.stem);
+    let mut assets: Vec<Asset> = Vec::new();
+
+    // 1. Minimal non-looping bind-pose LMT v67 (valid GU skeleton pose fallback)
+    let mut lmt = LmtWriter::new(1)?;
+    let zero_root = Track {
+        bone: 255,
+        usage: Usage::RootTranslation,
+        samples: vec![glam::Vec4::ZERO; 2],
+    };
+    lmt.clip(0, 2, &[zero_root])?;
+    assets.push(Asset {
+        name: format!("{dir}\\mot\\{}_pose", spec.stem),
+        kind: arc::MOTION,
+        data: lmt.finish(),
+    });
+
+    // 2. Textures from .mtl XML or directory DDS scan -> Switch TEX (HD or Lite)
+    let mut dds_paths = Vec::new();
+    if let Ok(mtl_bytes) = idx.read_bytes(&spec.mtl_path) {
+        if let Ok(mtl_str) = std::str::from_utf8(&mtl_bytes) {
+            dds_paths = parse_mtl_diffuse_paths(mtl_str);
+        }
+    }
+    if dds_paths.is_empty() {
+        let chr_dir = spec
+            .chr_path
+            .rsplit_once('/')
+            .map(|(d, _)| format!("{d}/"))
+            .unwrap_or_default();
+        dds_paths = idx.list_matching(&chr_dir, ".dds");
+    }
+
+    let mut tex_names = Vec::new();
+    for (j, dpath) in dds_paths.iter().take(spec.stem.len().max(8)).enumerate() {
+        if let Ok(dds_raw) = idx.read_bytes(dpath) {
+            if let Ok(tex_data) = dds_to_switch_tex(&dds_raw, max_dim, true) {
+                let key = format!("{dir}\\tex\\{}_{j}", spec.stem);
+                tex_names.push(key.clone());
+                assets.push(Asset {
+                    name: key,
+                    kind: arc::TEXTURE,
+                    data: tex_data,
+                });
+            }
+        }
+    }
+    // Always guarantee at least 1 albedo + 1 specular texture for valid MRL binding
+    if tex_names.is_empty() {
+        let key = format!("{dir}\\tex\\{}_0", spec.stem);
+        tex_names.push(key.clone());
+        assets.push(Asset {
+            name: key,
+            kind: arc::TEXTURE,
+            data: tex::rgba8(4, 4, &[160u8, 160, 160, 255].repeat(16))?,
+        });
+    }
+    let spec_key = format!("{dir}\\tex\\{}_sp", spec.stem);
+    let spec_idx = tex_names.len();
+    tex_names.push(spec_key.clone());
+    assets.push(Asset {
+        name: spec_key,
+        kind: arc::TEXTURE,
+        data: tex::rgba8(4, 4, &[16u8, 16, 16, 255].repeat(16))?,
+    });
+
+    // 3. MRL from local GU weapon/enemy material template (if romfs available)
+    if let Some(romfs) = gu_romfs {
+        let w00 = romfs.join("arc/weapon/w00/005.arc");
+        if w00.is_file() {
+            if let Ok(src) = fs::read(&w00) {
+                if let Ok(ents) = arc::entries(&src) {
+                    if let Some(tpl_ent) = ents.into_iter().find(|e| e.kind == arc::MATERIAL) {
+                        if let Ok(tpl) = tpl_ent.unpack() {
+                            let mats: Vec<mrl::Material> = (0..converted.material_slots)
+                                .map(|i| mrl::Material {
+                                    name: format!("{}_mat{i}", spec.stem),
+                                    albedo: i % spec_idx,
+                                    cutout: false,
+                                })
+                                .collect();
+                            if let Ok(mut mat_bytes) =
+                                mrl::encode_skin(&tpl, &tex_names, &mats, spec_idx, &BTreeMap::new(), None)
+                            {
+                                let _ = mrl::show_backfaces(&mut mat_bytes);
+                                assets.push(Asset {
+                                    name: mdl.clone(),
+                                    kind: arc::MATERIAL,
+                                    data: mat_bytes,
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Merge vanilla GU area navigation tables (area_link / area_select / map_info / area_eat)
+        let route_arc = romfs.join(format!("arc/enemy/{}.arc", spec.route_template_enemy));
+        if route_arc.is_file() {
+            if let Ok(raw) = fs::read(&route_arc) {
+                if let Ok(ents) = arc::entries(&raw) {
+                    for e in ents {
+                        let parts: Vec<&str> = e.name.split('\\').collect();
+                        if parts.get(1).is_some_and(|s| {
+                            matches!(*s, "area_link" | "area_select" | "map_info" | "area_eat")
+                        }) {
+                            if let Ok(d) = e.unpack() {
+                                assets.push(Asset {
+                                    name: e.name.replace(&spec.route_template_enemy, &spec.stem),
+                                    kind: e.kind,
+                                    data: d,
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 4. Skinned MOD 0xD4
+    assets.push(Asset {
+        name: mdl,
+        kind: arc::MODEL,
+        data: converted.mod_bytes,
+    });
+
+    // 5. Remapped HAGI carve table (60xxx)
+    if !spec.hagi_carves.is_empty() {
+        assets.push(Asset {
+            name: format!("{dir}\\data\\{}_hagi", spec.stem),
+            kind: HAGI,
+            data: build_hagi_bytes(&spec.hagi_carves),
+        });
+    }
+
+    // 6. Optional FSB5 PCM audio bank conversion (pure-Rust DSP-ADPCM)
+    let chr_dir = spec
+        .chr_path
+        .rsplit_once('/')
+        .map(|(d, _)| format!("{d}/"))
+        .unwrap_or_default();
+    for fsb_path in idx.list_matching(&chr_dir, ".fsb").into_iter().take(1) {
+        if let Ok(fsb_raw) = idx.read_bytes(&fsb_path) {
+            let bank = format!("sound\\se\\em\\{}\\snd_{}", spec.stem, spec.stem);
+            if let Ok(snd_assets) = convert_fsb5_pcm_to_gu_bank(&fsb_raw, &bank) {
+                assets.extend(snd_assets);
+            }
+        }
+    }
+
+    let out_arc = dst_native.join(format!("arc/enemy/{}.arc", spec.stem));
+    fs::create_dir_all(out_arc.parent().unwrap())?;
+    fs::write(&out_arc, arc::encode(&assets)?)?;
+
+    // 7. Convert PNG monster icon if present in MHOL client
+    for cand in &spec.icon_ol_candidates {
+        if let Ok(png_bytes) = idx.read_bytes(cand) {
+            if let Ok(tex_bytes) = png_to_switch_tex(&png_bytes) {
+                let dst_icon = dst_native.join(&spec.icon_key);
+                fs::create_dir_all(dst_icon.parent().unwrap())?;
+                fs::write(&dst_icon, tex_bytes)?;
+                break;
+            }
+        }
+    }
+
+    Ok(true)
+}
+
+/// Remap item IDs inside a GU `hagi` carve table (0x33a84e14): 80 entries of `(weight: u8, qty: u8, item_id: u16)` starting at offset 26.
+pub fn remap_hagi_bytes(data: &mut [u8], item_map: &HashMap<u16, u16>) -> usize {
+    let mut changed = 0usize;
+    let mut off = 26usize;
+    while off + 4 <= data.len() {
+        let id = u16::from_le_bytes([data[off + 2], data[off + 3]]);
+        if let Some(&new_id) = item_map.get(&id) {
+            data[off + 2..off + 4].copy_from_slice(&new_id.to_le_bytes());
+            changed += 1;
+        }
+        off += 4;
+    }
+    changed
+}
+
+/// Remap item IDs inside a GU `REM` quest reward table (0x5b3c302d): entries of `(item_id: u16, qty: u8, weight: u8)` starting at offset 24.
+pub fn remap_rem_bytes(data: &mut [u8], item_map: &HashMap<u16, u16>) -> usize {
+    let mut changed = 0usize;
+    let mut off = 24usize;
+    while off + 4 <= data.len() {
+        let id = u16::from_le_bytes([data[off], data[off + 1]]);
+        if let Some(&new_id) = item_map.get(&id) {
+            data[off..off + 2].copy_from_slice(&new_id.to_le_bytes());
+            changed += 1;
+        }
+        off += 4;
+    }
+    changed
+}
+
+/// Retarget an enemy ARC (`em113_*.arc`, `em149_*.arc`, `em151_02.arc`), remapping all embedded `hagi` carve IDs.
+pub fn retarget_enemy_arc(raw: &[u8], item_map: &HashMap<u16, u16>) -> Result<(Vec<u8>, usize)> {
+    let entries = arc::entries(raw)?;
+    let mut assets = Vec::with_capacity(entries.len());
+    let mut total_remapped = 0usize;
+    for e in entries {
+        let mut data = e.unpack()?;
+        if e.kind == HAGI {
+            total_remapped += remap_hagi_bytes(&mut data, item_map);
+        }
+        assets.push(Asset {
+            name: e.name.to_string(),
+            kind: e.kind,
+            data,
+        });
+    }
+    Ok((arc::encode(&assets)?, total_remapped))
+}
+
+fn patch_qdl_bytes(orig: &[u8], old_q: &str, new_q: &str) -> Result<Vec<u8>> {
+    ensure!(orig.len() >= 8 && (orig.len() - 8) % 20 == 0, "unexpected QDL size");
+    let mut out = orig[..8].to_vec();
+    let count = (orig.len() - 8) / 20;
+    for i in 0..count {
+        let row = &orig[8 + 20 * i..8 + 20 * (i + 1)];
+        out.extend_from_slice(&row[..4]);
+        let end = row[4..20].iter().position(|&b| b == 0).unwrap_or(16);
+        let name = std::str::from_utf8(&row[4..4 + end])?.replace(old_q, new_q);
+        ensure!(name.len() <= 16, "QDL entry too long: {name}");
+        let mut padded = [0u8; 16];
+        padded[..name.len()].copy_from_slice(name.as_bytes());
+        out.extend_from_slice(&padded);
+    }
+    Ok(out)
+}
+
+fn patch_gmd_label(orig: &[u8], old_q: &str, new_q: &str) -> Result<Vec<u8>> {
+    ensure!(orig.len() >= 41, "short GMD");
+    let payload_len = u32::from_le_bytes(orig[32..36].try_into()?) as usize;
+    let label_len = u32::from_le_bytes(orig[36..40].try_into()?) as usize;
+    let start = 41 + label_len;
+    ensure!(orig.len() == start + payload_len, "unexpected GMD layout");
+    let old_label = std::str::from_utf8(&orig[40..40 + label_len])?;
+    let new_label = old_label.replace(old_q, new_q);
+    let payload = &orig[start..];
+
+    let mut out = orig[..40].to_vec();
+    out[32..36].copy_from_slice(&(payload.len() as u32).to_le_bytes());
+    out[36..40].copy_from_slice(&(new_label.len() as u32).to_le_bytes());
+    out.extend_from_slice(new_label.as_bytes());
+    out.push(0);
+    out.extend_from_slice(payload);
+    Ok(out)
+}
+
+/// Retarget a full quest bundle (`q{old_q}.arc` + loose `.ext`/`.qdl`/7x`.gmd`) into `q{new_q}`.
+pub fn retarget_quest_arc(
+    raw_quest_arc: &[u8],
+    old_q: u32,
+    new_q: u32,
+    item_map: &HashMap<u16, u16>,
+    dst_native: &Path,
+) -> Result<usize> {
+    let old_s = old_q.to_string();
+    let new_s = new_q.to_string();
+    ensure!(old_s.len() == new_s.len(), "quest IDs must be 8 digits");
+
+    let entries = arc::entries(raw_quest_arc)?;
+    let mut assets = Vec::with_capacity(entries.len());
+    let mut remapped_items = 0usize;
+
+    for e in entries {
+        let name = e.name.replace(&old_s, &new_s);
+        let mut data = e.unpack()?;
+
+        match e.kind {
+            EXT => {
+                replace_equal_bytes(&mut data, old_s.as_bytes(), new_s.as_bytes());
+                if data.len() >= 16 {
+                    data[12..16].copy_from_slice(&new_q.to_le_bytes());
+                }
+                if data.len() > 20 && data[20] == 61 {
+                    data[20] = 80;
+                }
+                if data.len() >= 219 {
+                    for b in &mut data[214..219] {
+                        *b = 0;
+                    }
+                }
+                let out_ext = dst_native.join(format!("{}.ext", name.replace('\\', "/")));
+                fs::create_dir_all(out_ext.parent().unwrap())?;
+                fs::write(&out_ext, &data)?;
+            }
+            LINK => {
+                data = patch_qdl_bytes(&data, &old_s, &new_s)?;
+                let out_qdl = dst_native.join(format!("{}.qdl", name.replace('\\', "/")));
+                fs::create_dir_all(out_qdl.parent().unwrap())?;
+                fs::write(&out_qdl, &data)?;
+            }
+            MESSAGE => {
+                data = patch_gmd_label(&data, &old_s, &new_s)?;
+                let out_gmd = dst_native.join(format!("{}.gmd", name.replace('\\', "/")));
+                fs::create_dir_all(out_gmd.parent().unwrap())?;
+                fs::write(&out_gmd, &data)?;
+            }
+            REM => {
+                remapped_items += remap_rem_bytes(&mut data, item_map);
+            }
+            _ => {}
+        }
+
+        assets.push(Asset {
+            name,
+            kind: e.kind,
+            data,
+        });
+    }
+
+    let q_arc_path = dst_native.join(format!("loc/arc/quest/q{new_q}.arc"));
+    fs::create_dir_all(q_arc_path.parent().unwrap())?;
+    fs::write(&q_arc_path, arc::encode(&assets)?)?;
+    Ok(remapped_items)
+}
+
+fn unpack_rgb565(c: u16) -> [u8; 3] {
+    let r = ((c >> 11) & 31) as u8;
+    let g = ((c >> 5) & 63) as u8;
+    let b = (c & 31) as u8;
+    [(r << 3) | (r >> 2), (g << 2) | (g >> 4), (b << 3) | (b >> 2)]
+}
+
+/// Pure-Rust DDS decoder (DXT1 / DXT3 / DXT5 / uncompressed RGBA8) -> RGBA8 pixels.
+pub fn decode_dds_rgba8(bytes: &[u8]) -> Result<(u32, u32, Vec<u8>)> {
+    ensure!(bytes.len() >= 128 && &bytes[..4] == b"DDS ", "invalid DDS header");
+    let h = u32::from_le_bytes(bytes[12..16].try_into()?) as usize;
+    let w = u32::from_le_bytes(bytes[16..20].try_into()?) as usize;
+    let pf_flags = u32::from_le_bytes(bytes[80..84].try_into()?);
+    let fourcc = &bytes[84..88];
+    let data = &bytes[128..];
+    let mut rgba = vec![0u8; w * h * 4];
+
+    if (pf_flags & 0x4) == 0 {
+        let bpp = (u32::from_le_bytes(bytes[88..92].try_into()?) / 8) as usize;
+        ensure!(bpp == 4 && data.len() >= w * h * 4, "unsupported uncompressed DDS");
+        for i in 0..w * h {
+            rgba[i * 4] = data[i * 4 + 2];
+            rgba[i * 4 + 1] = data[i * 4 + 1];
+            rgba[i * 4 + 2] = data[i * 4];
+            rgba[i * 4 + 3] = data[i * 4 + 3];
+        }
+        return Ok((w as u32, h as u32, rgba));
+    }
+
+    let bx_cnt = w.div_ceil(4);
+    let by_cnt = h.div_ceil(4);
+    match fourcc {
+        b"DXT1" => {
+            for by in 0..by_cnt {
+                for bx in 0..bx_cnt {
+                    let off = (by * bx_cnt + bx) * 8;
+                    if off + 8 > data.len() { break; }
+                    let c0 = u16::from_le_bytes(data[off..off + 2].try_into()?);
+                    let c1 = u16::from_le_bytes(data[off + 2..off + 4].try_into()?);
+                    let bits = u32::from_le_bytes(data[off + 4..off + 8].try_into()?);
+                    let p0 = unpack_rgb565(c0);
+                    let p1 = unpack_rgb565(c1);
+                    let mut pal = [[0u8; 4]; 4];
+                    pal[0] = [p0[0], p0[1], p0[2], 255];
+                    pal[1] = [p1[0], p1[1], p1[2], 255];
+                    if c0 > c1 {
+                        for k in 0..3 {
+                            pal[2][k] = ((2 * p0[k] as u16 + p1[k] as u16 + 1) / 3) as u8;
+                            pal[3][k] = ((p0[k] as u16 + 2 * p1[k] as u16 + 1) / 3) as u8;
+                        }
+                        pal[2][3] = 255;
+                        pal[3][3] = 255;
+                    } else {
+                        for k in 0..3 {
+                            pal[2][k] = ((p0[k] as u16 + p1[k] as u16) / 2) as u8;
+                        }
+                        pal[2][3] = 255;
+                    }
+                    for py in 0..4 {
+                        let y = by * 4 + py;
+                        if y >= h { continue; }
+                        for px in 0..4 {
+                            let x = bx * 4 + px;
+                            if x >= w { continue; }
+                            let idx = ((bits >> (2 * (py * 4 + px))) & 3) as usize;
+                            rgba[(y * w + x) * 4..(y * w + x) * 4 + 4].copy_from_slice(&pal[idx]);
+                        }
+                    }
+                }
+            }
+        }
+        b"DXT3" | b"DXT5" => {
+            let is_dxt5 = fourcc == b"DXT5";
+            for by in 0..by_cnt {
+                for bx in 0..bx_cnt {
+                    let off = (by * bx_cnt + bx) * 16;
+                    if off + 16 > data.len() { break; }
+                    let mut apal = [0u8; 8];
+                    let mut abits: u64 = 0;
+                    if is_dxt5 {
+                        let (a0, a1) = (data[off], data[off + 1]);
+                        apal[0] = a0;
+                        apal[1] = a1;
+                        if a0 > a1 {
+                            for i in 1..=6 {
+                                apal[i + 1] = (((7 - i) as u16 * a0 as u16 + i as u16 * a1 as u16 + 3) / 7) as u8;
+                            }
+                        } else {
+                            for i in 1..=4 {
+                                apal[i + 1] = (((5 - i) as u16 * a0 as u16 + i as u16 * a1 as u16 + 2) / 5) as u8;
+                            }
+                            apal[6] = 0;
+                            apal[7] = 255;
+                        }
+                        for i in 0..6 {
+                            abits |= (data[off + 2 + i] as u64) << (8 * i);
+                        }
+                    }
+                    let c0 = u16::from_le_bytes(data[off + 8..off + 10].try_into()?);
+                    let c1 = u16::from_le_bytes(data[off + 10..off + 12].try_into()?);
+                    let bits = u32::from_le_bytes(data[off + 12..off + 16].try_into()?);
+                    let p0 = unpack_rgb565(c0);
+                    let p1 = unpack_rgb565(c1);
+                    let mut pal = [[0u8; 3]; 4];
+                    pal[0] = p0;
+                    pal[1] = p1;
+                    for k in 0..3 {
+                        pal[2][k] = ((2 * p0[k] as u16 + p1[k] as u16 + 1) / 3) as u8;
+                        pal[3][k] = ((p0[k] as u16 + 2 * p1[k] as u16 + 1) / 3) as u8;
+                    }
+                    for py in 0..4 {
+                        let y = by * 4 + py;
+                        if y >= h { continue; }
+                        for px in 0..4 {
+                            let x = bx * 4 + px;
+                            if x >= w { continue; }
+                            let pi = py * 4 + px;
+                            let rgb = pal[((bits >> (2 * pi)) & 3) as usize];
+                            let a = if is_dxt5 {
+                                apal[((abits >> (3 * pi)) & 7) as usize]
+                            } else {
+                                let nibble = (data[off + pi / 2] >> (4 * (pi % 2))) & 0xF;
+                                nibble | (nibble << 4)
+                            };
+                            rgba[(y * w + x) * 4..(y * w + x) * 4 + 4]
+                                .copy_from_slice(&[rgb[0], rgb[1], rgb[2], a]);
+                        }
+                    }
+                }
+            }
+        }
+        other => bail!("unsupported DDS FourCC {:?}", other),
+    }
+    Ok((w as u32, h as u32, rgba))
+}
+
+/// Convert DDS bytes directly to Switch TEX with optional Lite (`max_dim`) downsampling.
+pub fn dds_to_switch_tex(dds: &[u8], max_dim: u32, opaque_alpha: bool) -> Result<Vec<u8>> {
+    let (mut w, mut h, mut rgba) = decode_dds_rgba8(dds)?;
+    if opaque_alpha {
+        for px in rgba.chunks_exact_mut(4) {
+            px[3] = 255;
+        }
+    }
+    while w > max_dim || h > max_dim {
+        let nw = (w / 2).max(1) as usize;
+        let nh = (h / 2).max(1) as usize;
+        let (ow, oh) = (w as usize, h as usize);
+        let mut next = vec![0u8; nw * nh * 4];
+        for y in 0..nh {
+            for x in 0..nw {
+                let mut sum = [0u32; 4];
+                for dy in 0..2 {
+                    for dx in 0..2 {
+                        let sy = (y * 2 + dy).min(oh - 1);
+                        let sx = (x * 2 + dx).min(ow - 1);
+                        let p = &rgba[(sy * ow + sx) * 4..];
+                        for k in 0..4 {
+                            sum[k] += p[k] as u32;
+                        }
+                    }
+                }
+                for k in 0..4 {
+                    next[(y * nw + x) * 4 + k] = ((sum[k] + 2) / 4) as u8;
+                }
+            }
+        }
+        w = nw as u32;
+        h = nh as u32;
+        rgba = next;
+    }
+    tex::rgba8(w, h, &rgba)
+}

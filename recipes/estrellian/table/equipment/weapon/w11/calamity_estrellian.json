@@ -1,0 +1,104 @@
+{
+  "weapon": 11,
+  "equipments": [
+    {
+      "id": 55131,
+      "sort_id": 55131,
+      "sound_request": 39,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 8,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "星曜【恒】",
+        "chT": "星曜【恒】",
+        "eng": "Starlight Twins: Eternal"
+      },
+      "final_name": {
+        "chS": "星曜【核】",
+        "chT": "星曜【核】",
+        "eng": "Starlight Twins: Eternal EX"
+      },
+      "limit_name": {
+        "chS": "星曜【核】",
+        "chT": "星曜【核】",
+        "eng": "Starlight Twins: Eternal EX"
+      },
+      "details": {
+        "chS": "祸星龙素材铸成的双刀。妖光在苍白\r\n的甲壳间流动。",
+        "chT": "禍星龍素材鑄成的雙刀。妖光在苍白\r\n的甲殼间流动。",
+        "eng": "Calamity Estrellian dual blades forged from scorching crimson claws."
+      },
+      "final_details": {
+        "chS": "以乾元玉强化的祸星龙双刀。寒光映\r\n出星羽蝶的轮廓。",
+        "chT": "以乾元玉强化的禍星龍雙刀。寒光映\r\n出星羽蝶的轮廓。",
+        "eng": "Calamity Estrellian dual blades forged from scorching crimson claws. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 0,
+          "slots": 1,
+          "element_value": 23,
+          "sharpness_type": 2,
+          "sharpness_level": 8,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60137,
+                1
+              ],
+              [
+                60136,
+                1
+              ],
+              [
+                60135,
+                2
+              ],
+              [
+                60130,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": -10,
+          "slots": 2,
+          "element_value": 24,
+          "sharpness_type": 102,
+          "sharpness_level": 10
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60129,
+            3
+          ],
+          [
+            60130,
+            2
+          ],
+          [
+            60134,
+            1
+          ],
+          [
+            60126,
+            4
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\cal\\w11",
+      "model": "mhol\\cal\\w11\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\cal\\w11\\sub"
+    }
+  ]
+}

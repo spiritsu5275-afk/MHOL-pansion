@@ -1,0 +1,123 @@
+{
+  "weapon": 11,
+  "equipments": [
+    {
+      "id": 55220,
+      "model_id": 317,
+      "sort_id": 55220,
+      "sound_request": 39,
+      "sound_material": 1,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 4,
+      "element2": 0,
+      "name": {
+        "chS": "绯色双刃=古拉提亚斯",
+        "chT": "緋色雙刃=古拉提亚斯",
+        "eng": "Scarlet Twins: Gladias"
+      },
+      "final_name": {
+        "chS": "绯色双刃=葛雷亚兹",
+        "chT": "緋色雙刃=葛雷亚兹",
+        "eng": "Scarlet Twins: Gladias EX"
+      },
+      "limit_name": {
+        "chS": "绯色双刃=葛雷亚兹",
+        "chT": "緋色雙刃=葛雷亚兹",
+        "eng": "Scarlet Twins: Gladias EX"
+      },
+      "details": {
+        "chS": "以绯甲虫甲壳锻造的双刀。\r\n赤红的纹路中流动着龙气。",
+        "chT": "以緋甲蟲甲壳鍛造的雙刀。\r\n赤红的纹路中流动着龍气。",
+        "eng": "Twin Poikilos Lightenna blades forged from razor-sharp crimson horns."
+      },
+      "final_details": {
+        "chS": "用绯甲虫的噬龙角强化的双刀。\r\n出击时迸发深红色的龙气。",
+        "chT": "用緋甲蟲的噬龍角强化的雙刀。\r\n出擊时迸发深红色的龍气。",
+        "eng": "Twin Poikilos Lightenna blades forged from razor-sharp crimson horns. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60220,
+                1
+              ],
+              [
+                60216,
+                1
+              ],
+              [
+                60218,
+                2
+              ],
+              [
+                60219,
+                1
+              ]
+            ]
+          },
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "slots": 3,
+          "element_value": 50,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60210,
+            3
+          ],
+          [
+            60211,
+            2
+          ],
+          [
+            60214,
+            2
+          ],
+          [
+            60215,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\nbyr\\w11",
+      "model": "mhol\\nbyr\\w11\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\nbyr\\w11\\sub"
+    }
+  ]
+}

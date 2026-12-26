@@ -1,0 +1,125 @@
+{
+  "weapon": 1,
+  "equipments": [
+    {
+      "id": 55301,
+      "sort_id": 55301,
+      "sound_request": 46,
+      "sound_material": 0,
+      "limit_level": 0,
+      "rarity": 9,
+      "price": 24000,
+      "price_change_level": 0,
+      "element": 2,
+      "element2": 0,
+      "name": {
+        "chS": "三叶奉行",
+        "chT": "三叶奉行",
+        "eng": "Trefoil Magistrate"
+      },
+      "final_name": {
+        "chS": "三叶奉行【玄蕃】",
+        "chT": "三叶奉行【玄蕃】",
+        "eng": "Trefoil Magistrate EX"
+      },
+      "limit_name": {
+        "chS": "三叶奉行【玄蕃】",
+        "chT": "三叶奉行【玄蕃】",
+        "eng": "Trefoil Magistrate EX"
+      },
+      "details": {
+        "chS": "以葵盾蟹甲壳与晶爪锻造的片手。\r\n蕴含浑厚水流与坚固防壁。",
+        "chT": "以葵盾蟹甲殼與晶爪锻造的片手。\r\n蕴含浑厚水流與堅固防壁。",
+        "eng": "A Gonngenn Hermitaur sword and shield combining stout defense with water power."
+      },
+      "final_details": {
+        "chS": "以葵晶票券与葵结晶强化的片手。\r\n荧光结晶沿着刃脊闪耀。",
+        "chT": "以葵晶票券與葵结晶強化的片手。\r\n螢光结晶沿着刃脊闪耀。",
+        "eng": "A Gonngenn Hermitaur sword and shield combining stout defense with water power. Fully awakened ultimate form."
+      },
+      "levels": [
+        {
+          "attack": 310,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 40,
+          "sharpness_type": 2,
+          "sharpness_level": 10,
+          "upgrade_recipe": {
+            "materials": [
+              [
+                60310,
+                1
+              ],
+              [
+                60308,
+                2
+              ],
+              [
+                60309,
+                1
+              ],
+              [
+                60307,
+                2
+              ]
+            ]
+          },
+          "defense": 25,
+          "sharpness": [
+            50,
+            80,
+            120,
+            210,
+            310,
+            380,
+            450
+          ]
+        },
+        {
+          "attack": 330,
+          "affinity": 10,
+          "slots": 3,
+          "element_value": 48,
+          "sharpness_type": 102,
+          "sharpness_level": 10,
+          "defense": 35,
+          "sharpness": [
+            40,
+            70,
+            110,
+            200,
+            300,
+            370,
+            450
+          ]
+        }
+      ],
+      "forge_recipe": {
+        "materials": [
+          [
+            60300,
+            3
+          ],
+          [
+            60301,
+            3
+          ],
+          [
+            60306,
+            2
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "archive": "arc\\mhol\\kdx\\w01",
+      "model": "mhol\\kdx\\w01\\main",
+      "pwl": {},
+      "offhand_model": "mhol\\kdx\\w01\\sub",
+      "model_id": 322
+    }
+  ]
+}

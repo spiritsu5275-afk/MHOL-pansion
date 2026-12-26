@@ -1,0 +1,120 @@
+{
+  "project": "MHOL-pansion",
+  "version": "1.2.0",
+  "chapter": "Chapter 1",
+  "zero_asset_distribution": true,
+  "min_recomp_for_de_coexistence": "0.22.4",
+  "min_de_version": "6.0.0",
+  "sdk_license": "MIT (super-wzk/mhgu-mods)",
+  "load_order": [
+    "0-mhgu-sdk",
+    "mhol-core",
+    "mhol-maps",
+    "mhol-estrellian",
+    "mhol-beetles",
+    "mhol-aoi-hermitaur"
+  ],
+  "modules": [
+    {
+      "id": "mhol-core",
+      "name_en": "MHOL-pansion Core (Required)",
+      "name_zh": "MHOL-pansion 公共核心（必装）",
+      "required": true,
+      "plugin": "mhol_core.nro",
+      "requires": [],
+      "ol_assets": []
+    },
+    {
+      "id": "mhol-maps",
+      "name_en": "Dunes (Night) Stage [m80]",
+      "name_zh": "旧沙漠【夜】专属地图 [m80]",
+      "required": false,
+      "plugin": null,
+      "requires": [
+        "mhol-core"
+      ],
+      "gu_stage_base": "m01",
+      "target_stage_id": 80,
+      "ol_assets": []
+    },
+    {
+      "id": "mhol-estrellian",
+      "name_en": "Estrellian, Calamity & Arbiter Estrellian (3 Bosses, 33 Weapons, 12 Armor Sets)",
+      "name_zh": "星龙 / 祸星龙 / 灭星龙（3 BOSS · 33 武器 · 12 防具 · 联机同步）",
+      "required": false,
+      "plugin": "mhol_estrellian.nro",
+      "requires": [
+        "mhol-core",
+        "mhol-maps"
+      ],
+      "species": [
+        113,
+        369,
+        625,
+        881,
+        1137,
+        1393
+      ],
+      "quests": [
+        16000101,
+        16000102,
+        16000103,
+        16000104
+      ],
+      "ol_assets": [
+        "objects/characters/monster/em013/em013.chr",
+        "objects/characters/monster/em013_u01/em013_u01.chr",
+        "objects/characters/monster/em013_u02/em013_u02.chr",
+        "animations/monster/em013/"
+      ],
+      "supports_lite_textures": true
+    },
+    {
+      "id": "mhol-beetles",
+      "name_en": "Lightenna & Poikilos Lightenna (2 Bosses, 22 Weapons, 8 Armor Sets, Co-op Sync)",
+      "name_zh": "电甲虫 & 绯甲虫（2 BOSS · 22 武器 · 8 防具 · 联机与双虫风暴同步）",
+      "required": false,
+      "plugin": "mhol_beetles.nro",
+      "requires": [
+        "mhol-core"
+      ],
+      "species": [
+        149,
+        405
+      ],
+      "quests": [
+        16000201,
+        16000202,
+        16000203
+      ],
+      "ol_assets": [
+        "objects/characters/monster/em049/em049.chr",
+        "objects/characters/monster/em049_u01/em049_u01.chr",
+        "animations/monster/em049/"
+      ],
+      "supports_lite_textures": true
+    },
+    {
+      "id": "mhol-aoi-hermitaur",
+      "name_en": "Gonngenn Hermitaur (1 Boss + EX, 10 Weapons, 4 Armor Sets, Co-op Sync)",
+      "name_zh": "葵盾蟹（1 BOSS 含超特 · 10 武器 · 4 防具 · 联机同步）",
+      "required": false,
+      "plugin": "mhol_aoi_hermitaur.nro",
+      "requires": [
+        "mhol-core"
+      ],
+      "species": [
+        663
+      ],
+      "quests": [
+        16000301,
+        16000302
+      ],
+      "ol_assets": [
+        "objects/characters/monster/em051/em051.chr",
+        "animations/monster/em051/"
+      ],
+      "supports_lite_textures": true
+    }
+  ]
+}
