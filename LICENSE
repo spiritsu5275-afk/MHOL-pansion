@@ -1,21 +1,62 @@
-MIT License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 
-Copyright (c) 2026 MHOL-pansion Contributors
+Copyright (c) 2026 zeph (knivesphere)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+License Summary / 许可协议摘要 (CC BY-NC-SA 4.0)
+================================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+All original plugin source code, installer source code, tool scripts, recipes,
+configuration files, and documentation authored by zeph (knivesphere) in this
+repository are licensed under the Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本仓库内由原作者 zeph (knivesphere) 创作的全部原创插件源代码、安装器源码、
+工具脚本、配方配置与文档均采用「知识共享 署名-非商业性使用-相同方式共享 4.0
+国际许可协议」(CC BY-NC-SA 4.0) 发布。
+
+Full Legal Code / 完整法律文本:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+【You are free to / 你可以】
+1. Share (共享) — Copy and redistribute the material in any medium or format
+   for non-commercial purposes only.
+2. Adapt (演绎) — Remix, transform, build upon the material, and add features.
+
+【Under the following terms / 但你必须遵守以下全部条件】
+1. Attribution (署名, BY) —
+   You must give appropriate credit (retain original author attribution to
+   `zeph` / `knivesphere` and a link to this repository), provide a link to
+   the license, and indicate if changes were made.
+   严禁去除、篡改或隐藏代码、日志、说明书及发布页中的原作者署名。
+
+2. NonCommercial (非商业性使用, NC) —
+   You may NOT use the source code, compiled binaries (.nro / .exe), recipes,
+   or derivative works for any commercial purposes, including but not limited to:
+   - Selling or reselling on Xianyu, Taobao, Pinduoduo, WeChat/QQ paid groups,
+     Discord paid channels, or any other storefront;
+   - Bundling into paid modpacks, paid tutorials, paid cloud drives, or
+     Afdian / Patreon / Ko-fi paywalls or donation-gated downloads;
+   - Any distribution aimed at direct or indirect monetary gain.
+
+3. ShareAlike (相同方式共享, SA) —
+   If you remix, modify, or build upon this project and distribute the result,
+   you must distribute your contributions under the same CC BY-NC-SA 4.0 license.
+
+4. No additional restrictions (不得附加额外限制) —
+   You may not apply legal terms or technological measures that legally restrict
+   others from doing anything the license permits.
+
+================================================================================
+Third-Party Dependencies & Game Assets Notice / 第三方依赖与游戏素材免责声明
+================================================================================
+- This repository contains ONLY original code, metadata recipes, and docs.
+  It does NOT distribute any copyrighted original game assets owned by
+  CAPCOM Co., Ltd. or Tencent (e.g., .arc / .tex / .mod / .lmt / .chr / .caf /
+  .dds / .fsb / .pak).
+- Upstream open-source frameworks and libraries depended upon by this project
+  (such as `0-mhgu-sdk` / `mhgu-resource` [MIT, super-wzk/mhgu-mods],
+  `mhgu-forge` / `forge-rs`, and `MHGURecomp`) remain governed by their own
+  respective open-source licenses.
+- This software is provided "AS IS", without warranty of any kind, express or
+  implied.

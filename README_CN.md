@@ -45,3 +45,7 @@
 - **素材**：`60100–60310` · **防具/模型**：`60010–60053` · **武器**：`55100–55309`
 
 > **从旧单怪测试版升级提示**：请先在游戏中卸下旧版星龙/电甲虫/葵盾蟹装备，并停用旧目录 `estrellian`、`zz-em149-beetles`、`zz-em151-crabs`、`zz-em151-aoi-hermitaur` 后再启用 MHOL-pansion。
+
+## 署名与开源协议 (License & Credits)
+- 本项目全部原创代码、安装器源码、配方与文档采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0 国际）** 协议发布，版权归 **`zeph`（`knivesphere`）** 所有：严禁任何形式的商用、倒卖、收费群/收费整合包/付费墙分发，衍生分发须保留署名并沿用相同协议（详见根目录 `LICENSE`）。
+- 随包附带的 `0-mhgu-sdk` 运行时仍遵循其上游 MIT 协议（`recipes/runtime/0-mhgu-sdk/LICENSE-MIT.txt`，copyright `super-wzk` and `mhgu-mods` contributors）。

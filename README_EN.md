@@ -51,4 +51,5 @@ Both English and Chinese editions share **100% identical binaries, IDs, saves, a
 > **Upgrading from older standalone CN/EN test builds**: Unequip legacy Estrellian / Lightenna / Gonngenn gear and disable old `estrellian`, `zz-em149-beetles`, `zz-em151-crabs`, `zz-em151-aoi-hermitaur` folders before enabling MHOL-pansion.
 
 ## Credits & License
+- **MHOL-pansion** original code, installer & recipes: **CC BY-NC-SA 4.0** (`Copyright (c) 2026 zeph (knivesphere)`) — non-commercial use only; keep attribution and share alike (`LICENSE`).
 - Bundles MIT-licensed `0-mhgu-sdk` runtime (`recipes/runtime/0-mhgu-sdk/LICENSE-MIT.txt`, copyright `super-wzk` and `mhgu-mods` contributors).

@@ -18,7 +18,7 @@ def main():
     RELEASE.mkdir(parents=True, exist_ok=True)
     files = []
 
-    for single in ("mhol-pansion-installer.exe", "README_EN.md", "README_CN.md"):
+    for single in ("mhol-pansion-installer.exe", "LICENSE", "README.md", "README_EN.md", "README_CN.md"):
         p = ROOT / single
         assert p.is_file(), f"Missing {p}"
         files.append((p, f"{TOP}/{single}"))

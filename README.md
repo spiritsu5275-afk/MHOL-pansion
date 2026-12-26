@@ -6,6 +6,9 @@
 [![MHGU-DE Coexistence](https://img.shields.io/badge/MHGU--DE-v6.0.0%2B%20Compatible-brightgreen)](#coexistence-with-mhgu-definitive-edition-de)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Full%20Co--op%20Sync-blue)](#included-content-chapter-1)
 [![Zero-Asset](https://img.shields.io/badge/Distribution-Zero%20Copyrighted%20Assets-informational)](#zero-copyrighted-asset-policy)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+**Author / 原创作者**: `zeph` (`knivesphere`)
 
 [English Installation Guide (this page)](#installation-guide) · [简体中文说明 (README_CN.md)](README_CN.md) · [Global ID Charter](registry/ids.toml)
 
@@ -175,5 +178,15 @@ This repository contains the complete source code for the Rust installer (`insta
 - **No** Capcom MHGU assets and **no** Tencent MHOL assets (`.arc`, `.dds`, `.tex`, `.mod`, `.lmt`, `.chr`, `.cgf`, `.caf`, `.fsb`, `.pak`, etc.) are hosted or redistributed here.
 
 ## Credits & License
-- **MHOL-pansion** original code & recipes: MIT License ([`LICENSE`](LICENSE)).
-- Powered by [**`0-mhgu-sdk`**](https://github.com/super-wzk/mhgu-mods) (MIT License, copyright `super-wzk` and `mhgu-mods` contributors) and **MHGU-Forge**.
+
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+All original code, installer sources, metadata recipes, and documentation in **MHOL-pansion** are licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE)** — Copyright (c) 2026 **`zeph` (`knivesphere`)**:
+- **Allowed**: Free personal use, learning, modding, contributing features, and submitting PRs.
+- **Required (`BY` + `SA`)**: Retain attribution to **`zeph` (`knivesphere`)** and a link to this repository; publicly distributed derivatives must also be open-sourced under **CC BY-NC-SA 4.0**.
+- **Strictly Prohibited (`NC`)**: Any commercial use, resale, paid modpacks, paid tutorials, or paywalled/donation-gated downloads (Patreon / Ko-fi / Afdian / paid groups / storefronts), as well as stripping author attribution.
+
+### Upstream Acknowledgements
+- [**`0-mhgu-sdk`** / **`mhgu-resource`**](https://github.com/super-wzk/mhgu-mods) (`super-wzk` and contributors): MIT License (bundled runtime retains its original `LICENSE-MIT.txt`).
+- [**`forge-rs` / `mhgu-forge`**](https://github.com/Fexty12573/forge-rs) (`Fexty12573`): Switch 1.4 `.nro` plugin toolchain.
+- [**`MHGURecomp`**](https://github.com/morerokk/MHGURecomp) (`morerokk` and community contributors): *Monster Hunter Generations Ultimate* native PC port.
