@@ -1,6 +1,6 @@
 {
   "project": "MHOL-pansion",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "chapter": "Chapter 1",
   "zero_asset_distribution": true,
   "min_recomp_for_de_coexistence": "0.22.4",
@@ -17,24 +17,25 @@
   "modules": [
     {
       "id": "mhol-core",
-      "name_en": "MHOL-pansion Core (Required)",
-      "name_zh": "MHOL-pansion 公共核心（必装）",
+      "name_en": "MHOL-pansion Core + Palico Gear Runtime (Required)",
+      "name_zh": "MHOL-pansion 公共核心 + 随从猫装运行时（必装）",
       "required": true,
       "plugin": "mhol_core.nro",
+      "otomo_plugin": "otomo_gear.nro",
       "requires": [],
       "ol_assets": []
     },
     {
       "id": "mhol-maps",
-      "name_en": "Dunes (Night) Stage [m80]",
-      "name_zh": "旧沙漠【夜】专属地图 [m80]",
+      "name_en": "Dunes (Night) Stage [m91]",
+      "name_zh": "旧沙漠【夜】专属地图 [m91]",
       "required": false,
       "plugin": null,
       "requires": [
         "mhol-core"
       ],
       "gu_stage_base": "m01",
-      "target_stage_id": 80,
+      "target_stage_id": 91,
       "ol_assets": []
     },
     {

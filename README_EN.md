@@ -1,4 +1,4 @@
-# MHOL-pansion v1.4 (Chapter 1) — One-Step Direct `.rar` / `.ifs` Zero-Asset Installer
+# MHOL-pansion v1.5 (Chapter 1) — Palico Gear + Wild-Map Zone Fix + One-Step `.rar`/`.ifs` Installer
 
 Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Generations Ultimate (MHGU v1.4)** on **MHGURecomp (PC/Mobile)**, **Ryujinx/Eden**, and **Nintendo Switch** — with full **host/client multiplayer sync**, **complete English & Chinese localization**, and **zero-conflict coexistence with MHGU Definitive Edition (v6.0.0+) and Frontier/MH4U/MHXR mods**.
 
@@ -6,23 +6,22 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 
 ---
 
-## What's New in v1.4
-- **One-Step Direct from `MHO_FullDirectory_Final.rar`**: Pick `MHO_FullDirectory_Final.rar` (or its folder) directly in the GUI (`Pick .rar...` button)! Auto-extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache (optional `Clean .ifs cache` / `--clean-rar-cache`), fixes real CryEngine `CryTek v0x0745` 20-byte chunk parsing for all 9 real MHOL monsters, and runs on a background thread so the GUI stays 100% responsive.
-- **Pure-Rust Zero-Unpack Retail MHOL 2.0 `.ifs` (`nifs`) Reader**: Streams directly from `Bin\Client\IIPS\iipsdownload\base_*.ifs` / `high_*.ifs` / `patch_*.ifs` (no `ifs2.dll`, no 20 GB unpacking required!). Fixed real MHOL 2.0 asset paths (`em013a.chr`, `em049.chr`, `em010_u02.chr`) and added clear detection for unextracted `MHO_FullDirectory_Final.rar`.
+## What's New in v1.5
+- **6 Complete MHOL Palico Armor & Weapon Sets (`otomo_gear.nro`)**: Bundles the Palico gear extension runtime (automatically skipped if `zz-otomo-gear-runtime` is already installed) and synthesizes all **18 Palico ARCs** (Estrellian, Calamity, Arbiter, Lightenna, Poikilos, Gonngenn; IDs `20000–20005`, models `215–220`) directly from your local MHGU `romfs` with zero copyrighted assets distributed and full English/Chinese names + `60xxx` craft materials.
+- **Wild-Map Area Transition Fix**: Updated `mhol_estrellian.nro`, `mhol_beetles.nro`, and `mhol_aoi_hermitaur.nro` so all 3 Chapter 1 monster families steer and transition cleanly between zones on wild hunting maps.
+- **Map ID Relocated `m80` → `m91` (`91..=99` reserved)**: Moves Dunes (Night) clear of newly published community monster packs using `m80` / `m81` and 3U's `m90` (**0 ID conflicts**).
+- **One-Step Direct from `MHO_FullDirectory_Final.rar` & Retail `.ifs`**: Pick `MHO_FullDirectory_Final.rar` (or its folder) directly in the GUI (`Pick .rar...` button)! Auto-extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache and streams CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` directly out of retail `.ifs` (`nifs`) archives.
 - **Pure-Rust Zero-Cache Synthesis Engine**:
-  - Synthesizes custom stage **`m80` (Dunes Night)** directly from your local MHGU `romfs` (`m01n`/`m01`).
-  - Synthesizes all **9 Chapter 1 quests (`q16000101–q16000302`)** directly from your local vanilla MHGU quest templates (`recipes/quests_spec.json` — zero Capcom text/binary redistribution, 7-language GMD, cleared legacy `u8` icons, remapped `60xxx` REM rewards).
-  - Pure-Rust CryEngine 3 `.chr` → Switch `MOD 0xD4`, `.mtl`/`.dds` (DXT1/3/5/RGBA8) + `.png` → Switch `TEX` (with PC **HD 2048px** / Mobile **Lite 512px** downsampling), and `FSB5` PCM16 → Switch Nintendo DSP-ADPCM (`SRQR/SBKR`) converter (`recipes/monsters_spec.json`).
-- **Incremental Build State Cache**: Re-running the installer refreshes plugins & bilingual tables instantly without re-converting unchanged assets (override with **Force rebuild assets** / `--force`).
-- **Native Win32 GUI Live Platform Diagnostics**: Shows detected platform (`MHGURecomp` / `Ryujinx` / `Switch`), `romfs`, `Forge`, `0-mhgu-sdk`, and `MHGU-DE` status directly in the window.
-- **Pluggable PAK Decryption Config**: Unencrypted CryEngine `.pak` archives and unpacked client folders work out of the box; optional local `pak_decrypt.json` hook supported (zero proprietary keys bundled).
+  - Synthesizes custom stage **`m91` (Dunes Night)**, all **9 Chapter 1 quests (`q16000101–q16000302`)**, and all **18 Palico ARCs (`215–220`)** directly from your local MHGU `romfs`.
+  - Pure-Rust CryEngine 3 `.chr` → Switch `MOD 0xD4`, `.mtl`/`.dds` (DXT1/3/5/RGBA8) + `.png` → Switch `TEX` (PC **HD 2048px** / Mobile **Lite 512px**), and `FSB5` PCM16 → Switch DSP-ADPCM (`SRQR/SBKR`) converter.
+- **Incremental Build State Cache & Live Win32 GUI Diagnostics**: Re-running the installer refreshes plugins & bilingual tables in seconds (override with `--force`).
 
 ---
 
-## Included in Chapter 1 (3 Groups / 6 Huntable Bosses + Custom Stage `m80`)
-- **Estrellian / Calamity Estrellian / Arbiter Estrellian** (`mhol-estrellian` + `mhol-maps` Dunes Night `[m80]`): 3 bosses (6 forms), 4 quests (`16000101–16000104`), 38 materials, 12 armor sets, 33 weapons, full `MRS1` co-op sync.
-- **Lightenna & Poikilos Lightenna** (`mhol-beetles`): 2 bosses, 3 quests (`16000201–16000203`, including EX Twin Storm), 21 materials, 8 armor sets, 22 weapons, full `MRS1` co-op + guest Twin Storm sync.
-- **Gonngenn Hermitaur** (`mhol-aoi-hermitaur`): 1 boss (+ EX), 2 quests (`16000301–16000302`), 11 materials, 4 armor sets, 10 weapons, full `MRS1` co-op sync.
+## Included in Chapter 1 (3 Groups / 6 Huntable Bosses + 6 Palico Sets + Custom Stage `m91`)
+- **Estrellian / Calamity Estrellian / Arbiter Estrellian** (`mhol-estrellian` + `mhol-maps` Dunes Night `[m91]`): 3 bosses (6 forms), 4 quests (`16000101–16000104`), 38 materials, 12 armor sets, 33 weapons, **3 Palico sets (`20000–20002`)**, full `MRS1` co-op sync.
+- **Lightenna & Poikilos Lightenna** (`mhol-beetles`): 2 bosses, 3 quests (`16000201–16000203`, including EX Twin Storm), 21 materials, 8 armor sets, 22 weapons, **2 Palico sets (`20003–20004`)**, full `MRS1` co-op + guest Twin Storm sync.
+- **Gonngenn Hermitaur** (`mhol-aoi-hermitaur`): 1 boss (+ EX), 2 quests (`16000301–16000302`), 11 materials, 4 armor sets, 10 weapons, **1 Palico set (`20005`)**, full `MRS1` co-op sync.
 
 ---
 
@@ -31,8 +30,8 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 2. Double-click **`mhol-pansion-installer.exe`** (native Windows GUI window — no Python, Rust, or command-line required!).
 3. Toggle **English / 简体中文** in the top-right corner, keep **`EN Standalone`** selected, click **Browse...** to select:
    - Your **legitimate local MHOL 2.0 client folder** (`.pak` archives or unpacked folder)
-   - Your **MHGURecomp / Ryujinx / Switch SD** folder (with `data/romfs/nativeNX` present for zero-cache quest & `m80` stage synthesis)
-4. Check your desired modules & **PC HD / Mobile Lite** and click **Install / Update MHOL-pansion v1.2**!
+   - Your **MHGURecomp / Ryujinx / Switch SD** folder (with `data/romfs/nativeNX` present for zero-cache quest, `m91` stage & Palico ARC synthesis)
+4. Check your desired modules & **PC HD / Mobile Lite** and click **Install / Update MHOL-pansion v1.5**!
    - Automatically installs bundled MIT `0-mhgu-sdk` if missing (preserving newer versions), checks **MHGU Definitive Edition** (`MHGURecomp >= v0.22.4` + `DE >= v6.0.0`), and writes a clean `load_order.txt`.
 
 ### CLI Usage (Power Users / Automation)
@@ -45,10 +44,10 @@ Optional flags: `--quality lite` (512px textures for Mobile/Switch), `--force` (
 
 ## Global Conflict-Free ID Charter (Shared Between EN & CN)
 Both English and Chinese editions share **100% identical binaries, IDs, saves, and multiplayer protocol**:
-- **Custom Stage**: `m80` (Dunes Night — relocated away from MH4U `m60..69` and Frontier `m70..79`)
+- **Custom Stage**: `m91` (Dunes Night — relocated away from MH4U `m60..69`, Frontier `m70..79`, community mods `m80..81`, and 3U `m90`)
 - **Quests**: `16000101–16000302` (reserved `16000000–16999999`)
 - **UI Icons (`u32`)**: `60130–60512` (legacy `u8` slots cleared to avoid MHGU-DE `196–244`)
-- **Items**: `60100–60310` · **Armor Series/Models**: `60010–60053` · **Weapons**: `55100–55309`
+- **Items**: `60100–60310` · **Armor Series/Models**: `60010–60053` · **Weapons**: `55100–55309` · **Palico Sets**: `20000–20005` (models `215–220`)
 
 > **Upgrading from older standalone CN/EN test builds**: Unequip legacy Estrellian / Lightenna / Gonngenn gear and disable old `estrellian`, `zz-em149-beetles`, `zz-em151-crabs`, `zz-em151-aoi-hermitaur` folders before enabling MHOL-pansion.
 

@@ -315,7 +315,7 @@ unsafe extern "C" fn choose_action(
     requested: ActionId,
     mode: TransitionMode,
 ) -> ActionDecision {
-    if !ctx.locally_owned() || ctx.health().0 == 0 || requested.group != 3 {
+    if !ctx.locally_owned() || ctx.health().0 == 0 || requested.group != 3 || ctx.emc_table() == 2 {
         return ActionDecision::Native;
     }
     let slot = match requested.slot {
@@ -804,6 +804,25 @@ fn tick_body(
         review(ctx, k);
         return;
     }
+    let travelling = ctx.emc_table() == 2
+        || matches!(a.group, 1 | 2)
+        || (a.group == 3 && matches!(a.slot, 240..=242));
+    if travelling {
+        if entry {
+            ctx.close_attacks();
+        }
+        if ctx.locally_owned()
+            && let Some(aim) = ctx.target_yaw()
+        {
+            steer(ctx, aim, 1200.);
+        }
+        let clip = match a.slot {
+            240 | 242 => 1, // Walk / Limp
+            _ => 2,         // Run
+        };
+        play(ctx, &[clip], false);
+        return;
+    }
     if a.group != 3 {
         play(ctx, &[0], false);
         return;
@@ -881,7 +900,13 @@ fn tick_body(
                 }],
                 |_, _| 4.,
                 |_, _, _, _| {},
-                |ctx| ctx.restart_motion_sequence(),
+                |ctx| {
+                    if ctx.locally_owned() {
+                        ctx.resume_emc();
+                    } else {
+                        ctx.restart_motion_sequence();
+                    }
+                },
             );
             ctx.set_motion_speed(speed_scale(k, is_angry(ctx)));
             return;

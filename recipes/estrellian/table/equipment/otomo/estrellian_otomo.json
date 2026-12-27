@@ -1,0 +1,402 @@
+{
+  "armor": [
+    {
+      "rarity": 9,
+      "price": 1600,
+      "head_def": 154,
+      "head_res": [
+        3,
+        2,
+        2,
+        0,
+        2
+      ],
+      "body_def": 278,
+      "body_res": [
+        3,
+        2,
+        2,
+        0,
+        2
+      ],
+      "icon_color": 4,
+      "head_mask": 65,
+      "body_mask": 65,
+      "head_name": {
+        "chS": "星龙X猫星笠",
+        "chT": "星龍X貓星笠",
+        "eng": "Estrellian X Helm",
+        "jpn": "星龍Xネコ星笠"
+      },
+      "head_desc": {
+        "chS": "以星龙厚鳞与星羽蝶韧翅\r\n织成的随从头部装备。\r\n隐隐流转着苍蓝星辉。",
+        "chT": "以星龍厚鱗與星羽蝶韌翅\r\n織成的隨從頭部裝備。\r\n隱隱流轉著蒼藍星輝。",
+        "eng": "Palico helm woven from\r\nEstrellian scales and star-moth\r\nwings. Glows with azure starlight.",
+        "jpn": "星龍の厚鱗と星羽蝶の翅で\r\n仕立てたオトモ頭防具。\r\n蒼き星光を帯びている。"
+      },
+      "body_name": {
+        "chS": "星龙X猫星衣",
+        "chT": "星龍X貓星衣",
+        "eng": "Estrellian X Mail",
+        "jpn": "星龍Xネコ星衣"
+      },
+      "body_desc": {
+        "chS": "采用星龙重腹甲锻造的\r\n随从身体装备。星羽蝶光晕\r\n赋予其均衡的龙属性庇护。",
+        "chT": "採用星龍重腹甲鍛造的\r\n隨從身體裝備。星羽蝶光暈\r\n賦予其均衡的龍屬性庇護。",
+        "eng": "Palico mail forged from\r\nEstrellian plates, blessed with\r\nstarlight resilience.",
+        "jpn": "星龍の重腹甲で鍛えた\r\nオトモ胴防具。星光の加護を\r\n宿す優美な装束。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60103,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60103,
+            1
+          ],
+          [
+            60105,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60101,
+            1
+          ],
+          [
+            60104,
+            1
+          ]
+        ]
+      },
+      "id": 20000,
+      "sort_id": 20000,
+      "model_id": 215,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    },
+    {
+      "rarity": 9,
+      "price": 1800,
+      "head_def": 158,
+      "head_res": [
+        1,
+        2,
+        1,
+        2,
+        4
+      ],
+      "body_def": 286,
+      "body_res": [
+        1,
+        2,
+        1,
+        2,
+        4
+      ],
+      "icon_color": 4,
+      "head_mask": 65,
+      "body_mask": 65,
+      "head_name": {
+        "chS": "祸星龙X猫妖笠",
+        "chT": "禍星龍X貓妖笠",
+        "eng": "Doom Estrellian Helm",
+        "jpn": "禍星龍Xネコ妖笠"
+      },
+      "head_desc": {
+        "chS": "蕴含祸星龙妖光的随从头盔。\r\n苍白重壳与幽紫羽纹交织，\r\n散发着令人敬畏的灾星气息。",
+        "chT": "蘊含禍星龍妖光的隨從頭盔。\r\n蒼白重殼與幽紫羽紋交織，\r\n散發著令人敬畏的災星氣息。",
+        "eng": "Palico helm steeped in Doom\r\nEstrellian aura. Pale plates\r\nlaced with ominous violet trim.",
+        "jpn": "禍星龍の妖光を宿す頭防具。\r\n蒼白の重殻に紫の紋様が浮かぶ\r\n禍々しくも気高き一品。"
+      },
+      "body_name": {
+        "chS": "祸星龙X猫妖衣",
+        "chT": "禍星龍X貓妖衣",
+        "eng": "Doom Estrellian Mail",
+        "jpn": "禍星龍Xネコ妖衣"
+      },
+      "body_desc": {
+        "chS": "以灾星厚龙鳞缝制的猫铠。\r\n看似轻柔如羽，却能抵御\r\n强敌的龙属性猛攻。",
+        "chT": "以災星厚龍鱗縫製的貓鎧。\r\n看似輕柔如羽，卻能抵禦\r\n強敵的龍屬性猛攻。",
+        "eng": "Palico mail tailored from Doom\r\nEstrellian scales. Light as wings\r\nyet staunch against dragon energy.",
+        "jpn": "災星の厚鱗で縫われた胴防具。\r\n羽衣のように軽やかでありながら\r\n龍属性の猛攻を退ける。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60129,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60129,
+            1
+          ],
+          [
+            60131,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60127,
+            1
+          ],
+          [
+            60130,
+            1
+          ]
+        ]
+      },
+      "id": 20001,
+      "sort_id": 20001,
+      "model_id": 216,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    },
+    {
+      "rarity": 10,
+      "price": 2000,
+      "head_def": 162,
+      "head_res": [
+        4,
+        -1,
+        2,
+        -1,
+        5
+      ],
+      "body_def": 292,
+      "body_res": [
+        4,
+        -1,
+        2,
+        -1,
+        5
+      ],
+      "icon_color": 1,
+      "head_mask": 20,
+      "body_mask": 80,
+      "head_name": {
+        "chS": "灭星龙X猫圣角",
+        "chT": "滅星龍X貓聖角",
+        "eng": "Arbiter Estrellian Horn",
+        "jpn": "滅星龍Xネコ聖角"
+      },
+      "head_desc": {
+        "chS": "象征灭星龙炽红威严的\r\n猫用王冠头饰。暗曜重壳上\r\n跳动着不灭的炽金星火。",
+        "chT": "象徵滅星龍熾紅威嚴的\r\n貓用王冠頭飾。暗曜重殼上\r\n跳動著不滅的熾金星火。",
+        "eng": "Regal Palico crown evoking the\r\nArbiter Estrellian. Crimson obsidian\r\nrimmed with golden embers.",
+        "jpn": "滅星龍の威厳を象った頭防具。\r\n暗紅の重殻に熾金の星火が\r\n脈打つ至高の冠。"
+      },
+      "body_name": {
+        "chS": "灭星龙X猫圣铠",
+        "chT": "滅星龍X貓圣鎧",
+        "eng": "Arbiter Estrellian Robe",
+        "jpn": "滅星龍Xネコ聖鎧"
+      },
+      "body_desc": {
+        "chS": "以灭星龙重腹甲与星辉之血\r\n淬炼而成的极品猫铠。\r\n拥有顶尖的物理与龙属防御。",
+        "chT": "以滅星龍重腹甲與星輝之血\r\n淬煉而成的極品貓鎧。\r\n擁有頂尖的物理與龍屬防禦。",
+        "eng": "Masterwork Palico armor tempered\r\nin Arbiter blood. Boasts supreme\r\ndefense and dragon resistance.",
+        "jpn": "滅星龍の重腹甲と星輝の血で\r\n鍛え上げた極上の胴防具。\r\n最高峰の守りを誇る。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60113,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60113,
+            1
+          ],
+          [
+            60117,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60112,
+            1
+          ],
+          [
+            60115,
+            1
+          ]
+        ]
+      },
+      "id": 20002,
+      "sort_id": 20002,
+      "model_id": 217,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    }
+  ],
+  "weapons": [
+    {
+      "attack_type": 0,
+      "sharpness": 6,
+      "element": 1,
+      "balance_type": 0,
+      "melee_atk": 192,
+      "melee_aff": 10,
+      "melee_elem": 34,
+      "range_atk": 188,
+      "range_aff": 10,
+      "range_elem": 26,
+      "icon_color": 5,
+      "defense_bonus": 10,
+      "rarity": 9,
+      "price": 4000,
+      "name": {
+        "chS": "星龙X猫星伞",
+        "chT": "星龍X貓星傘",
+        "eng": "Estrellian X Parasol",
+        "jpn": "星龍Xネコ星傘"
+      },
+      "desc": {
+        "chS": "以星龙刚角与星羽蝶翅\r\n打造的斩击猫武器。挥舞时\r\n绽放出温暖的星火之辉。",
+        "chT": "以星龍剛角與星羽蝶翅\r\n打造的斬擊貓武器。揮舞時\r\n綻放出溫暖的星火之輝。",
+        "eng": "Severing Palico weapon made\r\nfrom Estrellian horn. Scatters\r\nfiery starlight with each swing.",
+        "jpn": "星龍の剛角と星羽蝶の翅で\r\n作られた斬撃武器。振るうたび\r\n星火の輝きが舞う。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60103,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60102,
+            1
+          ],
+          [
+            60105,
+            1
+          ]
+        ]
+      },
+      "id": 20000,
+      "sort_id": 20000,
+      "model_id": 215,
+      "se_model_id": 124
+    },
+    {
+      "attack_type": 0,
+      "sharpness": 6,
+      "element": 5,
+      "balance_type": 2,
+      "melee_atk": 182,
+      "melee_aff": 15,
+      "melee_elem": 36,
+      "range_atk": 204,
+      "range_aff": 15,
+      "range_elem": 40,
+      "icon_color": 5,
+      "defense_bonus": 0,
+      "rarity": 9,
+      "price": 4200,
+      "name": {
+        "chS": "祸星龙X猫灾伞",
+        "chT": "禍星龍X貓災傘",
+        "eng": "Doom Estrellian Fan",
+        "jpn": "禍星龍Xネコ災傘"
+      },
+      "desc": {
+        "chS": "以祸星龙刚角与斩妖羽\r\n制成的回旋镖特化武器。\r\n投掷时挟带妖异紫光龙气。",
+        "chT": "以禍星龍剛角與斬妖羽\r\n製成的迴旋鏢特化武器。\r\n投擲時挾帶妖異紫光龍氣。",
+        "eng": "Boomerang-focused Palico weapon\r\nforged from Doom Estrellian horn.\r\nTrails eerie violet dragon arcs.",
+        "jpn": "禍星龍の剛角と斬妖羽による\r\nブーメラン特化武器。投擲時に\r\n妖しい龍気を纏う。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60129,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60128,
+            1
+          ],
+          [
+            60131,
+            1
+          ]
+        ]
+      },
+      "id": 20001,
+      "sort_id": 20001,
+      "model_id": 216,
+      "se_model_id": 124
+    },
+    {
+      "attack_type": 0,
+      "sharpness": 6,
+      "element": 5,
+      "balance_type": 0,
+      "melee_atk": 206,
+      "melee_aff": 15,
+      "melee_elem": 44,
+      "range_atk": 198,
+      "range_aff": 15,
+      "range_elem": 34,
+      "icon_color": 7,
+      "defense_bonus": 15,
+      "rarity": 10,
+      "price": 4500,
+      "name": {
+        "chS": "灭星猫神剑",
+        "chT": "滅星貓神劍",
+        "eng": "Arbiter Catblade",
+        "jpn": "滅星ネコ神剣"
+      },
+      "desc": {
+        "chS": "以灭星龙刚角与星辉之血\r\n铸成的无双猫宝剑。红金剑锋\r\n足以斩裂一切灾厄。",
+        "chT": "以滅星龍剛角與星輝之血\r\n鑄成的無雙貓寶劍。紅金劍鋒\r\n足以斬裂一切災厄。",
+        "eng": "Peerless Palico blade forged from\r\nArbiter Estrellian horn. Its crimson\r\nedge cleaves through calamity.",
+        "jpn": "滅星龍の剛角と星輝の血で\r\n鋳造した無双の宝剣。紅金の刃は\r\nあらゆる厄災を断つ。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60113,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60119,
+            1
+          ],
+          [
+            60116,
+            1
+          ]
+        ]
+      },
+      "id": 20002,
+      "sort_id": 20002,
+      "model_id": 217,
+      "se_model_id": 67
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# MHOL-pansion (Chapter 1 — v1.4)
+# MHOL-pansion (Chapter 1 — v1.5)
 
 > **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
 
@@ -18,8 +18,10 @@
 - **One-Click Native Windows GUI Installer** (`mhol-pansion-installer.exe`) — **no manual SDK setup, no Python, no Rust, no command line required** for English players!
 - **Automatic `0-mhgu-sdk` Setup (EN Standalone Mode)** — automatically deploys the bundled MIT-licensed `0-mhgu-sdk` runtime if missing, checks **MHGU Definitive Edition** compatibility, and writes a clean `load_order.txt` without breaking your other mods.
 - **100% Identical EN & CN Binaries** — English and Chinese players share the exact same `.nro` plugins, global IDs, save compatibility, and cross-region online multiplayer (`MRS1` netcode).
-- **Zero-Conflict Coexistence** — verified side-by-side against **MHGU Definitive Edition (v6.0.0+)**, **Frontier**, **MH4G**, **MHXR**, and utility mods (**0 ID conflicts**).
-- **One-Step Direct from `MHO_FullDirectory_Final.rar` (Zero Manual Extraction!)** — just pick `MHO_FullDirectory_Final.rar` (or the folder containing it) in the GUI! Automatically extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache, streams CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` assets directly out of retail Tencent IIPS `.ifs` archives (no `ifs2.dll` needed!), and synthesizes `m80` + all 9 quests directly from your local MHGU `romfs`.
+- **Zero-Conflict Coexistence** — verified side-by-side against **MHGU Definitive Edition (v6.0.0+)**, **Frontier**, **MH4G**, **MHXR**, `em129`/`elzelion`, and utility mods (**0 ID conflicts**, Dunes Night relocated to **`m91`**).
+- **6 Complete MHOL Palico Armor & Weapon Sets Included (v1.5)** — bundles `otomo_gear.nro` (auto-skipped if `zz-otomo-gear-runtime` is already present) and synthesizes all **18 Palico ARCs** (Estrellian, Calamity, Arbiter, Lightenna, Poikilos, Gonngenn; IDs `20000–20005`, models `215–220`) directly from your local MHGU `romfs` with zero copyrighted asset redistribution!
+- **Wild-Map Area Transition Fix (v1.5)** — all 3 Chapter 1 monster families (`mhol_estrellian.nro`, `mhol_beetles.nro`, `mhol_aoi_hermitaur.nro`) now steer and transition smoothly between zones on wild hunting maps.
+- **One-Step Direct from `MHO_FullDirectory_Final.rar` (Zero Manual Extraction!)** — just pick `MHO_FullDirectory_Final.rar` (or the folder containing it) in the GUI! Automatically extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache, streams CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` assets directly out of retail Tencent IIPS `.ifs` archives (no `ifs2.dll` needed!), and synthesizes `m91` + all 9 quests + 18 Palico ARCs directly from your local MHGU `romfs`.
 - **PC HD & Mobile/Switch Lite Profiles** — switch between full **2048px HD** textures and **512px Lite** textures for low-VRAM devices, with incremental caching for instant plugin updates.
 
 ---
@@ -28,11 +30,11 @@
 
 | Module | Monsters Included | Custom Stage | Quests (IDs) | Gear & Materials | Co-op Sync |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **`mhol-estrellian`** | **Estrellian**, **Calamity Estrellian**, **Arbiter Estrellian** *(+ 3 butterfly forms)* | **`m80` Dunes (Night)** (`mhol-maps`) | 4 Quests (`16000101–16000104`, G★3 / G★4 / EX) | 38 Materials · 12 Armor Sets · 33 Weapons | Full `MRS1` |
-| **`mhol-beetles`** | **Lightenna**, **Poikilos Lightenna** | Native Maps | 3 Quests (`16000201–16000203`, G★3 / G★4 / EX Twin Storm) | 21 Materials · 8 Armor Sets · 22 Weapons | Full `MRS1` + Guest Twin Storm |
-| **`mhol-aoi-hermitaur`** | **Gonngenn Hermitaur** | Native Maps | 2 Quests (`16000301–16000302`, G★3 / EX) | 11 Materials · 4 Armor Sets · 10 Weapons | Full `MRS1` |
+| **`mhol-estrellian`** | **Estrellian**, **Calamity Estrellian**, **Arbiter Estrellian** *(+ 3 butterfly forms)* | **`m91` Dunes (Night)** (`mhol-maps`) | 4 Quests (`16000101–16000104`, G★3 / G★4 / EX) | 38 Materials · 12 Armor Sets · 33 Weapons · **3 Palico Sets** | Full `MRS1` |
+| **`mhol-beetles`** | **Lightenna**, **Poikilos Lightenna** | Native Maps | 3 Quests (`16000201–16000203`, G★3 / G★4 / EX Twin Storm) | 21 Materials · 8 Armor Sets · 22 Weapons · **2 Palico Sets** | Full `MRS1` + Guest Twin Storm |
+| **`mhol-aoi-hermitaur`** | **Gonngenn Hermitaur** | Native Maps | 2 Quests (`16000301–16000302`, G★3 / EX) | 11 Materials · 4 Armor Sets · 10 Weapons · **1 Palico Set** | Full `MRS1` |
 
-*All 24 custom armor sets follow GU native hair-occlusion (`0x28715c` chained hook reading live `helm + 0x1380`, supporting male/female, 30 hairstyles, Hide Helm, and Prowler) and dynamic player skin-tone calibration (`ch=4`).*
+*All 24 custom hunter armor sets follow GU native hair-occlusion (`0x28715c` chained hook reading live `helm + 0x1380`, supporting male/female, 30 hairstyles, Hide Helm, and Prowler) and dynamic player skin-tone calibration (`ch=4`). All 6 Palico armor & weapon sets (`20000–20005`, models `215–220`) are powered by the bundled `otomo_gear.nro` runtime.*
 
 ---
 
@@ -47,7 +49,7 @@
    - An already extracted retail MHOL 2.0 folder (`Bin\Client\IIPS\iipsdownload\base_000*.ifs`), **OR**
    - An already unpacked MHOL directory (`objects/characters/monster/...`).
    > This project distributes **zero** copyrighted Capcom or Tencent MHOL game assets. Everything is converted locally on your PC.
-3. **MHGU local `romfs`** (`<MHGURecomp>/data/romfs/nativeNX`) — already present in standard MHGURecomp installations; used locally to synthesize stage `m80` and quest templates.
+3. **MHGU local `romfs`** (`<MHGURecomp>/data/romfs/nativeNX`) — already present in standard MHGURecomp installations; used locally to synthesize stage `m91`, quest templates, and all 18 Palico gear ARCs.
 
 ---
 
@@ -56,8 +58,8 @@
 ### Method 1: One-Click GUI Installer (Recommended for Most Players)
 
 1. **Download the latest release** from the [GitHub Releases](https://github.com/spiritsu5275-afk/MHOL-pansion/releases) page:
-   - Download **`MHOL-pansion-1.4-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
-2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.4\`).
+   - Download **`MHOL-pansion-1.5-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
+2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.5\`).
    - Make sure `mhol-pansion-installer.exe` stays next to the `recipes\` folder.
 3. **Double-click `mhol-pansion-installer.exe`** to open the native Windows installer window.
 4. **Choose your language & install mode**:
@@ -69,9 +71,9 @@
    - **Target MHGU Folder**: click **Browse...** and pick your **MHGURecomp root folder** (the folder containing `mhgurecomp.exe` and `mods\`), or your Ryujinx/Switch mods directory.
    - Check the **Status line** underneath — it immediately confirms your detected platform (`MhguRecomp` / `EmulatorModsDir` / `SwitchAtmosphere`), `romfs`, `Forge`, `SDK`, and `MHGU-DE` status.
 6. **Pick modules & texture profile**:
-   - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` and `mhol-maps` (`m80`) are managed automatically as dependencies.
+   - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` (with `otomo_gear.nro`) and `mhol-maps` (`m91`) are managed automatically as dependencies.
    - Select **PC High-Res (HD)** for desktop PCs, or **Mobile / Switch (Lite)** for lower VRAM usage (`512px` textures).
-7. **Click `Install / Update MHOL-pansion v1.4`**:
+7. **Click `Install / Update MHOL-pansion v1.5`**:
    - Runs in a background thread so the window stays responsive while showing live progress logs (first run from `.rar` takes ~2–3 minutes; future runs hit the cache in seconds! Optionally check **`Clean .ifs cache`** to remove temporary extracted `.ifs` files after install).
    - Watch the live log complete all 5 steps (`[1/5]` client verification → `[2/5]` coexistence check → `[3/5]` SDK check → `[4/5]` plugin/table/stage/quest/monster synthesis → `[5/5]` `load_order.txt` update).
 8. **Launch MHGU!**
@@ -115,7 +117,7 @@ For scripted installs, Steam Deck / Proton, or power users:
 MHOL-pansion is designed from the ground up to run alongside **MHGU Definitive Edition**:
 - Requires **MHGURecomp ≥ v0.22.4** and **MHGU Definitive Edition ≥ v6.0.0**.
 - All monster UI icons use SDK `u32` IDs (`60130–60512`) and clear legacy `u8` icon slots, completely avoiding DE's custom `196–244` icon atlas.
-- All quests (`16000101–16000302`), items (`60100–60310`), armor (`60010–60053`), weapons (`55100–55309`), and custom stage (`m80`) are locked in conflict-free ranges verified against DE, Frontier, MH4G, and MHXR mods.
+- All quests (`16000101–16000302`), items (`60100–60310`), armor (`60010–60053`), weapons (`55100–55309`), Palico sets (`20000–20005` / models `215–220`), and custom stage (`m91`) are locked in conflict-free ranges verified against DE, Frontier, MH4G, MHXR, and community monster packs.
 - Your `mods/load_order.txt` is automatically maintained in safe order while preserving all of your existing mods:
   ```text
   0-mhgu-sdk
@@ -156,18 +158,19 @@ If you previously installed older standalone Chinese or English test releases (`
 ## Global Conflict-Free ID Charter
 
 Full specification in [`registry/ids.toml`](registry/ids.toml):
-- **Custom Map**: `m80` (`80..=89` reserved — relocated from `m61` to avoid MH4U `60..69` and Frontier `70..79`)
+- **Custom Map**: `m91` (`91..=99` reserved — relocated from `m61`/`m80` to avoid MH4U `60..69`, Frontier `70..79`, community mods `80..81`, and 3U `90`)
 - **Quests**: `16000101–16000302` (`16000000..=16999999` reserved)
 - **UI Icons (`u32`)**: `60130–60512` (`60000..=61999` reserved)
 - **Items**: `60100–60310` (`60000..=64999` reserved)
 - **Armor Series & Models**: `60010–60053` (`60000..=62999` reserved)
 - **Weapons (SDK Global ID)**: `55100–55309` (`55000..=62999` reserved)
+- **Palico Armor & Weapons (`otomo_gear.nro`)**: IDs `20000–20005`, models `215–220` (`215..=249` custom range)
 
 ---
 
 ## Building from Source (Developers)
 
-This repository contains the complete source code for the Rust installer (`installer/`) and all 4 Forge `.nro` plugins (`plugins/mhol-core`, `mhol-estrellian`, `mhol-beetles`, `mhol-aoi-hermitaur`), plus verification scripts (`tools/`).
+This repository contains the complete source code for the Rust installer (`installer/`) and all 5 Forge `.nro` plugins (`plugins/mhol-core`, `mhol-otomo-gear`, `mhol-estrellian`, `mhol-beetles`, `mhol-aoi-hermitaur`), plus verification scripts (`tools/`).
 
 1. Clone [`super-wzk/mhgu-mods`](https://github.com/super-wzk/mhgu-mods) locally and point the `mhgu-resource` / `mhgu-sdk` path dependencies in `Cargo.toml` to your local clone.
 2. Build the installer:

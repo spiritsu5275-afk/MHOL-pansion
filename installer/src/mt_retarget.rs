@@ -116,6 +116,34 @@ pub struct MonstersSpecFile {
 }
 
 #[derive(Debug, Deserialize)]
+pub struct OtomoSpecFile {
+    pub sets: Vec<OtomoSetSpec>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct OtomoSetSpec {
+    pub module: String,
+    pub model_id: u16,
+    pub donor_mid: u16,
+    pub primary_hue: f32,
+    pub accent_hue: f32,
+    pub sat_mul: f32,
+    pub val_mul: f32,
+    pub dark_tint: [u8; 3],
+    pub hi_tint: [u8; 3],
+    pub blend: f32,
+    pub hue_split: f32,
+}
+
+impl OtomoSpecFile {
+    pub fn load(recipes_dir: &Path) -> Result<Self> {
+        let p = recipes_dir.join("otomo_spec.json");
+        let raw = fs::read_to_string(&p).with_context(|| format!("read {}", p.display()))?;
+        Ok(serde_json::from_str(&raw)?)
+    }
+}
+
+#[derive(Debug, Deserialize)]
 pub struct MonsterSpec {
     pub module: String,
     pub stem: String,
@@ -182,9 +210,9 @@ fn rewrite_stage_arc(raw: &[u8], pairs: &[(&str, &str)]) -> Result<Vec<u8>> {
     arc::encode(&assets)
 }
 
-/// Zero-Asset Stage Builder: synthesizes `mhol-maps` (`m80d` Dunes Night) directly from
+/// Zero-Asset Stage Builder: synthesizes `mhol-maps` (`m91d` Dunes Night) directly from
 /// the user's legitimate local MHGU `data/romfs/nativeNX/` (`m01n` / `m01`)!
-pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -> Result<usize> {
+pub fn build_m91_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -> Result<usize> {
     let src_stage = gu_romfs.join("arc/stage/m01n");
     ensure!(
         src_stage.is_dir(),
@@ -193,13 +221,13 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
     );
 
     let mut pairs_owned: Vec<(String, String)> = vec![
-        ("m01n".into(), "m80d".into()),
-        ("m01d".into(), "m80d".into()),
-        ("m01_".into(), "m80_".into()),
+        ("m01n".into(), "m91d".into()),
+        ("m01d".into(), "m91d".into()),
+        ("m01_".into(), "m91_".into()),
     ];
     for a in 0..12 {
-        pairs_owned.push((format!("m01a{a:02}n"), format!("m80a{a:02}d")));
-        pairs_owned.push((format!("m01a{a:02}d"), format!("m80a{a:02}d")));
+        pairs_owned.push((format!("m01a{a:02}n"), format!("m91a{a:02}d")));
+        pairs_owned.push((format!("m01a{a:02}d"), format!("m91a{a:02}d")));
     }
     let pairs: Vec<(&str, &str)> = pairs_owned
         .iter()
@@ -207,7 +235,7 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
         .collect();
 
     let mut written = 0usize;
-    let dst_stage = mhol_maps_native.join("arc/stage/m80d");
+    let dst_stage = mhol_maps_native.join("arc/stage/m91d");
     fs::create_dir_all(&dst_stage)?;
 
     for ent in fs::read_dir(&src_stage)? {
@@ -218,7 +246,7 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
         }
         let fname = ent.file_name().to_string_lossy().to_string();
         let out_name = if fname.eq_ignore_ascii_case("m01n.arc") {
-            "m80d.arc".to_string()
+            "m91d.arc".to_string()
         } else {
             fname
         };
@@ -229,7 +257,7 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
 
     let src_com = gu_romfs.join("loc/arc/stage/map_com/m01.arc");
     if src_com.is_file() {
-        let dst_com = mhol_maps_native.join("loc/arc/stage/map_com/m80.arc");
+        let dst_com = mhol_maps_native.join("loc/arc/stage/map_com/m91.arc");
         fs::create_dir_all(dst_com.parent().unwrap())?;
         fs::write(&dst_com, rewrite_stage_arc(&fs::read(&src_com)?, &pairs)?)?;
         written += 1;
@@ -238,7 +266,7 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
     for &lang in LANGS {
         let lcom = gu_romfs.join(format!("{lang}/arc/stage/map_com/m01_{lang}.arc"));
         if lcom.is_file() {
-            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m80_{lang}.arc"));
+            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m91_{lang}.arc"));
             fs::create_dir_all(dst.parent().unwrap())?;
             fs::write(&dst, rewrite_stage_arc(&fs::read(&lcom)?, &pairs)?)?;
             written += 1;
@@ -248,7 +276,7 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
             if !ui_dir.is_dir() {
                 continue;
             }
-            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m80d"));
+            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m91d"));
             fs::create_dir_all(&dst_ui)?;
             for ent in fs::read_dir(&ui_dir)? {
                 let ent = ent?;
@@ -267,20 +295,20 @@ pub fn build_m80_stage_from_gu_romfs(gu_romfs: &Path, mhol_maps_native: &Path) -
     Ok(written)
 }
 
-/// Retarget an existing `m61d` stage folder to `m80d` (equal-length m61 -> m80).
-pub fn retarget_m61_to_m80(src_native: &Path, mhol_maps_native: &Path) -> Result<usize> {
-    let pairs = &[("m61d", "m80d"), ("m61a", "m80a"), ("m61_", "m80_")];
+/// Retarget an existing `m61d` stage folder to `m91d` (equal-length m61 -> m91).
+pub fn retarget_m61_to_m91(src_native: &Path, mhol_maps_native: &Path) -> Result<usize> {
+    let pairs = &[("m61d", "m91d"), ("m61a", "m91a"), ("m61_", "m91_")];
     let mut written = 0usize;
 
     let src_stage = src_native.join("arc/stage/m61d");
     if src_stage.is_dir() {
-        let dst_stage = mhol_maps_native.join("arc/stage/m80d");
+        let dst_stage = mhol_maps_native.join("arc/stage/m91d");
         fs::create_dir_all(&dst_stage)?;
         for ent in fs::read_dir(&src_stage)? {
             let ent = ent?;
             let p = ent.path();
             if p.is_file() && p.extension().and_then(|s| s.to_str()) == Some("arc") {
-                let out_name = ent.file_name().to_string_lossy().replace("m61d", "m80d");
+                let out_name = ent.file_name().to_string_lossy().replace("m61d", "m91d");
                 fs::write(dst_stage.join(out_name), rewrite_stage_arc(&fs::read(&p)?, pairs)?)?;
                 written += 1;
             }
@@ -289,7 +317,7 @@ pub fn retarget_m61_to_m80(src_native: &Path, mhol_maps_native: &Path) -> Result
 
     let src_com = src_native.join("loc/arc/stage/map_com/m61.arc");
     if src_com.is_file() {
-        let dst = mhol_maps_native.join("loc/arc/stage/map_com/m80.arc");
+        let dst = mhol_maps_native.join("loc/arc/stage/map_com/m91.arc");
         fs::create_dir_all(dst.parent().unwrap())?;
         fs::write(&dst, rewrite_stage_arc(&fs::read(&src_com)?, pairs)?)?;
         written += 1;
@@ -298,14 +326,14 @@ pub fn retarget_m61_to_m80(src_native: &Path, mhol_maps_native: &Path) -> Result
     for &lang in LANGS {
         let lcom = src_native.join(format!("{lang}/arc/stage/map_com/m61_{lang}.arc"));
         if lcom.is_file() {
-            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m80_{lang}.arc"));
+            let dst = mhol_maps_native.join(format!("{lang}/arc/stage/map_com/m91_{lang}.arc"));
             fs::create_dir_all(dst.parent().unwrap())?;
             fs::write(&dst, rewrite_stage_arc(&fs::read(&lcom)?, pairs)?)?;
             written += 1;
         }
         let ui_dir = src_native.join(format!("{lang}/arc/stage/mapUI/m61d"));
         if ui_dir.is_dir() {
-            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m80d"));
+            let dst_ui = mhol_maps_native.join(format!("{lang}/arc/stage/mapUI/m91d"));
             fs::create_dir_all(&dst_ui)?;
             for ent in fs::read_dir(&ui_dir)? {
                 let ent = ent?;
@@ -476,7 +504,7 @@ pub fn synthesize_quest_from_gu_template(
                 }
             }
             _ => {
-                name = name.replace("m61", "m80");
+                name = name.replace("m61", "m91");
             }
         }
         assets.push(Asset {
@@ -863,7 +891,7 @@ pub fn retarget_quest_arc(
                     data[12..16].copy_from_slice(&new_q.to_le_bytes());
                 }
                 if data.len() > 20 && data[20] == 61 {
-                    data[20] = 80;
+                    data[20] = 91;
                 }
                 if data.len() >= 219 {
                     for b in &mut data[214..219] {
@@ -1077,4 +1105,212 @@ pub fn dds_to_switch_tex(dds: &[u8], max_dim: u32, opaque_alpha: bool) -> Result
         rgba = next;
     }
     tex::rgba8(w, h, &rgba)
+}
+
+fn gob_height(rows: usize) -> usize {
+    let g = rows.div_ceil(8);
+    let mut p = 1usize;
+    while p < g && p < 16 {
+        p <<= 1;
+    }
+    p.min(16)
+}
+
+fn gob_offset(x_bytes: usize, y: usize, width_bytes: usize, gh: usize) -> usize {
+    let cols = width_bytes.div_ceil(64);
+    let gob = (y / (8 * gh) * cols + x_bytes / 64) * gh + (y / 8) % gh;
+    512 * gob
+        + ((x_bytes % 64) / 32) * 256
+        + ((y % 8) / 2) * 64
+        + ((x_bytes % 32) / 16) * 32
+        + (y % 2) * 16
+        + (x_bytes % 16)
+}
+
+fn deswizzle_blocks(src: &[u8], bw: usize, bh: usize, bpp: usize) -> Result<Vec<u8>> {
+    let w_bytes = bw * bpp;
+    let gh = gob_height(bh);
+    let mut out = vec![0u8; bw * bh * bpp];
+    for by in 0..bh {
+        for bx in 0..bw {
+            let off = gob_offset(bx * bpp, by, w_bytes, gh);
+            let dst = (by * bw + bx) * bpp;
+            if off + bpp <= src.len() {
+                out[dst..dst + bpp].copy_from_slice(&src[off..off + bpp]);
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Decode mip0 of a Switch MHGU `TEX` (BC1=0x13, BC3=0x17, RGBA8=0x07) into linear RGBA8.
+pub fn decode_switch_tex_mip0(raw: &[u8]) -> Result<(u32, u32, Vec<u8>)> {
+    ensure!(raw.len() >= 24 && &raw[..4] == b"TEX\0", "invalid Switch TEX");
+    let w2 = u32::from_le_bytes(raw[8..12].try_into()?);
+    let w3 = u32::from_le_bytes(raw[12..16].try_into()?);
+    let mips = (w2 & 0x3F) as usize;
+    let w = ((w2 >> 6) & 0x1FFF) as usize;
+    let h = ((w2 >> 19) & 0x1FFF) as usize;
+    let fmt = ((w3 >> 8) & 0xFF) as u8;
+    let data_start = 16 + 4 * (1 + mips);
+    let mip0_off = u32::from_le_bytes(raw[20..24].try_into()?) as usize;
+    let payload = raw
+        .get(data_start + mip0_off..)
+        .context("Switch TEX mip0 out of bounds")?;
+
+    match fmt {
+        0x07 => {
+            let rgba = deswizzle_blocks(payload, w, h, 4)?;
+            Ok((w as u32, h as u32, rgba))
+        }
+        0x13 => {
+            let bw = w.div_ceil(4).max(1);
+            let bh = h.div_ceil(4).max(1);
+            let lin = deswizzle_blocks(payload, bw, bh, 8)?;
+            let mut dds = vec![0u8; 128 + lin.len()];
+            dds[0..4].copy_from_slice(b"DDS ");
+            dds[4..8].copy_from_slice(&124u32.to_le_bytes());
+            dds[12..16].copy_from_slice(&(h as u32).to_le_bytes());
+            dds[16..20].copy_from_slice(&(w as u32).to_le_bytes());
+            dds[80..84].copy_from_slice(&4u32.to_le_bytes());
+            dds[84..88].copy_from_slice(b"DXT1");
+            dds[128..].copy_from_slice(&lin);
+            decode_dds_rgba8(&dds)
+        }
+        0x17 => {
+            let bw = w.div_ceil(4).max(1);
+            let bh = h.div_ceil(4).max(1);
+            let lin = deswizzle_blocks(payload, bw, bh, 16)?;
+            let mut dds = vec![0u8; 128 + lin.len()];
+            dds[0..4].copy_from_slice(b"DDS ");
+            dds[4..8].copy_from_slice(&124u32.to_le_bytes());
+            dds[12..16].copy_from_slice(&(h as u32).to_le_bytes());
+            dds[16..20].copy_from_slice(&(w as u32).to_le_bytes());
+            dds[80..84].copy_from_slice(&4u32.to_le_bytes());
+            dds[84..88].copy_from_slice(b"DXT5");
+            dds[128..].copy_from_slice(&lin);
+            decode_dds_rgba8(&dds)
+        }
+        other => bail!("unsupported Switch TEX format 0x{other:02x}"),
+    }
+}
+
+fn rgb_to_hsv(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
+    let mx = r.max(g).max(b);
+    let mn = r.min(g).min(b);
+    let d = mx - mn;
+    let h = if d < 1e-6 {
+        0.0
+    } else if (mx - r).abs() < 1e-6 {
+        (((g - b) / d) / 6.0).rem_euclid(1.0)
+    } else if (mx - g).abs() < 1e-6 {
+        ((((b - r) / d) + 2.0) / 6.0).rem_euclid(1.0)
+    } else {
+        ((((r - g) / d) + 4.0) / 6.0).rem_euclid(1.0)
+    };
+    let s = if mx > 1e-6 { d / mx } else { 0.0 };
+    (h, s, mx)
+}
+
+fn hsv_to_rgb(h: f32, s: f32, v: f32) -> (f32, f32, f32) {
+    let h6 = h.rem_euclid(1.0) * 6.0;
+    let i = h6.floor() as i32;
+    let f = h6 - i as f32;
+    let p = v * (1.0 - s);
+    let q = v * (1.0 - s * f);
+    let t = v * (1.0 - s * (1.0 - f));
+    match i.rem_euclid(6) {
+        0 => (v, t, p),
+        1 => (q, v, p),
+        2 => (p, v, t),
+        3 => (p, q, v),
+        4 => (t, p, v),
+        _ => (v, p, q),
+    }
+}
+
+fn grade_palico_rgba(rgba: &mut [u8], spec: &OtomoSetSpec) {
+    let force_opaque = rgba.chunks_exact(4).all(|p| p[3] >= 250);
+    for px in rgba.chunks_exact_mut(4) {
+        let rf = px[0] as f32 / 255.0;
+        let gf = px[1] as f32 / 255.0;
+        let bf = px[2] as f32 / 255.0;
+        let (hh, ss, vv) = rgb_to_hsv(rf, gf, bf);
+        let (nr, ng, nb) = if ss < 0.14 {
+            let t = vv;
+            let tr = (spec.dark_tint[0] as f32 * (1.0 - t) + spec.hi_tint[0] as f32 * t) / 255.0;
+            let tg = (spec.dark_tint[1] as f32 * (1.0 - t) + spec.hi_tint[1] as f32 * t) / 255.0;
+            let tb = (spec.dark_tint[2] as f32 * (1.0 - t) + spec.hi_tint[2] as f32 * t) / 255.0;
+            let w = spec.blend * 0.45;
+            (rf * (1.0 - w) + tr * w, gf * (1.0 - w) + tg * w, bf * (1.0 - w) + tb * w)
+        } else {
+            let target_h = if hh < spec.hue_split || hh > 0.88 {
+                spec.primary_hue
+            } else {
+                spec.accent_hue
+            };
+            let nh = (target_h + (hh - 0.5) * 0.08).rem_euclid(1.0);
+            let ns = (ss * spec.sat_mul).clamp(0.08, 1.0);
+            let nv = (vv * spec.val_mul).clamp(0.04, 1.0);
+            let (cr, cg, cb) = hsv_to_rgb(nh, ns, nv);
+            let w = spec.blend;
+            (rf * (1.0 - w) + cr * w, gf * (1.0 - w) + cg * w, bf * (1.0 - w) + cb * w)
+        };
+        px[0] = (nr * 255.0).round().clamp(0.0, 255.0) as u8;
+        px[1] = (ng * 255.0).round().clamp(0.0, 255.0) as u8;
+        px[2] = (nb * 255.0).round().clamp(0.0, 255.0) as u8;
+        if force_opaque {
+            px[3] = 255;
+        }
+    }
+}
+
+/// Zero-Asset Palico Equipment Synthesizer: builds `arc/otomo/mod/{model_id:03}/{h,b,w}.arc`
+/// directly from the user's local vanilla GU `romfs/nativeNX/arc/otomo/mod/{donor_mid:03}/`!
+pub fn synthesize_otomo_set_from_gu_romfs(
+    gu_romfs: &Path,
+    spec: &OtomoSetSpec,
+    dst_native: &Path,
+) -> Result<usize> {
+    let old_dir = format!("ot{:03}", spec.donor_mid);
+    let new_dir = format!("ot{:03}", spec.model_id);
+    let mut written = 0usize;
+
+    for (part, prefix) in [("h", "o_helm"), ("b", "o_body"), ("w", "o_we")] {
+        let src = gu_romfs.join(format!("arc/otomo/mod/{:03}/{part}.arc", spec.donor_mid));
+        if !src.is_file() {
+            continue;
+        }
+        let old_stem = format!("{prefix}{:03}", spec.donor_mid);
+        let new_stem = format!("{prefix}{:03}", spec.model_id);
+        let src_raw = fs::read(&src)?;
+        let entries = arc::entries(&src_raw)?;
+        let mut out_assets = Vec::with_capacity(entries.len());
+        for e in entries {
+            let new_name = e.name.replace(&old_dir, &new_dir).replace(&old_stem, &new_stem);
+            let mut data = e.unpack()?;
+            if e.kind == arc::MATERIAL {
+                replace_equal_bytes(&mut data, old_dir.as_bytes(), new_dir.as_bytes());
+                replace_equal_bytes(&mut data, old_stem.as_bytes(), new_stem.as_bytes());
+            } else if e.kind == arc::TEXTURE
+                && !e.name.contains("common")
+                && !e.name.ends_with("_BM+A")
+            {
+                if let Ok((w, h, mut rgba)) = decode_switch_tex_mip0(&data) {
+                    grade_palico_rgba(&mut rgba, spec);
+                    data = tex::rgba8(w, h, &rgba)?;
+                }
+            }
+            out_assets.push(Asset {
+                name: new_name,
+                kind: e.kind,
+                data,
+            });
+        }
+        let dst = dst_native.join(format!("arc/otomo/mod/{:03}/{part}.arc", spec.model_id));
+        fs::create_dir_all(dst.parent().unwrap())?;
+        fs::write(&dst, arc::encode(&out_assets)?)?;
+        written += 1;
+    }
+    Ok(written)
 }

@@ -482,7 +482,7 @@
       "module": "mhol-estrellian",
       "quest_id": 16000103,
       "template_quest_id": 11408,
-      "map_id": 80,
+      "map_id": 91,
       "quest_type": 1,
       "star": 14,
       "rank": 5,
@@ -541,8 +541,8 @@
         ]
       ],
       "qdl_boss_slots": [
-        "b_m80em113_02",
-        "b_m80em113_03",
+        "b_m91em113_02",
+        "b_m91em113_03",
         "b_m00em000_00",
         "b_m00em000_00",
         "b_m00em000_00"
@@ -556,7 +556,7 @@
       ],
       "spawns": [
         {
-          "name": "b_m80em113_02",
+          "name": "b_m91em113_02",
           "area": 7,
           "yaw": 51.0,
           "pos": [
@@ -566,7 +566,7 @@
           ]
         },
         {
-          "name": "b_m80em113_03",
+          "name": "b_m91em113_03",
           "area": 7,
           "yaw": 6.0,
           "pos": [

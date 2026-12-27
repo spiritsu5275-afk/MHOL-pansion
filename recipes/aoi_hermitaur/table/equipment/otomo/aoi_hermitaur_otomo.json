@@ -1,0 +1,138 @@
+{
+  "armor": [
+    {
+      "rarity": 9,
+      "price": 1600,
+      "head_def": 150,
+      "head_res": [
+        -1,
+        5,
+        -2,
+        1,
+        2
+      ],
+      "body_def": 274,
+      "body_res": [
+        -1,
+        5,
+        -2,
+        1,
+        2
+      ],
+      "icon_color": 5,
+      "head_mask": 64,
+      "body_mask": 16,
+      "head_name": {
+        "chS": "葵盾蟹X猫晶盔",
+        "chT": "葵盾蟹X貓晶盔",
+        "eng": "Aoi Hermitaur Helm",
+        "jpn": "葵盾蟹Xネコ晶兜"
+      },
+      "head_desc": {
+        "chS": "以漆黑盾蟹壳与坚固白银之角\r\n打制的猫用头盔。白角与\r\n青晶辉映出独特的异域风采。",
+        "chT": "以漆黑盾蟹殼與堅固白銀之角\r\n打製的貓用頭盔。白角與\r\n青晶輝映出獨特的異域風采。",
+        "eng": "Palico helm crafted from obsidian\r\ncrab shell and silver Monoblos horn,\r\naccented with azure crystals.",
+        "jpn": "漆黒の盾蟹殻と白銀の角で\r\n仕立てた頭防具。蒼い結晶が\r\n気品ある輝きを放つ。"
+      },
+      "body_name": {
+        "chS": "葵盾蟹X猫黑铠",
+        "chT": "葵盾蟹X貓黑鎧",
+        "eng": "Aoi Hermitaur Mail",
+        "jpn": "葵盾蟹Xネコ黒鎧"
+      },
+      "body_desc": {
+        "chS": "镶嵌葵结晶的黑胸甲猫铠。\r\n漆黑铠壳兼具惊人硬度与\r\n优异的水属性耐性。",
+        "chT": "鑲嵌葵結晶的黑胸甲貓鎧。\r\n漆黑鎧殼兼具驚人硬度與\r\n優異的水屬性耐性。",
+        "eng": "Obsidian Palico armor inlaid with\r\nAoi crystals. Combines dense shell\r\nhardness with high water defense.",
+        "jpn": "葵結晶を散りばめた漆黒の胴防具。\r\n堅牢な鎧殻と高い水耐性を\r\n併せ持つ逸品。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60301,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60301,
+            1
+          ],
+          [
+            60306,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60303,
+            1
+          ],
+          [
+            60308,
+            1
+          ]
+        ]
+      },
+      "id": 20005,
+      "sort_id": 20005,
+      "model_id": 220,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    }
+  ],
+  "weapons": [
+    {
+      "attack_type": 1,
+      "sharpness": 5,
+      "element": 2,
+      "balance_type": 1,
+      "melee_atk": 204,
+      "melee_aff": 5,
+      "melee_elem": 34,
+      "range_atk": 182,
+      "range_aff": 5,
+      "range_elem": 22,
+      "icon_color": 1,
+      "defense_bonus": 20,
+      "rarity": 9,
+      "price": 4000,
+      "name": {
+        "chS": "葵盾蟹X猫晶钳",
+        "chT": "葵盾蟹X貓晶鉗",
+        "eng": "Aoi Hermitaur Claw",
+        "jpn": "葵盾蟹Xネコ晶爪"
+      },
+      "desc": {
+        "chS": "以青爪与晶爪锻造的打击系\r\n猫钳。沉重晶甲挥击之下\r\n兼顾强力破甲与高额防御。",
+        "chT": "以青爪與晶爪鍛造的打擊系\r\n貓鉗。沉重晶甲揮擊之下\r\n兼顧強力破甲與高額防禦。",
+        "eng": "Blunt Palico claw forged from\r\ncrystalized Hermitaur pincers.\r\nPacks crushing weight and defense.",
+        "jpn": "青爪と晶爪で鍛えた打撃武器。\r\n結晶を纏う重厚な一撃と\r\n高い防御補正を誇る。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60301,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60300,
+            1
+          ],
+          [
+            60307,
+            1
+          ]
+        ]
+      },
+      "id": 20005,
+      "sort_id": 20005,
+      "model_id": 220,
+      "se_model_id": 88
+    }
+  ]
+}

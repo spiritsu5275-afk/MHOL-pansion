@@ -192,6 +192,10 @@ def test_zero_cache_pipeline():
         (gu_dir / "mhgurecomp.exe").write_bytes(b"MZ")
         dst_nx = gu_dir / "data/romfs/nativeNX"
         shutil.copytree(SRC_NX / "arc/stage/m01n", dst_nx / "arc/stage/m01n")
+        for donor_mid in ("124", "067", "122", "056", "088"):
+            dsrc = SRC_NX / "arc/otomo/mod" / donor_mid
+            if dsrc.is_dir():
+                shutil.copytree(dsrc, dst_nx / "arc/otomo/mod" / donor_mid)
         for rel in (
             "loc/arc/stage/map_com/m01.arc",
             "eng/arc/stage/map_com/m01_eng.arc",
@@ -223,7 +227,7 @@ def test_zero_cache_pipeline():
         # Verify all 9 quests synthesized directly from vanilla GU romfs templates
         old_items = set(range(30113, 30161)) | set(range(30405, 30416)) | set(range(30663, 30674))
         expected_maps = {
-            16000101: 13, 16000102: 5, 16000103: 80, 16000104: 16,
+            16000101: 13, 16000102: 5, 16000103: 91, 16000104: 16,
             16000201: 13, 16000202: 5, 16000203: 18,
             16000301: 6, 16000302: 19,
         }
@@ -279,7 +283,24 @@ def test_zero_cache_pipeline():
             icon_p = gu_dir / f"mods/{mod}/romfs/nativeNX/GUI/mhol/species/{stem}.tex"
             assert icon_p.is_file() and icon_p.read_bytes()[:4] == b"TEX\0"
 
-        print("PASS [V12-1] Pure zero-cache build verified (m80d + 9 GU-template quests + 6 CryEngine CHR/DDS/PNG/FSB5 monster ARCs @ Lite<=512px)")
+        # Verify all 18 Palico ARCs synthesized directly from local GU romfs donors (215..220 x h/b/w)
+        otomo_ok = 0
+        for mod, mids in [
+            ("mhol-estrellian", [215, 216, 217]),
+            ("mhol-beetles", [218, 219]),
+            ("mhol-aoi-hermitaur", [220]),
+        ]:
+            for mid in mids:
+                for part in ("h", "b", "w"):
+                    op = gu_dir / f"mods/{mod}/romfs/nativeNX/arc/otomo/mod/{mid:03d}/{part}.arc"
+                    assert op.is_file(), f"Missing synthesized Palico ARC: {op}"
+                    ents = read_arc(op.read_bytes())
+                    assert any(f"ot{mid:03d}" in nm for nm, _, _ in ents), f"Palico path not renamed in {op}"
+                    otomo_ok += 1
+        assert otomo_ok == 18, otomo_ok
+        assert (gu_dir / "mods/mhol-core/romfs/nativeNX/plugins/otomo_gear.nro").is_file()
+        assert (gu_dir / "mods/mhol-maps/romfs/nativeNX/arc/stage/m91d/m91d.arc").is_file()
+        print("PASS [V12-1] Pure zero-cache build verified (m91d + 9 GU-template quests + 6 CryEngine monster ARCs @ Lite<=512px + 18 Palico ARCs + otomo_gear.nro)")
 
         # Run 2: Incremental cache hit (same args, no --force)
         r2 = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")

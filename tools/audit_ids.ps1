@@ -12,8 +12,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $ignoreOldOl = @('estrellian', 'zz-em149-beetles', 'zz-em151-crabs', 'nb4-dragons', 'nb5-dragons')
 
-# 宪章区间定义（与 registry/ids.toml 一致）
-$olMaps     = 80..89
+# 宪章区间定义（与 registry/ids.toml 一致；m80/m81/m90 已被第三方怪包占用，故预留 m91..m99）
+$olMaps     = 91..99
 $olQuests   = @(16000000, 16999999)
 $olIcons    = @(60000, 61999)
 $olItems    = @(60000, 64999)

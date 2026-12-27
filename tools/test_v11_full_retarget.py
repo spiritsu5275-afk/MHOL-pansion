@@ -56,8 +56,8 @@ def main():
                 hdr = b"CrCh" + struct.pack("<3I", 0x0745, 0, 16)
                 zf.writestr(rel, hdr)
 
-        # 2. Test A: Pure Zero-Asset m80d synthesis directly from REAL local GU romfs m01n!
-        gu_zero = tmp / "gu_zero_m80"
+        # 2. Test A: Pure Zero-Asset m91d synthesis directly from REAL local GU romfs m01n!
+        gu_zero = tmp / "gu_zero_m91"
         (gu_zero / "mods").mkdir(parents=True)
         (gu_zero / "mhgurecomp.exe").write_bytes(b"MZ")
         # Copy only real native m01n stage + m01 map_com files into temp target (fast, no symlink needed)
@@ -84,17 +84,17 @@ def main():
             text=True,
             encoding="utf-8",
         )
-        assert r0.returncode == 0, f"Zero-asset m80 build failed:\n{r0.stdout}"
+        assert r0.returncode == 0, f"Zero-asset m91 build failed:\n{r0.stdout}"
         assert "built from local GU romfs m01n" in r0.stdout, r0.stdout
-        m80_arc = gu_zero / "mods/mhol-maps/romfs/nativeNX/arc/stage/m80d/m80d.arc"
-        assert m80_arc.is_file(), "m80d.arc not generated!"
-        m80_entries = read_arc_entries(m80_arc.read_bytes())
-        assert len(m80_entries) >= 50
-        assert all("m80d" in nm or "m80a" in nm for nm, _, _ in m80_entries[:10]), [x[0] for x in m80_entries[:10]]
-        assert not any("m01n" in nm for nm, _, _ in m80_entries), "Found leftover m01n path!"
-        assert (gu_zero / "mods/mhol-maps/romfs/nativeNX/loc/arc/stage/map_com/m80.arc").is_file()
-        assert (gu_zero / "mods/mhol-maps/romfs/nativeNX/eng/arc/stage/map_com/m80_eng.arc").is_file()
-        print(f"PASS [V11-1] Zero-asset native m80d built from real GU romfs m01n ({len(m80_entries)} entries in m80d.arc, 0 m01n residue)")
+        m91_arc = gu_zero / "mods/mhol-maps/romfs/nativeNX/arc/stage/m91d/m91d.arc"
+        assert m91_arc.is_file(), "m91d.arc not generated!"
+        m91_entries = read_arc_entries(m91_arc.read_bytes())
+        assert len(m91_entries) >= 50
+        assert all("m91d" in nm or "m91a" in nm for nm, _, _ in m91_entries[:10]), [x[0] for x in m91_entries[:10]]
+        assert not any("m01n" in nm for nm, _, _ in m91_entries), "Found leftover m01n path!"
+        assert (gu_zero / "mods/mhol-maps/romfs/nativeNX/loc/arc/stage/map_com/m91.arc").is_file()
+        assert (gu_zero / "mods/mhol-maps/romfs/nativeNX/eng/arc/stage/map_com/m91_eng.arc").is_file()
+        print(f"PASS [V11-1] Zero-asset native m91d built from real GU romfs m01n ({len(m91_entries)} entries in m91d.arc, 0 m01n residue)")
 
         # 3. Test B: Full 3-module retargeting (all 9 enemy ARCs + all 9 quests + m80 + MIT SDK + DE detect)
         gu_full = tmp / "gu_full"
@@ -158,7 +158,7 @@ def main():
                         got_q = struct.unpack_from("<I", data, 12)[0]
                         assert got_q == qid, (qp.name, got_q, qid)
                         assert data[20] != 61, f"Quest {qid} still uses legacy map 61!"
-                        expected_maps = {16000101: 13, 16000102: 5, 16000103: 80, 16000104: 16}
+                        expected_maps = {16000101: 13, 16000102: 5, 16000103: 91, 16000104: 16}
                         if qid in expected_maps:
                             assert data[20] == expected_maps[qid], f"Estrellian quest {qid} map={data[20]}, expected {expected_maps[qid]}"
                         assert data[214:219] == b"\0\0\0\0\0", f"Quest {qid} legacy u8 icons not cleared: {list(data[214:219])}"
@@ -176,7 +176,7 @@ def main():
                 # Check loose eng GMD exists
                 assert (gu_full / f"mods/{mod}/romfs/nativeNX/eng/quest/questData/questData_{qid}_eng.gmd").is_file()
         assert rem_new_hits > 30, f"Expected >30 remapped REM entries, got {rem_new_hits}"
-        print(f"PASS [V11-3] All 9 quest bundles verified (q16000101..q16000302, m80 map, 0 legacy u8 icons, {rem_new_hits} REM items remapped)")
+        print(f"PASS [V11-3] All 9 quest bundles verified (q16000101..q16000302, m91 map, 0 legacy u8 icons, {rem_new_hits} REM items remapped)")
     print("PASS ALL MHOL-pansion v1.1 Binary Retargeting & Zero-Asset Stage Tests!")
 
 

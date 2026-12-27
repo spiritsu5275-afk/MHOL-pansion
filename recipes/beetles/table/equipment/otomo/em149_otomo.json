@@ -1,0 +1,270 @@
+{
+  "armor": [
+    {
+      "rarity": 9,
+      "price": 1600,
+      "head_def": 152,
+      "head_res": [
+        -2,
+        1,
+        6,
+        -1,
+        1
+      ],
+      "body_def": 276,
+      "body_res": [
+        -2,
+        1,
+        6,
+        -1,
+        1
+      ],
+      "icon_color": 1,
+      "head_mask": 34,
+      "body_mask": 34,
+      "head_name": {
+        "chS": "电甲虫X猫雷盔",
+        "chT": "電甲蟲X貓雷盔",
+        "eng": "Lightenna X Helm",
+        "jpn": "電甲虫Xネコ雷兜"
+      },
+      "head_desc": {
+        "chS": "以电甲虫刚角与重壳打造\r\n的猫用重甲头盔。双角之间\r\n持续跃动着青蓝色高压电流。",
+        "chT": "以電甲蟲剛角與重殼打造\r\n的貓用重甲頭盔。雙角之間\r\n持續躍動著青藍色高壓電流。",
+        "eng": "Heavy Palico helm forged from\r\nLightenna carapace. Cyan arcs\r\ncrackle across its twin horns.",
+        "jpn": "電甲虫の剛角と重殻で造られた\r\n重装頭防具。角の間で青白い\r\n高圧電流が弾ける。"
+      },
+      "body_name": {
+        "chS": "电甲虫X猫雷甲",
+        "chT": "電甲蟲X貓雷甲",
+        "eng": "Lightenna X Armor",
+        "jpn": "電甲虫Xネコ雷鎧"
+      },
+      "body_desc": {
+        "chS": "将电甲虫的金属质重壳与\r\n斩羽精密拼接的猫铠。拥有\r\n极高的雷属性绝缘防护力。",
+        "chT": "將電甲蟲的金屬質重殼與\r\n斬羽精密拼接的貓鎧。擁有\r\n極高的雷屬性絕緣防護力。",
+        "eng": "Metallic Palico armor crafted\r\nfrom Lightenna plates and blades.\r\nOffers superior thunder resistance.",
+        "jpn": "電甲虫の重殻と斬羽を精密に\r\n組み合わせた胴防具。極めて高い\r\n雷耐性を備える。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60200,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60200,
+            1
+          ],
+          [
+            60205,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60200,
+            1
+          ],
+          [
+            60201,
+            1
+          ]
+        ]
+      },
+      "id": 20003,
+      "sort_id": 20003,
+      "model_id": 218,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    },
+    {
+      "rarity": 9,
+      "price": 1800,
+      "head_def": 156,
+      "head_res": [
+        3,
+        -2,
+        0,
+        -2,
+        6
+      ],
+      "body_def": 282,
+      "body_res": [
+        3,
+        -2,
+        0,
+        -2,
+        6
+      ],
+      "icon_color": 6,
+      "head_mask": 3,
+      "body_mask": 3,
+      "head_name": {
+        "chS": "绯甲虫X猫重盔",
+        "chT": "緋甲蟲X貓重盔",
+        "eng": "Crimson Beetle X Helm",
+        "jpn": "緋甲虫Xネコ重兜"
+      },
+      "head_desc": {
+        "chS": "采用绯甲虫深绯重壳与\r\n刚角制成的机甲风猫盔。\r\n威压感十足的钢铁红角。",
+        "chT": "採用緋甲蟲深緋重殼與\r\n剛角製成的機甲風貓盔。\r\n威壓感十足的鋼鐵紅角。",
+        "eng": "Mecha-styled Palico helm forged\r\nfrom Crimson Lightenna shell.\r\nCrowned by menacing scarlet horns.",
+        "jpn": "緋甲虫の深紅の重殻と剛角で\r\n造られた重機風頭防具。\r\n紅蓮の角が威圧感を放つ。"
+      },
+      "body_name": {
+        "chS": "绯甲虫X猫重甲",
+        "chT": "緋甲蟲X貓重甲",
+        "eng": "Crimson Beetle X Mail",
+        "jpn": "緋甲虫Xネコ重鎧"
+      },
+      "body_desc": {
+        "chS": "凝聚绯甲虫噬龙之力的\r\n重装甲猫衣。厚重的绯红甲片\r\n能稳稳弹开强敌爪牙。",
+        "chT": "凝聚緋甲蟲噬龍之力的\r\n重裝甲貓衣。厚重的緋紅甲片\r\n能穩穩彈開強敵爪牙。",
+        "eng": "Heavy scarlet Palico armor imbued\r\nwith dragon-devouring might.\r\nDeflects fierce blows effortlessly.",
+        "jpn": "緋甲虫の噬龍の力を宿す重鎧。\r\n分厚い緋色の装甲が猛攻を\r\nことごとく弾き返す。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60210,
+          0,
+          0
+        ],
+        "head_items": [
+          [
+            60210,
+            1
+          ],
+          [
+            60215,
+            1
+          ]
+        ],
+        "body_items": [
+          [
+            60210,
+            1
+          ],
+          [
+            60211,
+            1
+          ]
+        ]
+      },
+      "id": 20004,
+      "sort_id": 20004,
+      "model_id": 219,
+      "enable_head": 1,
+      "enable_body": 1,
+      "flag": 0,
+      "pigment": 1
+    }
+  ],
+  "weapons": [
+    {
+      "attack_type": 0,
+      "sharpness": 6,
+      "element": 3,
+      "balance_type": 1,
+      "melee_atk": 202,
+      "melee_aff": 10,
+      "melee_elem": 42,
+      "range_atk": 184,
+      "range_aff": 10,
+      "range_elem": 28,
+      "icon_color": 10,
+      "defense_bonus": 10,
+      "rarity": 9,
+      "price": 4000,
+      "name": {
+        "chS": "电甲虫X猫极电枪",
+        "chT": "電甲蟲X貓極電槍",
+        "eng": "Lightenna X Lance",
+        "jpn": "電甲虫Xネコ極電槍"
+      },
+      "desc": {
+        "chS": "以电甲虫重颚与极电浓汁\r\n驱动的高压雷枪。突刺瞬间\r\n释放出灼眼的青电冲击波。",
+        "chT": "以電甲蟲重顎與極電濃汁\r\n驅動的高壓雷槍。突刺瞬間\r\n釋放出灼眼的青電衝擊波。",
+        "eng": "High-voltage Palico lance powered\r\nby Lightenna fluid. Releases a\r\nblinding surge of cyan lightning.",
+        "jpn": "電甲虫の重顎と極電濃汁を用いた\r\n高圧雷槍。突きの一撃で眩い\r\n青電の衝撃を放つ。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60200,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60203,
+            1
+          ],
+          [
+            60202,
+            1
+          ]
+        ]
+      },
+      "id": 20003,
+      "sort_id": 20003,
+      "model_id": 218,
+      "se_model_id": 122
+    },
+    {
+      "attack_type": 0,
+      "sharpness": 6,
+      "element": 5,
+      "balance_type": 1,
+      "melee_atk": 212,
+      "melee_aff": 0,
+      "melee_elem": 34,
+      "range_atk": 188,
+      "range_aff": 0,
+      "range_elem": 24,
+      "icon_color": 6,
+      "defense_bonus": 15,
+      "rarity": 9,
+      "price": 4200,
+      "name": {
+        "chS": "绯甲虫X猫噬龙钻",
+        "chT": "緋甲蟲X貓噬龍鑽",
+        "eng": "Crimson Beetle Drill",
+        "jpn": "緋甲虫Xネコ噬龍ドリル"
+      },
+      "desc": {
+        "chS": "以绯甲虫重颚与噬龙浓汁\r\n打造的超重型钻头武器。\r\n高速旋钻间迸发暗红龙雷。",
+        "chT": "以緋甲蟲重顎與噬龍濃汁\r\n打造的超重型鑽頭武器。\r\n高速旋鑽間迸發暗紅龍雷。",
+        "eng": "Heavy Palico drill driven by\r\ndragon-eater fluid. Unleashes\r\ncrimson dragon sparks on impact.",
+        "jpn": "緋甲虫の重顎と噬龍濃汁で\r\n組み上げた超重量ドリル。\r\n回転のたびに紅い龍雷が走る。"
+      },
+      "craft": {
+        "rank": 2,
+        "key_items": [
+          60210,
+          0,
+          0
+        ],
+        "items": [
+          [
+            60213,
+            1
+          ],
+          [
+            60212,
+            1
+          ]
+        ]
+      },
+      "id": 20004,
+      "sort_id": 20004,
+      "model_id": 219,
+      "se_model_id": 56
+    }
+  ]
+}

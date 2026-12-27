@@ -309,9 +309,9 @@ def process_module(mod_key, zip_path, ref_items):
                             q["quest_id"] = new_q
                         if "id" in q:
                             q["id"] = new_q
-                    # Only Arbiter Estrellian (16000103, formerly 10011399) uses Dunes Night m80
+                    # Only Arbiter Estrellian (16000103, formerly 10011399) uses Dunes Night m91
                     if mod_key == "estrellian" and q.get("quest_id") == 16000103:
-                        q["required_map"] = 80
+                        q["required_map"] = 91
                     # Ensure SDK u32 icons are set cleanly
                     if mod_key == "estrellian":
                         ic_map = {16000101: [60130], 16000102: [60134], 16000103: [60132], 16000104: [60132]}
@@ -437,7 +437,7 @@ def main():
 
     remap = {
         "schema": "mhol-pansion-id-remap-v1",
-        "map": {"61": 80},
+        "map": {"61": 91},
         "quests": {str(k): v for k, v in sorted(QUEST_MAP.items())},
         "items": {str(k): v for k, v in sorted(ITEM_MAP.items())},
         "armors": {str(k): v for k, v in sorted(ARMOR_MAP.items())},
@@ -465,7 +465,7 @@ def main():
 
     manifest = {
         "project": "MHOL-pansion",
-        "version": "1.0.0",
+        "version": "1.5.0",
         "chapter": "Chapter 1",
         "zero_asset_distribution": True,
         "min_recomp_for_de_coexistence": "0.22.4",
@@ -482,22 +482,23 @@ def main():
         "modules": [
             {
                 "id": "mhol-core",
-                "name_en": "MHOL-pansion Core (Required)",
-                "name_zh": "MHOL-pansion 公共核心（必装）",
+                "name_en": "MHOL-pansion Core + Palico Gear Runtime (Required)",
+                "name_zh": "MHOL-pansion 公共核心 + 随从猫装运行时（必装）",
                 "required": True,
                 "plugin": "mhol_core.nro",
+                "otomo_plugin": "otomo_gear.nro",
                 "requires": [],
                 "ol_assets": [],
             },
             {
                 "id": "mhol-maps",
-                "name_en": "Dunes (Night) Stage [m80]",
-                "name_zh": "旧沙漠【夜】专属地图 [m80]",
+                "name_en": "Dunes (Night) Stage [m91]",
+                "name_zh": "旧沙漠【夜】专属地图 [m91]",
                 "required": False,
                 "plugin": None,
                 "requires": ["mhol-core"],
                 "gu_stage_base": "m01",
-                "target_stage_id": 80,
+                "target_stage_id": 91,
                 "ol_assets": [],
             },
             {

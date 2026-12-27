@@ -2121,7 +2121,9 @@ unsafe extern "C" fn tick(ctx: &mut MonsterContext<'_>, action: ActionId) {
         tick_ride(ctx,action,dt,stage);
         return
     }
-    let travelling=ctx.emc_table()==2 || (action.group==3 && matches!(action.slot,160..=162));
+    let travelling = ctx.emc_table() == 2
+        || matches!(action.group, 1 | 2)
+        || (action.group == 3 && matches!(action.slot, 160..=162));
     if !travelling && !is_high_cc_action(action) {refresh_engagement(ctx);}
     if ctx.locally_owned() && !travelling && stage==2 && action.group==3 {
         let cap=with_state(ctx,|s|{
@@ -2194,6 +2196,18 @@ unsafe extern "C" fn tick(ctx: &mut MonsterContext<'_>, action: ActionId) {
     if action.group == 3 {
         tick_combat_action(ctx, action.slot, stage);
         if ctx.locally_owned() && !travelling {g3_combat::send_body(ctx,action.slot,dt);}
+    } else if matches!(action.group, 1 | 2) {
+        if ctx.entering_action() {
+            ctx.close_attacks();
+        }
+        if ctx.locally_owned()
+            && let Some(aim) = ctx.target_yaw()
+        {
+            let cur = Angle::from_units(ctx.yaw());
+            let limit = (1200. * scene_frames().clamp(0., 3.)) as i32;
+            ctx.set_yaw(cur.offset(i32::from(cur.delta_to(aim)).clamp(-limit, limit)));
+        }
+        run_single_clip(ctx, CLIP_RUN, &[], 1.0, |_, _| {});
     } else {
         run_single_clip(ctx, CLIP_IDLE, &[], 1.0, |_, _| {});
     }
@@ -2278,7 +2292,7 @@ extern "C" fn bind() {
 extern "C" fn register_desert() {
     use mhgu_sdk::stage::{MapId, StageManager};
     if let Some(stages) = StageManager::current() {
-        let _ = stages.register(MapId(80), 12, [
+        let _ = stages.register(MapId(91), 12, [
             Some(c"旧砂漠【夜】"), Some(c"Dunes (Night)"),
             Some(c"Dunes (nuit)"), Some(c"Dunas (noche)"),
             Some(c"Dünen (Nacht)"), Some(c"Dune (notte)"),

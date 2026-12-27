@@ -391,9 +391,9 @@ fn apply_language(ui: &UiHandles) {
     set_text(
         ui.hwnd as HWND,
         if zh {
-            "MHOL-pansion v1.4 一键安装器 (直读 .rar / .ifs 一步到位 · 零原作资产)"
+            "MHOL-pansion v1.5 一键安装器 (直读 .rar / .ifs · 野图换区 + 艾露猫装备)"
         } else {
-            "MHOL-pansion v1.4 One-Click Installer (Direct .rar / .ifs · Zero-Asset)"
+            "MHOL-pansion v1.5 One-Click Installer (Direct .rar / .ifs · Palico Gear + Area Fix)"
         },
     );
     set_text(
@@ -444,25 +444,25 @@ fn apply_language(ui: &UiHandles) {
     set_text(
         ui.chk_est as HWND,
         if zh {
-            "星龙 / 祸星龙 / 灭星龙 (+ 零资产 m80 旧沙漠夜)"
+            "星龙 / 祸星龙 / 灭星龙 (+ 零资产 m91 旧沙漠夜 + 3 套猫装)"
         } else {
-            "Estrellian / Calamity / Arbiter (+ Zero-Asset m80 Dunes Night)"
+            "Estrellian / Calamity / Arbiter (+ Zero-Asset m91 Dunes Night + 3 Palico Sets)"
         },
     );
     set_text(
         ui.chk_bee as HWND,
         if zh {
-            "电甲虫 & 绯甲虫 (含 MRS1 联机与超特双虫风暴)"
+            "电甲虫 & 绯甲虫 (含 MRS1 联机 + 2 套猫装)"
         } else {
-            "Lightenna & Poikilos Lightenna (Co-op + EX Twin Storm)"
+            "Lightenna & Poikilos Lightenna (Co-op + 2 Palico Sets)"
         },
     );
     set_text(
         ui.chk_aoi as HWND,
         if zh {
-            "葵盾蟹 (含超特与 MRS1 联机同步)"
+            "葵盾蟹 (含超特与 MRS1 联机 + 1 套猫装)"
         } else {
-            "Gonngenn Hermitaur (G3 + EX + Co-op Sync)"
+            "Gonngenn Hermitaur (G3 + EX + Co-op + 1 Palico Set)"
         },
     );
     set_text(ui.lbl_qual as HWND, if zh { "贴图与选项:" } else { "Quality & Options:" });
@@ -481,7 +481,7 @@ fn apply_language(ui: &UiHandles) {
     );
     set_text(
         ui.btn_install as HWND,
-        if zh { "一键安装 / 更新 MHOL-pansion v1.4" } else { "Install / Update MHOL-pansion v1.4" },
+        if zh { "一键安装 / 更新 MHOL-pansion v1.5" } else { "Install / Update MHOL-pansion v1.5" },
     );
     refresh_gu_status(ui);
 }
@@ -515,11 +515,11 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam
             match result {
                 Some(Ok(())) => {
                     let t = wide(if zh {
-                        "MHOL-pansion v1.4 安装成功！"
+                        "MHOL-pansion v1.5 安装成功！"
                     } else {
-                        "MHOL-pansion v1.4 installed successfully!"
+                        "MHOL-pansion v1.5 installed successfully!"
                     });
-                    let c = wide("MHOL-pansion v1.4");
+                    let c = wide("MHOL-pansion v1.5");
                     unsafe { MessageBoxW(hwnd, t.as_ptr(), c.as_ptr(), 0x40) };
                 }
                 Some(Err(e)) => {
@@ -707,7 +707,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         };
         RegisterClassW(&wc);
 
-        let title = wide("MHOL-pansion v1.4 One-Click Installer");
+        let title = wide("MHOL-pansion v1.5 One-Click Installer");
         let hwnd = CreateWindowExW(
             0,
             cls.as_ptr(),
@@ -835,7 +835,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         apply_language(&handles);
         append_log(
             edt_log,
-            "Ready (v1.4). Pick MHO_FullDirectory_Final.rar (or its folder) and your MHGU folder, then click Install!",
+            "Ready (v1.5). Pick MHO_FullDirectory_Final.rar (or its folder) and your MHGU folder, then click Install!",
         );
         *UI.lock().unwrap() = Some(handles);
 

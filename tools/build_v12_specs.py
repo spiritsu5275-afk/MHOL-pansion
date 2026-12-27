@@ -32,7 +32,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 TEMPLATE_QUEST_BY_MAP = {
     13: 11345,  # G3 Gore Magala (m13)
     5:  11331,  # G3/G4 Dunes/Desert template
-    80: 11331,  # Dunes Night m80 (uses m01/m05 template, stage patched to 80)
+    91: 11331,  # Dunes Night m91 (uses m01/m05 template, stage patched to 91)
     16: 11408,  # G4 Shagaru Sanctuary (m16)
     18: 11425,  # Sacred Pinnacle (m18)
     3:  11303,  # Deserted Island / Jungle / Marshlands fallback
@@ -137,7 +137,7 @@ def main():
                 ext = next(d for _, k, d in ents if k == EXT)
                 qdl = next(d for _, k, d in ents if k == LINK)
 
-                map_id = 80 if ext[20] == 61 else int(ext[20])
+                map_id = 91 if ext[20] == 61 else int(ext[20])
                 quest_type = int(ext[16])
                 star = int(ext[18])
                 quest_rank = int(ext[19])
@@ -154,7 +154,7 @@ def main():
                 boss_spawns = []
                 for nm, k, d in ents:
                     if k == BOSS:
-                        leaf = nm.rsplit("\\", 1)[-1].replace("m61", "m80")
+                        leaf = nm.rsplit("\\", 1)[-1].replace("m61", "m91")
                         area = int(d[12])
                         yaw, x, y, z = struct.unpack_from("<4f", d, 16)
                         boss_spawns.append({
@@ -209,7 +209,7 @@ def main():
                     "zenny": zenny,
                     "objective_bytes": list(ext[29:46]),
                     "boss_rows": [list(ext[100:113]), list(ext[113:126])],
-                    "qdl_boss_slots": [s.replace("m61", "m80") for s in qdl_names[:5]],
+                    "qdl_boss_slots": [s.replace("m61", "m91") for s in qdl_names[:5]],
                     "qdl_rem_slots": qdl_names[8:13],
                     "spawns": boss_spawns,
                     "custom_rems": rems,

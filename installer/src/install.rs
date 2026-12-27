@@ -4,9 +4,9 @@ use crate::cry_convert::verify_cry_monster_chr;
 use crate::gu_detect::{GuTarget, Platform};
 use crate::load_order::update_load_order;
 use crate::mt_retarget::{
-    IdRemap, MonstersSpecFile, QuestsSpecFile, build_m80_stage_from_gu_romfs, retarget_enemy_arc,
-    retarget_m61_to_m80, retarget_quest_arc, synthesize_monster_from_client,
-    synthesize_quest_from_gu_template,
+    IdRemap, MonstersSpecFile, OtomoSpecFile, QuestsSpecFile, build_m91_stage_from_gu_romfs,
+    retarget_enemy_arc, retarget_m61_to_m91, retarget_quest_arc, synthesize_monster_from_client,
+    synthesize_otomo_set_from_gu_romfs, synthesize_quest_from_gu_template,
 };
 use crate::pak::{ClientIndex, ClientKind};
 use crate::rar_stage::prepare_client_source;
@@ -16,7 +16,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "1.4.0";
+pub const VERSION: &str = "1.5.0";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -285,6 +285,7 @@ pub fn execute_install_with_log(
     let imap = remap.item_map();
     let quests_spec = QuestsSpecFile::load(&plan.recipes_dir).ok();
     let monsters_spec = MonstersSpecFile::load(&plan.recipes_dir).ok();
+    let otomo_spec = OtomoSpecFile::load(&plan.recipes_dir).ok();
 
     // 1. One-step archive staging (.rar/.7z -> .mhol-ifs-cache) + legal client verification
     log(if zh {
@@ -501,7 +502,7 @@ pub fn execute_install_with_log(
             st.ol_client == current_client_str && st.quality == current_quality_str
         });
 
-    // 4. Deploy plugins, remapped bilingual tables, zero-cache m80 stage, quests, and monsters
+    // 4. Deploy plugins, remapped bilingual tables, zero-cache m91 stage, quests, and monsters
     log(if zh {
         format!(
             "[4/5] 部署插件、双语新号段表与零缓存资产合成 ({:?}, 增量复用={})...",
@@ -530,19 +531,19 @@ pub fn execute_install_with_log(
         }
 
         if mod_id == "mhol-maps" {
-            let m80_marker = mod_native.join("arc/stage/m80d/m80d.arc");
-            if can_reuse_assets && m80_marker.is_file() {
-                log("      + mhol-maps: incremental cache hit (m80d already built)".into());
+            let m91_marker = mod_native.join("arc/stage/m91d/m91d.arc");
+            if can_reuse_assets && m91_marker.is_file() {
+                log("      + mhol-maps: incremental cache hit (m91d already built)".into());
                 continue;
             }
             let mut built_stage = 0usize;
             if let Some(cache_root) = &plan.local_asset_cache {
                 if let Some(est_src) = legacy_cache_dir_for(cache_root, "mhol-estrellian") {
                     if est_src.join("arc/stage/m61d").is_dir() {
-                        built_stage = retarget_m61_to_m80(&est_src, &mod_native)
-                            .map_err(|e| format!("retarget m61d->m80d: {e}"))?;
+                        built_stage = retarget_m61_to_m91(&est_src, &mod_native)
+                            .map_err(|e| format!("retarget m61d->m91d: {e}"))?;
                         log(format!(
-                            "      + mhol-maps: retargeted m61d -> m80d ({built_stage} stage/UI ARCs)"
+                            "      + mhol-maps: retargeted m61d -> m91d ({built_stage} stage/UI ARCs)"
                         ));
                     }
                 }
@@ -550,13 +551,13 @@ pub fn execute_install_with_log(
             if built_stage == 0 {
                 if let Some(gu_romfs) = &plan.target.romfs_dir {
                     if gu_romfs.join("arc/stage/m01n").is_dir() {
-                        built_stage = build_m80_stage_from_gu_romfs(gu_romfs, &mod_native)
-                            .map_err(|e| format!("build m80d from GU romfs: {e}"))?;
+                        built_stage = build_m91_stage_from_gu_romfs(gu_romfs, &mod_native)
+                            .map_err(|e| format!("build m91d from GU romfs: {e}"))?;
                         log(format!(
-                            "      + mhol-maps: zero-asset native m80d (Dunes Night) built from local GU romfs m01n ({built_stage} ARCs)"
+                            "      + mhol-maps: zero-asset native m91d (Dunes Night) built from local GU romfs m01n ({built_stage} ARCs)"
                         ));
                     } else {
-                        log("      + mhol-maps: scaffold ready (supply GU romfs m01n to synthesize m80d)".into());
+                        log("      + mhol-maps: scaffold ready (supply GU romfs m01n to synthesize m91d)".into());
                     }
                 } else {
                     log("      + mhol-maps: scaffold ready (no local GU romfs detected)".into());
@@ -633,14 +634,38 @@ pub fn execute_install_with_log(
                 }
             }
 
-            if synth_quests > 0 || synth_monsters > 0 {
+            // (c) Zero-asset Palico (Otomo) armor & weapon ARCs directly from local GU romfs
+            let mut synth_otomo = 0usize;
+            if let (Some(gu_romfs), Some(ospec_file)) = (&plan.target.romfs_dir, &otomo_spec) {
+                for o in ospec_file.sets.iter().filter(|o| o.module == *mod_id) {
+                    if let Ok(n_arc) = synthesize_otomo_set_from_gu_romfs(gu_romfs, o, &mod_native) {
+                        synth_otomo += n_arc;
+                    }
+                }
+            }
+
+            if synth_quests > 0 || synth_monsters > 0 || synth_otomo > 0 {
                 log(format!(
-                    "        -> zero-cache native build: {synth_monsters} CryEngine monster ARC(s), {synth_quests} quest(s) (REM items={synth_rem_items}, max_dim={})",
+                    "        -> zero-cache native build: {synth_monsters} CryEngine monster ARC(s), {synth_quests} quest(s) (REM items={synth_rem_items}, max_dim={}), {synth_otomo} Palico ARC(s)",
                     plan.quality.max_dim()
                 ));
             }
         } else {
-            log(format!("      + {mod_id}: core plugin ready"));
+            // mhol-core: also deploy Palico equipment extension runtime `otomo_gear.nro`
+            // unless user already has standalone `zz-otomo-gear-runtime` installed!
+            let existing_otomo = mods_dir
+                .join("zz-otomo-gear-runtime/romfs/nativeNX/plugins/otomo_gear.nro")
+                .is_file();
+            let src_otomo = plugins_src.join("otomo_gear.nro");
+            if !existing_otomo && src_otomo.is_file() {
+                let dst_plugins = mod_native.join("plugins");
+                fs::create_dir_all(&dst_plugins).map_err(|e| e.to_string())?;
+                fs::copy(&src_otomo, dst_plugins.join("otomo_gear.nro"))
+                    .map_err(|e| format!("copy otomo_gear.nro: {e}"))?;
+                log(format!("      + {mod_id}: core plugin + otomo_gear.nro (Palico equipment runtime) ready"));
+            } else {
+                log(format!("      + {mod_id}: core plugin ready (reusing existing zz-otomo-gear-runtime)"));
+            }
         }
     }
 

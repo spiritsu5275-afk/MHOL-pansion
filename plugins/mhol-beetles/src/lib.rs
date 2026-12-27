@@ -364,7 +364,7 @@ unsafe extern "C" fn choose_action(
     requested: ActionId,
     mode: TransitionMode,
 ) -> ActionDecision {
-    if !ctx.locally_owned() || ctx.health().0 == 0 || requested.group != 3 {
+    if !ctx.locally_owned() || ctx.health().0 == 0 || requested.group != 3 || ctx.emc_table() == 2 {
         return ActionDecision::Native;
     }
     if requested.slot == 128 && (with_state(ctx, |s| s.opening) == Some(true) || storm::request_wait(ctx)) {
@@ -843,6 +843,26 @@ fn tick_inner(ctx: &mut MonsterContext<'_>, a: ActionId, dead: bool) {
     {
         return;
     }
+    let travelling = ctx.emc_table() == 2
+        || matches!(a.group, 1 | 2)
+        || (a.group == 3 && matches!(a.slot, 240..=242));
+    if travelling {
+        if entered {
+            ctx.close_attacks();
+        }
+        if ctx.locally_owned()
+            && let Some(aim) = ctx.target_yaw()
+        {
+            steer(ctx, aim, 1200.);
+        }
+        let spd = match a.slot {
+            240 => 0.86,
+            242 => 0.72,
+            _ => 1.12,
+        };
+        motion(ctx, &[1], spd, false);
+        return;
+    }
     if a.group != 3 {
         motion(ctx, &[0], 1., false);
         return;
@@ -870,7 +890,15 @@ fn tick_inner(ctx: &mut MonsterContext<'_>, a: ActionId, dead: bool) {
                 }],
                 |_, _| 4.,
                 |_, _, _, _| {},
-                |ctx| {motion_fx::begin(ctx,rest);melee::begin(ctx,rest);ctx.restart_motion_sequence()},
+                |ctx| {
+                    motion_fx::begin(ctx, rest);
+                    melee::begin(ctx, rest);
+                    if ctx.locally_owned() {
+                        ctx.resume_emc();
+                    } else {
+                        ctx.restart_motion_sequence();
+                    }
+                },
             );
             return;
         }

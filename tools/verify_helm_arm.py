@@ -14,11 +14,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GU = ROOT.parent
 sys.path[:0] = [
+    str(GU / "scalebat-garuga-mod/build/replay_lib"),
     str(GU / "estrellian-mod/staging/inspect_lib"),
     str(GU / "_sdk/mhgu-mods/plugins/mhgu-sdk-runtime/tests"),
 ]
 
-import lz4.block
+def lz4_decompress(src: bytes, out_len: int) -> bytes:
+    out = bytearray()
+    i, n = 0, len(src)
+    while i < n:
+        tok = src[i]
+        i += 1
+        lit = tok >> 4
+        if lit == 15:
+            while i < n:
+                b = src[i]
+                i += 1
+                lit += b
+                if b != 255:
+                    break
+        if lit:
+            out.extend(src[i : i + lit])
+            i += lit
+        if i >= n:
+            break
+        off = src[i] | (src[i + 1] << 8)
+        i += 2
+        mlen = (tok & 0xF) + 4
+        if (tok & 0xF) == 15:
+            while i < n:
+                b = src[i]
+                i += 1
+                mlen += b
+                if b != 255:
+                    break
+        while mlen > 0:
+            chunk = out[-off:]
+            take = mlen if mlen < len(chunk) else len(chunk)
+            out.extend(chunk[:take])
+            mlen -= take
+    assert len(out) == out_len, (len(out), out_len)
+    return bytes(out)
+
+
 from gu_replay import Game, MANAGER
 import verify_equipment_registry as reg
 
@@ -33,7 +71,7 @@ def load_gu_image() -> bytes:
         packed = struct.unpack_from("<I", n, 96 + 4 * i)[0]
         block = n[off : off + packed]
         if n[12] & (1 << i):
-            block = lz4.block.decompress(block, uncompressed_size=size)
+            block = lz4_decompress(block, size)
         memsz = size + (struct.unpack_from("<I", n, 60)[0] if i == 2 else 0)
         struct.pack_into("<8I", data, 64 + 32 * i, 1, len(data), va, va, size, memsz, 7, 0x1000)
         data.extend(block)

@@ -4,10 +4,10 @@ extern crate alloc;
 use core::sync::atomic::{AtomicBool, Ordering};
 use mhgu_sdk::stage::{MapId, StageManager};
 
-/// MHOL-pansion global stage ID for Dunes (Night), relocated from legacy m61 -> m80
-/// to stay completely clear of GU native (0..27), MH4G (28..37), 3U (50..55),
-/// MH4U (60..69), and MHF-Z Frontier (70..79).
-pub const MAP_DUNES_NIGHT: u8 = 80;
+/// MHOL-pansion global stage ID for Dunes (Night), relocated from legacy m61 -> m91
+/// to stay completely clear of GU native (0..27), MH4G (28..37), 3U (50..58/90),
+/// MH4U (60..69), MHF-Z Frontier (70..79), and community mods (80..81).
+pub const MAP_DUNES_NIGHT: u8 = 91;
 
 static READY: AtomicBool = AtomicBool::new(false);
 
@@ -32,7 +32,7 @@ extern "C" fn register_stages() {
             ],
         );
         forge::log::prelude::info!(
-            "mhol-core v1.0.0: registered custom stage m80 (Dunes Night)"
+            "mhol-core v1.5.0: registered custom stage m91 (Dunes Night)"
         );
     }
 }
