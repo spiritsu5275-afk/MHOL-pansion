@@ -11,6 +11,7 @@ mod load_order;
 mod mt_retarget;
 mod nifs;
 mod pak;
+mod rar_stage;
 
 use gu_detect::{auto_discover_candidates, inspect_target};
 use install::{execute_install, InstallMode, InstallPlan, Lang, TextureQuality};
@@ -46,8 +47,8 @@ fn default_recipes_dir() -> PathBuf {
 
 fn print_help() {
     println!(
-        r#"MHOL-pansion One-Click Installer v1.3.0 (Chapter 1)
-Native Win32 GUI + Zero-Unpack Retail IIPS (.ifs) + Zero-Cache Synthesizer (EN & CN)
+        r#"MHOL-pansion One-Click Installer v1.4.0 (Chapter 1)
+Native Win32 GUI + One-Step Direct .rar/.ifs + Zero-Cache Synthesizer (EN & CN)
 
 USAGE:
   mhol-pansion-installer.exe                  Launch native Windows GUI window (EN / 简体中文)
@@ -58,12 +59,13 @@ OPTIONS:
   --lang <en|zh>               UI language (default: en)
   --mode <en-standalone|cn>    en-standalone: auto-installs MIT 0-mhgu-sdk if missing + sorts load_order.txt
                                cn: content-only, reuses existing 0-mhgu-sdk
-  --ol-client <PATH>           Path to legitimate local MHOL 2.0 client (.pak or unpacked) [REQUIRED]
+  --ol-client <PATH>           Path to legitimate local MHOL 2.0 client (.rar / .ifs folder / .pak / unpacked) [REQUIRED]
   --gu-dir <PATH>              Path to MHGURecomp root, Ryujinx mods dir, or Switch SD root [REQUIRED]
   --recipes <PATH>             Path to recipes/ directory (default: auto-detect next to exe)
   --modules <LIST|all>         Comma-separated: estrellian,beetles,aoi (default: all)
   --quality <hd|lite>          Texture profile: hd (PC 2048px) or lite (Mobile/Switch 512px) (default: hd)
   --force                      Force rebuild of all ARCs/quests even when incremental state matches
+  --clean-rar-cache            Delete temporary .mhol-ifs-cache/ after installing from a .rar archive
   --local-asset-cache <PATH>   Optional local pre-built mods/ cache (fast-path retargeting)
   --converter <PATH>           Optional external asset converter binary/script
   --allow-encrypted-pak        Allow metadata/plugin deploy when only encrypted .pak headers are present
@@ -96,7 +98,7 @@ fn parse_modules(spec: &str) -> Vec<String> {
 
 fn run_wizard() -> Result<InstallPlan, String> {
     println!("================================================================");
-    println!("   MHOL-pansion Installer v1.3.0  |  怪物猎人OL 扩展包一键安装器");
+    println!("   MHOL-pansion Installer v1.4.0  |  怪物猎人OL 扩展包一键安装器");
     println!("================================================================\n");
 
     let lang_in = prompt("Choose language / 选择语言 [1=English (default), 2=简体中文]: ");
@@ -161,6 +163,7 @@ fn run_wizard() -> Result<InstallPlan, String> {
         selected_modules: parse_modules(&mod_in),
         allow_encrypted_pak_metadata_only: false,
         force_rebuild_assets: false,
+        clean_rar_cache: false,
         asset_converter: None,
         local_asset_cache: None,
     })
@@ -176,6 +179,7 @@ fn parse_cli(args: &[String]) -> Result<InstallPlan, String> {
     let mut modules_spec = String::from("all");
     let mut allow_enc = false;
     let mut force_rebuild = false;
+    let mut clean_rar_cache = false;
     let mut converter: Option<PathBuf> = None;
     let mut local_cache: Option<PathBuf> = None;
 
@@ -240,6 +244,10 @@ fn parse_cli(args: &[String]) -> Result<InstallPlan, String> {
                 force_rebuild = true;
                 i += 1;
             }
+            "--clean-rar-cache" => {
+                clean_rar_cache = true;
+                i += 1;
+            }
             other => return Err(format!("Unknown argument: {other} (try --help)")),
         }
     }
@@ -257,6 +265,7 @@ fn parse_cli(args: &[String]) -> Result<InstallPlan, String> {
         selected_modules: parse_modules(&modules_spec),
         allow_encrypted_pak_metadata_only: allow_enc,
         force_rebuild_assets: force_rebuild,
+        clean_rar_cache,
         asset_converter: converter,
         local_asset_cache: local_cache,
     })

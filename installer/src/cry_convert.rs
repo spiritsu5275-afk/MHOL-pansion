@@ -86,40 +86,70 @@ pub fn cry_to_gu_vec(x: f32, y: f32, z: f32, scale: f32) -> Vec3 {
     Vec3::new(-x * scale, z * scale, y * scale)
 }
 
-/// Parse CryEngine 3 chunk directory (`CryTek\0\0` or `CrCh` header).
+/// Parse CryEngine 3 chunk directory (`CryTek\0\0` v0x0744/0x0745 or `CrCh` header).
 pub fn inspect_cry_chunks(data: &[u8]) -> Result<Vec<CryChunkHeader>> {
-    ensure!(data.len() >= 16, "file too short to be CryEngine CHR/CGF");
+    ensure!(data.len() >= 20, "file too short to be CryEngine CHR/CGF");
     let is_crytek = data.starts_with(b"CryTek");
     let is_crch = data.starts_with(b"CrCh");
     ensure!(is_crytek || is_crch, "unrecognized CryEngine magic");
 
-    let (table_off, count) = if is_crch {
+    if is_crch {
         let count = u32_le(data, 8)? as usize;
-        let off = u32_le(data, 12)? as usize;
-        (off, count)
-    } else {
-        let off = u32_le(data, 16)? as usize;
-        ensure!(off + 4 <= data.len(), "CryTek chunk table out of range");
-        let count = u32_le(data, off)? as usize;
-        (off + 4, count)
-    };
+        let table_off = u32_le(data, 12)? as usize;
+        let mut out = Vec::with_capacity(count.min(4096));
+        for i in 0..count {
+            let pos = table_off + i * 16;
+            if pos + 16 > data.len() {
+                break;
+            }
+            out.push(CryChunkHeader {
+                chunk_type: u32_le(data, pos)?,
+                version: u32_le(data, pos + 4)?,
+                offset: u32_le(data, pos + 8)? as usize,
+                size: u32_le(data, pos + 12)? as usize,
+            });
+        }
+        return Ok(out);
+    }
+
+    // CryTek\0\0 header: +8 file_type (u32), +12 file_version (0x0744 or 0x0745), +16 table_offset (u32)
+    let file_ver = u32_le(data, 12)?;
+    let off = u32_le(data, 16)? as usize;
+    ensure!(off + 4 <= data.len(), "CryTek chunk table out of range");
+    let count = u32_le(data, off)? as usize;
+    let table_start = off + 4;
+    let entry_size = if file_ver >= 0x0745 { 20usize } else { 16usize };
 
     let mut out = Vec::with_capacity(count.min(4096));
     for i in 0..count {
-        let pos = table_off + i * 16;
-        if pos + 16 > data.len() {
+        let pos = table_start + i * entry_size;
+        if pos + entry_size > data.len() {
             break;
         }
         let chunk_type = u32_le(data, pos)?;
         let version = u32_le(data, pos + 4)?;
         let offset = u32_le(data, pos + 8)? as usize;
-        let size = u32_le(data, pos + 12)? as usize;
+        let size = if entry_size == 20 {
+            u32_le(data, pos + 16)? as usize
+        } else {
+            0
+        };
         out.push(CryChunkHeader {
             chunk_type,
             version,
             offset,
             size,
         });
+    }
+    if entry_size == 16 && !out.is_empty() {
+        let mut sorted_offs: Vec<usize> = out.iter().map(|c| c.offset).collect();
+        sorted_offs.push(data.len());
+        sorted_offs.sort_unstable();
+        for c in &mut out {
+            if let Some(&next) = sorted_offs.iter().find(|&&o| o > c.offset) {
+                c.size = next - c.offset;
+            }
+        }
     }
     Ok(out)
 }

@@ -1,4 +1,4 @@
-# MHOL-pansion v1.3（第一章）— 原生图形窗口 · 直读原版 `.ifs` · 零原作资产一键安装器（中英同步版）
+# MHOL-pansion v1.4（第一章）— 原生图形窗口 · `.rar`/`.ifs` 压缩包一步到位安装器（中英同步版）
 
 基于 `0-mhgu-sdk` 单核架构打造的《怪物猎人 Online》大型模块化 MHGU 扩展包：**中英文共用 100% 同一套二进制、同一套避让号段、存档互通且可跨区联机**，并全面兼容 **MHGU Definitive Edition (v6.0.0+)**、边境、MH4G、MHXR 等主流整合包。
 
@@ -6,7 +6,11 @@
 
 ---
 
-## v1.3 更新亮点
+## v1.4 更新亮点
+- **`.rar` 压缩包一步到位（无需手动解压 `MHO_FullDirectory_Final.rar`，也不依赖私服 `mhobundle`）**：
+  - GUI 新增「**选压缩包...**」按钮，可直接选择 `MHO_FullDirectory_Final.rar`（或选它所在的目录如 `E:\MHOL`）；安装器自动调用 7-Zip / WinRAR / Windows 内置 `tar.exe` 仅提取 `*.ifs` 并直读转换，后续运行秒级命中缓存，也支持勾选「装完删临时 `.ifs`」（`--clean-rar-cache`）释放空间。
+  - 修复真实 MHOL `CryTek v0x0745`（20 字节分块表）`.chr` 解析，已实测直接从 `MHO_FullDirectory_Final.rar` 一次性零缓存合成全部 9 个怪物 ARC、5 个怪物图标、9 个任务与 `m80` 地图！
+  - GUI 改为后台线程执行并实时刷新日志，解压 15 GB 压缩包期间窗口零卡死。
 - **纯 Rust 直读原版 MHOL 2.0 IIPS `.ifs`（`nifs`）压缩包（零解包、零外部 DLL）**：
   - 玩家解压 `MHO_FullDirectory_Final.rar`（或运行 `mhobundle.exe` 安装完游戏）后，直接选择包含 `Bin\Client\IIPS\iipsdownload\base_000*.ifs` 的原版游戏目录即可，**无需再手动解包 20-30 GB `.ifs`**！
   - 修复真实 MHOL 2.0 客户端怪物路径校验（`em013a.chr` / `em013_skeleton.chr`、`em049.chr` / `em049_u01`、`em010_u02.chr`），放宽递归深度，并自动识别未解压的 `MHO_FullDirectory_Final.rar` 给出明确中文/英文提示。

@@ -9,13 +9,14 @@ use crate::mt_retarget::{
     synthesize_quest_from_gu_template,
 };
 use crate::pak::{ClientIndex, ClientKind};
+use crate::rar_stage::prepare_client_source;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "1.3.0";
+pub const VERSION: &str = "1.4.0";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -55,6 +56,7 @@ pub struct InstallPlan {
     pub selected_modules: Vec<String>,
     pub allow_encrypted_pak_metadata_only: bool,
     pub force_rebuild_assets: bool,
+    pub clean_rar_cache: bool,
     pub asset_converter: Option<PathBuf>,
     /// Optional local pre-converted staging/mods root to fast-path retarget ARCs/quests/audio/gear.
     pub local_asset_cache: Option<PathBuf>,
@@ -284,7 +286,7 @@ pub fn execute_install_with_log(
     let quests_spec = QuestsSpecFile::load(&plan.recipes_dir).ok();
     let monsters_spec = MonstersSpecFile::load(&plan.recipes_dir).ok();
 
-    // 1. Legal MHOL client ownership verification (Zero-Asset compliance gate)
+    // 1. One-step archive staging (.rar/.7z -> .mhol-ifs-cache) + legal client verification
     log(if zh {
         format!(
             "[1/5] 正在校验本机合法 MHOL 客户端: {}",
@@ -296,7 +298,8 @@ pub fn execute_install_with_log(
             plan.ol_client_dir.display()
         )
     });
-    let idx = ClientIndex::open(&plan.ol_client_dir)?;
+    let staged_rar = prepare_client_source(&plan.ol_client_dir, zh, log)?;
+    let idx = ClientIndex::open(&staged_rar.effective_client_dir)?;
     let req_pairs: Vec<(&str, &[&str])> = modules
         .iter()
         .map(|m| (m.as_str(), module_ol_requirements(m)))
@@ -685,6 +688,17 @@ pub fn execute_install_with_log(
     let state_json = serde_json::to_string_pretty(&state).map_err(|e| e.to_string())? + "\n";
     fs::write(mods_dir.join("mhol-core/.mhol-pansion-state.json"), state_json)
         .map_err(|e| format!("write state: {e}"))?;
+
+    if plan.clean_rar_cache {
+        if let Some(cache_dir) = &staged_rar.cache_dir_created {
+            let _ = fs::remove_dir_all(cache_dir);
+            log(if zh {
+                format!("      已清理临时 .ifs 缓存目录: {}", cache_dir.display())
+            } else {
+                format!("      Cleaned temporary .ifs cache: {}", cache_dir.display())
+            });
+        }
+    }
 
     log(if zh {
         format!(

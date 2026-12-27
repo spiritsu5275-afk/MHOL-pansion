@@ -1,4 +1,4 @@
-# MHOL-pansion v1.3 (Chapter 1) — Direct Retail `.ifs` & Zero-Asset One-Click Installer
+# MHOL-pansion v1.4 (Chapter 1) — One-Step Direct `.rar` / `.ifs` Zero-Asset Installer
 
 Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Generations Ultimate (MHGU v1.4)** on **MHGURecomp (PC/Mobile)**, **Ryujinx/Eden**, and **Nintendo Switch** — with full **host/client multiplayer sync**, **complete English & Chinese localization**, and **zero-conflict coexistence with MHGU Definitive Edition (v6.0.0+) and Frontier/MH4U/MHXR mods**.
 
@@ -6,7 +6,8 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 
 ---
 
-## What's New in v1.3
+## What's New in v1.4
+- **One-Step Direct from `MHO_FullDirectory_Final.rar`**: Pick `MHO_FullDirectory_Final.rar` (or its folder) directly in the GUI (`Pick .rar...` button)! Auto-extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache (optional `Clean .ifs cache` / `--clean-rar-cache`), fixes real CryEngine `CryTek v0x0745` 20-byte chunk parsing for all 9 real MHOL monsters, and runs on a background thread so the GUI stays 100% responsive.
 - **Pure-Rust Zero-Unpack Retail MHOL 2.0 `.ifs` (`nifs`) Reader**: Streams directly from `Bin\Client\IIPS\iipsdownload\base_*.ifs` / `high_*.ifs` / `patch_*.ifs` (no `ifs2.dll`, no 20 GB unpacking required!). Fixed real MHOL 2.0 asset paths (`em013a.chr`, `em049.chr`, `em010_u02.chr`) and added clear detection for unextracted `MHO_FullDirectory_Final.rar`.
 - **Pure-Rust Zero-Cache Synthesis Engine**:
   - Synthesizes custom stage **`m80` (Dunes Night)** directly from your local MHGU `romfs` (`m01n`/`m01`).

@@ -1,4 +1,4 @@
-# MHOL-pansion (Chapter 1 — v1.3)
+# MHOL-pansion (Chapter 1 — v1.4)
 
 > **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
 
@@ -19,7 +19,7 @@
 - **Automatic `0-mhgu-sdk` Setup (EN Standalone Mode)** — automatically deploys the bundled MIT-licensed `0-mhgu-sdk` runtime if missing, checks **MHGU Definitive Edition** compatibility, and writes a clean `load_order.txt` without breaking your other mods.
 - **100% Identical EN & CN Binaries** — English and Chinese players share the exact same `.nro` plugins, global IDs, save compatibility, and cross-region online multiplayer (`MRS1` netcode).
 - **Zero-Conflict Coexistence** — verified side-by-side against **MHGU Definitive Edition (v6.0.0+)**, **Frontier**, **MH4G**, **MHXR**, and utility mods (**0 ID conflicts**).
-- **Pure-Rust Zero-Unpack Retail `.ifs` & Zero-Cache Synthesis** — streams CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` assets **directly from untouched retail MHOL 2.0 IIPS `.ifs` archives** (`base_000*.ifs` / `high_*.ifs` / `patch_*.ifs`, no external unpacker or `ifs2.dll` needed!), and synthesizes custom stage `m80` (Dunes Night) + all 9 Chapter 1 quests (`q16000101–q16000302`) directly from your local MHGU `romfs`.
+- **One-Step Direct from `MHO_FullDirectory_Final.rar` (Zero Manual Extraction!)** — just pick `MHO_FullDirectory_Final.rar` (or the folder containing it) in the GUI! Automatically extracts only `*.ifs` via 7-Zip / WinRAR / Windows built-in `tar.exe` into a reusable cache, streams CryEngine `.chr` / `.mtl` / `.dds` / `.png` / `.fsb` assets directly out of retail Tencent IIPS `.ifs` archives (no `ifs2.dll` needed!), and synthesizes `m80` + all 9 quests directly from your local MHGU `romfs`.
 - **PC HD & Mobile/Switch Lite Profiles** — switch between full **2048px HD** textures and **512px Lite** textures for low-VRAM devices, with incremental caching for instant plugin updates.
 
 ---
@@ -42,10 +42,11 @@
    - **MHGURecomp** (PC / Mobile — recommended; use **v0.22.4+** if playing alongside **MHGU Definitive Edition v6.0.0+**) with **MHGU-Forge** enabled.
    - **Ryujinx / Eden** emulator (`mods/contents/0100770008dd8000` + MHGU-Forge).
    - **Nintendo Switch** (Atmosphère `atmosphere/contents/0100770008dd8000` + MHGU-Forge).
-2. **Your own legitimate local *Monster Hunter Online (MHOL 2.0)* client folder** — either:
-   - The **extracted retail MHOL 2.0 client folder** (e.g. extracted `MHO_FullDirectory_Final.rar` → `TencentGame\Monster Hunter Online` containing `Bin\Client\IIPS\iipsdownload\base_000*.ifs` — **you do NOT need to unpack `.ifs` files!**), **OR**
+2. **Your own legitimate local *Monster Hunter Online (MHOL 2.0)* client** — any of the following works in **one step**:
+   - **Directly select `MHO_FullDirectory_Final.rar`** (15 GB archive, e.g. from archive.org — **you do NOT need to manually extract the `.rar` or unpack `.ifs`!** The installer extracts only `*.ifs` automatically using 7-Zip, WinRAR, or Windows 10/11's built-in `tar.exe`), **OR**
+   - An already extracted retail MHOL 2.0 folder (`Bin\Client\IIPS\iipsdownload\base_000*.ifs`), **OR**
    - An already unpacked MHOL directory (`objects/characters/monster/...`).
-   > Note: If you still have `MHO_FullDirectory_Final.rar` compressed on disk, extract the `.rar` first (or finish running `mhobundle.exe`) so the `base_000*.ifs` archives are present. This project distributes **zero** copyrighted Capcom or Tencent MHOL game assets.
+   > This project distributes **zero** copyrighted Capcom or Tencent MHOL game assets. Everything is converted locally on your PC.
 3. **MHGU local `romfs`** (`<MHGURecomp>/data/romfs/nativeNX`) — already present in standard MHGURecomp installations; used locally to synthesize stage `m80` and quest templates.
 
 ---
@@ -55,8 +56,8 @@
 ### Method 1: One-Click GUI Installer (Recommended for Most Players)
 
 1. **Download the latest release** from the [GitHub Releases](https://github.com/spiritsu5275-afk/MHOL-pansion/releases) page:
-   - Download **`MHOL-pansion-1.3-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
-2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.3\`).
+   - Download **`MHOL-pansion-1.4-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
+2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.4\`).
    - Make sure `mhol-pansion-installer.exe` stays next to the `recipes\` folder.
 3. **Double-click `mhol-pansion-installer.exe`** to open the native Windows installer window.
 4. **Choose your language & install mode**:
@@ -64,13 +65,14 @@
    - **English players**: keep **`EN Standalone`** selected. This automatically installs the bundled MIT-licensed `0-mhgu-sdk` if you do not have it yet, checks for **MHGU Definitive Edition**, and sorts `load_order.txt`.
    - **Chinese community players (existing SDK users)**: choose **`CN Ecosystem`** to install only `mhol-*` content modules without touching your existing `0-mhgu-sdk`.
 5. **Select your folders**:
-   - **Legitimate Local MHOL 2.0 Client Folder**: click **Browse...** and pick your local MHOL 2.0 client directory (the retail folder containing `Bin\Client\IIPS\iipsdownload\base_000*.ifs`, or an unpacked folder).
+   - **Legitimate Local MHOL 2.0 Client**: click **`Pick .rar...`** to select `MHO_FullDirectory_Final.rar` directly, OR click **`Folder...`** to select the folder containing it (or an already extracted `.ifs` / unpacked directory).
    - **Target MHGU Folder**: click **Browse...** and pick your **MHGURecomp root folder** (the folder containing `mhgurecomp.exe` and `mods\`), or your Ryujinx/Switch mods directory.
    - Check the **Status line** underneath — it immediately confirms your detected platform (`MhguRecomp` / `EmulatorModsDir` / `SwitchAtmosphere`), `romfs`, `Forge`, `SDK`, and `MHGU-DE` status.
 6. **Pick modules & texture profile**:
    - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` and `mhol-maps` (`m80`) are managed automatically as dependencies.
    - Select **PC High-Res (HD)** for desktop PCs, or **Mobile / Switch (Lite)** for lower VRAM usage (`512px` textures).
-7. **Click `Install / Update MHOL-pansion v1.3`**:
+7. **Click `Install / Update MHOL-pansion v1.4`**:
+   - Runs in a background thread so the window stays responsive while showing live progress logs (first run from `.rar` takes ~2–3 minutes; future runs hit the cache in seconds! Optionally check **`Clean .ifs cache`** to remove temporary extracted `.ifs` files after install).
    - Watch the live log complete all 5 steps (`[1/5]` client verification → `[2/5]` coexistence check → `[3/5]` SDK check → `[4/5]` plugin/table/stage/quest/monster synthesis → `[5/5]` `load_order.txt` update).
 8. **Launch MHGU!**
    - Open the **Hunters Hub** (G★3 / G★4 / EX tabs) to accept the new MHOL quests and forge the new weapons & armor at the Smithy.
@@ -103,6 +105,7 @@ For scripted installs, Steam Deck / Proton, or power users:
 | `--modules <LIST\|all>` | `all` (default) or comma-separated subset: `estrellian`, `beetles`, `aoi`. |
 | `--quality <hd\|lite>` | `hd` (PC 2048px, default) or `lite` (Mobile/Switch 512px). |
 | `--force` | Force full asset rebuild instead of reusing the incremental build cache. |
+| `--clean-rar-cache` | Delete temporary `.mhol-ifs-cache/` after installing from a `.rar` archive. |
 | `--help` | Show full CLI usage. |
 
 ---

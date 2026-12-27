@@ -101,7 +101,7 @@ def test_en_standalone_pak_and_de_coexist(tmp: Path):
     assert "MHGU-Definitive-Edition" in lo, lo
     assert lo.index("mhol-core") < lo.index("mhol-maps") < lo.index("mhol-estrellian"), lo
     state = json.loads((gu_dir / "mods/mhol-core/.mhol-pansion-state.json").read_text("utf-8"))
-    assert state["version"] == "1.3.0" and state["mode"] == "EnStandalone"
+    assert state["version"] == "1.4.0" and state["mode"] == "EnStandalone"
     print("PASS [E2E-2] EN Standalone (.pak stream index + DE detect + auto MIT SDK + load_order)")
 
 
