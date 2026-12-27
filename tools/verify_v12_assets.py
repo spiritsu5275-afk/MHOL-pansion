@@ -168,19 +168,23 @@ def test_zero_cache_pipeline():
         fsb_data = make_synthetic_fsb5_pcm16()
 
         with ZipFile(ol_dir / "GameData/Objects.pak", "w", compression=ZIP_DEFLATED) as zf:
-            for base_dir, stem in [
-                ("objects/characters/monster/em013", "em013"),
-                ("objects/characters/monster/em013_u01", "em013_u01"),
-                ("objects/characters/monster/em013_u02", "em013_u02"),
-                ("objects/characters/monster/em049", "em049"),
-                ("objects/characters/monster/em049_u01", "em049_u01"),
-                ("objects/characters/monster/em051", "em051"),
+            for base_dir, chr_name, mtl_name, icon_rel in [
+                ("objects/characters/monster/em013", "em013a", "em013", "libs/ui/flashassets/images/illustratebook/monstericon/60130_xinglong.png"),
+                ("objects/characters/monster/em013_u01", "em013_u01", "em013_u01", "libs/ui/flashassets/images/battlegroundicon/60131.png"),
+                ("objects/characters/monster/em013_u02", "em013_u02", "em013_u02", "libs/ui/flashassets/images/battlegroundicon/60132.png"),
+                ("objects/characters/monster/em049", "em049", "em049", "libs/ui/flashassets/images/battlegroundicon/60490.png"),
+                ("objects/characters/monster/em049_u01", "em049_u01", "em049_u01_d1", "libs/ui/flashassets/images/battlegroundicon/60491.png"),
+                ("objects/characters/monster/em010_u02", "em010_u02", "em010_u02", "libs/ui/flashassets/images/battlegroundicon/60102.png"),
             ]:
-                zf.writestr(f"{base_dir}/{stem}.chr", chr_data)
-                zf.writestr(f"{base_dir}/{stem}.mtl", f'<Material><Texture File="{base_dir}/{stem}_diff.dds"/></Material>')
-                zf.writestr(f"{base_dir}/{stem}_diff.dds", dds_data)
-                zf.writestr(f"{base_dir}/{stem}.fsb", fsb_data)
-                zf.writestr(f"ui/icon/monster/{stem}.png", png_data)
+                zf.writestr(f"{base_dir}/{chr_name}.chr", chr_data)
+                zf.writestr(f"{base_dir}/{mtl_name}.mtl", f'<Material><Texture File="{base_dir}/{chr_name}_diff.dds"/></Material>')
+                zf.writestr(f"{base_dir}/{chr_name}_diff.dds", dds_data)
+                zf.writestr(f"{base_dir}/{chr_name}.fsb", fsb_data)
+                zf.writestr(icon_rel, png_data)
+            zf.writestr("objects/characters/monster/em013/em013_skeleton.chr", chr_data)
+            zf.writestr("objects/characters/monster/em013_u01/em013_hair_diff.dds", dds_data)
+            zf.writestr("objects/characters/monster/em049/em049_skeleton.chr", chr_data)
+            zf.writestr("objects/characters/monster/em049_u01/em049_u01_uvmap2.dds", dds_data)
 
         # Stage ONLY vanilla GU romfs templates (ZERO OL caches!)
         gu_dir = tmp / "gu_target"

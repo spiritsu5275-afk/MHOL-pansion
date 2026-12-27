@@ -53,12 +53,13 @@ def test_en_standalone_pak_and_de_coexist(tmp: Path):
     ol_pak_dir.mkdir(parents=True)
     with ZipFile(ol_pak_dir / "Objects_Monster.pak", "w", compression=ZIP_STORED) as zf:
         for rel in (
-            "objects/characters/monster/em013/em013.chr",
-            "objects/characters/monster/em013_u01/em013_u01.chr",
-            "objects/characters/monster/em013_u02/em013_u02.chr",
+            "objects/characters/monster/em013/em013a.chr",
+            "objects/characters/monster/em013/em013_skeleton.chr",
+            "objects/characters/monster/em013_u01/em013_hair_diff.dds",
             "objects/characters/monster/em049/em049.chr",
-            "objects/characters/monster/em049_u01/em049_u01.chr",
-            "objects/characters/monster/em051/em051.chr",
+            "objects/characters/monster/em049/em049_skeleton.chr",
+            "objects/characters/monster/em049_u01/em049_u01_uvmap2.dds",
+            "objects/characters/monster/em010_u02/em010_u02.chr",
         ):
             zf.writestr(rel, b"CryTek")
 
@@ -100,7 +101,7 @@ def test_en_standalone_pak_and_de_coexist(tmp: Path):
     assert "MHGU-Definitive-Edition" in lo, lo
     assert lo.index("mhol-core") < lo.index("mhol-maps") < lo.index("mhol-estrellian"), lo
     state = json.loads((gu_dir / "mods/mhol-core/.mhol-pansion-state.json").read_text("utf-8"))
-    assert state["version"] == "1.2.0" and state["mode"] == "EnStandalone"
+    assert state["version"] == "1.3.0" and state["mode"] == "EnStandalone"
     print("PASS [E2E-2] EN Standalone (.pak stream index + DE detect + auto MIT SDK + load_order)")
 
 
@@ -108,8 +109,9 @@ def test_cn_ecosystem_unpacked_preserves_sdk(tmp: Path):
     ol_unpacked = tmp / "ol_unpacked/Backups/Rebuild_20261212/raw"
     for rel in (
         "objects/characters/monster/em049/em049.chr",
-        "objects/characters/monster/em049_u01/em049_u01.chr",
-        "objects/characters/monster/em051/em051.chr",
+        "objects/characters/monster/em049/em049_skeleton.chr",
+        "objects/characters/monster/em049_u01/em049_u01_uvmap2.dds",
+        "objects/characters/monster/em010_u02/em010_u02.chr",
     ):
         p = ol_unpacked / rel
         p.parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,9 @@
-//! Legal MHOL client verification & zero-unpack CryEngine PAK / unpacked directory reader.
-//! Strictly verifies the user owns a legitimate local MHOL client and supports direct
-//! streaming reads (Stored + Deflate) plus optional user-supplied PAK decryption config
-//! (`pak_decrypt.json`, zero hardcoded proprietary keys) without unpacking 20-30 GB to disk.
+//! Legal MHOL client verification & zero-unpack archive reader supporting:
+//! 1. Retail Tencent MHOL 2.0 IIPS `nifs` (`.ifs`) archives (`base_*.ifs`, `high_*.ifs`, `patch_*.ifs`)
+//! 2. Standard CryEngine `.pak` (ZIP Stored + Deflate) archives (+ optional `pak_decrypt.json`)
+//! 3. Unpacked MHOL client directories (`objects/characters/monster/...`)
+//! Strictly verifies the user owns a legitimate local MHOL client without unpacking 15-30 GB to disk.
+use crate::nifs::{NifsEntry, extract_nifs_entry, index_nifs_file};
 use flate2::read::DeflateDecoder;
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -11,9 +13,10 @@ use std::path::{Path, PathBuf};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ClientKind {
+    NifsArchive { ifs_count: usize, base_ifs_count: usize },
     PakArchive { pak_count: usize, encrypted_paks: usize },
     UnpackedDirectory,
-    Hybrid { pak_count: usize, encrypted_paks: usize },
+    Hybrid { pak_count: usize, ifs_count: usize, encrypted_paks: usize },
 }
 
 #[derive(Debug, Clone)]
@@ -22,10 +25,10 @@ pub struct ClientProbe {
     pub indexed_files: usize,
     pub verified_modules: Vec<String>,
     pub missing_by_module: Vec<(String, Vec<String>)>,
+    pub has_unextracted_rar: bool,
+    pub has_base_ifs: bool,
 }
 
-/// Optional user-supplied decryption config (`pak_decrypt.json`) for encrypted local PAK containers.
-/// Never bundles proprietary keys; users who own a legal encrypted client may supply a local key file.
 #[derive(Debug, Clone, Deserialize)]
 pub struct PakDecryptConfig {
     #[serde(default)]
@@ -63,13 +66,17 @@ impl PakDecryptConfig {
 pub struct ClientIndex {
     entries: HashMap<String, SourceLoc>,
     pub pak_count: usize,
+    pub ifs_count: usize,
+    pub base_ifs_count: usize,
     pub encrypted_paks: usize,
+    pub has_unextracted_rar: bool,
     decrypt_xor: Option<Vec<u8>>,
 }
 
 #[derive(Debug, Clone)]
 pub enum SourceLoc {
     Disk(PathBuf),
+    Nifs(NifsEntry),
     Pak {
         pak_path: PathBuf,
         local_header_offset: u64,
@@ -173,8 +180,30 @@ fn index_pak_file(pak_path: &Path, out: &mut HashMap<String, SourceLoc>) -> Resu
     Ok(any_encrypted)
 }
 
-fn scan_dir(root: &Path, dir: &Path, depth: usize, idx: &mut ClientIndex) {
-    if depth > 8 {
+fn ifs_sort_key(path: &Path) -> (u8, String) {
+    let fname = path
+        .file_name()
+        .map(|s| s.to_string_lossy().to_ascii_lowercase())
+        .unwrap_or_default();
+    // Load order matching MHOL IIPSFileList: base_*.ifs -> high_*.ifs -> patch_*.ifs
+    let tier = if fname.starts_with("base_") {
+        0
+    } else if fname.starts_with("high_") {
+        1
+    } else {
+        2
+    };
+    (tier, fname)
+}
+
+fn scan_dir(
+    root: &Path,
+    dir: &Path,
+    depth: usize,
+    idx: &mut ClientIndex,
+    ifs_files: &mut Vec<PathBuf>,
+) {
+    if depth > 14 {
         return;
     }
     let Ok(rd) = fs::read_dir(dir) else {
@@ -186,14 +215,21 @@ fn scan_dir(root: &Path, dir: &Path, depth: usize, idx: &mut ClientIndex) {
             continue;
         };
         if ft.is_dir() {
-            scan_dir(root, &p, depth + 1, idx);
+            scan_dir(root, &p, depth + 1, idx, ifs_files);
         } else if ft.is_file() {
             let ext = p
                 .extension()
                 .and_then(|s| s.to_str())
                 .map(|s| s.to_ascii_lowercase())
                 .unwrap_or_default();
-            if ext == "pak" {
+            if ext == "ifs" {
+                ifs_files.push(p);
+            } else if ext == "rar" || ext == "7z" {
+                let len = ent.metadata().map(|m| m.len()).unwrap_or(0);
+                if len > 1_000_000_000 {
+                    idx.has_unextracted_rar = true;
+                }
+            } else if ext == "pak" {
                 idx.pak_count += 1;
                 if let Ok(enc) = index_pak_file(&p, &mut idx.entries) {
                     if enc {
@@ -229,10 +265,33 @@ impl ClientIndex {
         let mut idx = Self {
             entries: HashMap::new(),
             pak_count: 0,
+            ifs_count: 0,
+            base_ifs_count: 0,
             encrypted_paks: 0,
+            has_unextracted_rar: false,
             decrypt_xor,
         };
-        scan_dir(root, root, 0, &mut idx);
+        let mut ifs_files = Vec::new();
+        scan_dir(root, root, 0, &mut idx, &mut ifs_files);
+
+        // Index Tencent IIPS `.ifs` archives in canonical base -> high -> patch priority order
+        ifs_files.sort_by_key(|p| ifs_sort_key(p));
+        let mut nifs_map = HashMap::new();
+        for ifs_path in &ifs_files {
+            idx.ifs_count += 1;
+            if ifs_path
+                .file_name()
+                .is_some_and(|n| n.to_string_lossy().to_ascii_lowercase().starts_with("base_"))
+            {
+                idx.base_ifs_count += 1;
+            }
+            let _ = index_nifs_file(ifs_path, &mut nifs_map);
+        }
+        for (k, entry) in nifs_map {
+            // Loose unpacked disk files override .ifs if both exist
+            idx.entries.entry(k).or_insert(SourceLoc::Nifs(entry));
+        }
+
         Ok(idx)
     }
 
@@ -262,7 +321,6 @@ impl ClientIndex {
         self.locate(logical_path).is_some()
     }
 
-    /// List all indexed logical paths containing `prefix` and ending with `ext` (case-insensitive).
     pub fn list_matching(&self, prefix: &str, ext: &str) -> Vec<String> {
         let p = norm(prefix);
         let e = ext.to_ascii_lowercase();
@@ -277,13 +335,14 @@ impl ClientIndex {
         out
     }
 
-    /// Stream-read an asset directly from disk or inside a CryEngine `.pak` (Stored / Deflate).
+    /// Stream-read an asset directly from disk, Tencent `.ifs` (`nifs`), or CryEngine `.pak`.
     pub fn read_bytes(&self, logical_path: &str) -> Result<Vec<u8>, String> {
         let loc = self
             .locate(logical_path)
             .ok_or_else(|| format!("Asset not found in MHOL client: {logical_path}"))?;
         match loc {
             SourceLoc::Disk(p) => fs::read(p).map_err(|e| format!("read {}: {e}", p.display())),
+            SourceLoc::Nifs(entry) => extract_nifs_entry(entry, logical_path),
             SourceLoc::Pak {
                 pak_path,
                 local_header_offset,
@@ -337,14 +396,19 @@ impl ClientIndex {
 
     pub fn probe(&self, selected_modules: &[(&str, &[&str])]) -> ClientProbe {
         let has_disk = self.entries.values().any(|v| matches!(v, SourceLoc::Disk(_)));
-        let kind = match (self.pak_count > 0, has_disk) {
-            (true, false) => ClientKind::PakArchive {
+        let kind = match (self.ifs_count > 0, self.pak_count > 0, has_disk) {
+            (true, false, false) => ClientKind::NifsArchive {
+                ifs_count: self.ifs_count,
+                base_ifs_count: self.base_ifs_count,
+            },
+            (false, true, false) => ClientKind::PakArchive {
                 pak_count: self.pak_count,
                 encrypted_paks: self.encrypted_paks,
             },
-            (false, _) => ClientKind::UnpackedDirectory,
-            (true, true) => ClientKind::Hybrid {
+            (false, false, _) => ClientKind::UnpackedDirectory,
+            _ => ClientKind::Hybrid {
                 pak_count: self.pak_count,
+                ifs_count: self.ifs_count,
                 encrypted_paks: self.encrypted_paks,
             },
         };
@@ -370,6 +434,8 @@ impl ClientIndex {
             indexed_files: self.entries.len(),
             verified_modules: verified,
             missing_by_module,
+            has_unextracted_rar: self.has_unextracted_rar,
+            has_base_ifs: self.base_ifs_count > 0,
         }
     }
 }

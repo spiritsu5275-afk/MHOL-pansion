@@ -310,9 +310,9 @@ fn apply_language(ui: &UiHandles) {
     set_text(
         ui.hwnd as HWND,
         if zh {
-            "MHOL-pansion v1.2 一键安装器 (零原作资产 · 零缓存本地合成 · 中英同步)"
+            "MHOL-pansion v1.3 一键安装器 (直读原版 .ifs · 零原作资产 · 中英同步)"
         } else {
-            "MHOL-pansion v1.2 One-Click Installer (Zero-Asset · Zero-Cache · EN & CN)"
+            "MHOL-pansion v1.3 One-Click Installer (Direct Retail .ifs · Zero-Asset · EN & CN)"
         },
     );
     set_text(
@@ -343,9 +343,9 @@ fn apply_language(ui: &UiHandles) {
     set_text(
         ui.lbl_ol as HWND,
         if zh {
-            "本机合法 MHOL 2.0 客户端目录 (.pak 或已解包):"
+            "本机合法 MHOL 2.0 客户端目录 (原版 .ifs / .pak / 已解包):"
         } else {
-            "Legitimate Local MHOL 2.0 Client Folder (.pak or unpacked):"
+            "Legitimate Local MHOL 2.0 Client Folder (retail .ifs / .pak / unpacked):"
         },
     );
     set_text(
@@ -395,7 +395,7 @@ fn apply_language(ui: &UiHandles) {
     );
     set_text(
         ui.btn_install as HWND,
-        if zh { "一键安装 / 更新 MHOL-pansion v1.2" } else { "Install / Update MHOL-pansion v1.2" },
+        if zh { "一键安装 / 更新 MHOL-pansion v1.3" } else { "Install / Update MHOL-pansion v1.3" },
     );
     refresh_gu_status(ui);
 }
@@ -511,11 +511,11 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam
                     }) {
                         Ok(()) => {
                             let t = wide(if zh {
-                                "MHOL-pansion v1.2 安装成功！"
+                                "MHOL-pansion v1.3 安装成功！"
                             } else {
-                                "MHOL-pansion v1.2 installed successfully!"
+                                "MHOL-pansion v1.3 installed successfully!"
                             });
-                            let c = wide("MHOL-pansion v1.2");
+                            let c = wide("MHOL-pansion v1.3");
                             unsafe { MessageBoxW(hwnd, t.as_ptr(), c.as_ptr(), 0x40) };
                         }
                         Err(e) => {
@@ -557,7 +557,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         };
         RegisterClassW(&wc);
 
-        let title = wide("MHOL-pansion v1.2 One-Click Installer");
+        let title = wide("MHOL-pansion v1.3 One-Click Installer");
         let hwnd = CreateWindowExW(
             0,
             cls.as_ptr(),
@@ -680,7 +680,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         apply_language(&handles);
         append_log(
             edt_log,
-            "Ready (v1.2). Select your legitimate MHOL 2.0 client folder and MHGU folder, then click Install.",
+            "Ready (v1.3). Select your retail MHOL 2.0 client (.ifs / unpacked) and MHGU folder, then click Install.",
         );
         *UI.lock().unwrap() = Some(handles);
 

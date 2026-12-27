@@ -15,7 +15,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "1.2.0";
+pub const VERSION: &str = "1.3.0";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -72,16 +72,21 @@ struct InstallState {
 
 pub fn module_ol_requirements(id: &str) -> &'static [&'static str] {
     match id {
+        // Real MHOL 2.0 client asset paths (verified against retail IIPS .ifs & unpacked Rebuild):
+        // - Estrellian base & variants share em013a.chr + em013_skeleton.chr with variant textures
+        // - Lightenna & Poikilos share em049.chr + em049_skeleton.chr with em049_u01 textures
+        // - Gonngenn Hermitaur is em010_u02 in MHOL (GU em151_02)
         "mhol-estrellian" => &[
-            "objects/characters/monster/em013/em013.chr",
-            "objects/characters/monster/em013_u01/em013_u01.chr",
-            "objects/characters/monster/em013_u02/em013_u02.chr",
+            "objects/characters/monster/em013/em013a.chr",
+            "objects/characters/monster/em013/em013_skeleton.chr",
+            "objects/characters/monster/em013_u01/em013_hair_diff.dds",
         ],
         "mhol-beetles" => &[
             "objects/characters/monster/em049/em049.chr",
-            "objects/characters/monster/em049_u01/em049_u01.chr",
+            "objects/characters/monster/em049/em049_skeleton.chr",
+            "objects/characters/monster/em049_u01/em049_u01_uvmap2.dds",
         ],
-        "mhol-aoi-hermitaur" => &["objects/characters/monster/em051/em051.chr"],
+        "mhol-aoi-hermitaur" => &["objects/characters/monster/em010_u02/em010_u02.chr"],
         _ => &[],
     }
 }
@@ -300,6 +305,15 @@ pub fn execute_install_with_log(
     let probe = idx.probe(&req_pairs);
 
     match probe.kind {
+        ClientKind::NifsArchive {
+            ifs_count,
+            base_ifs_count,
+        } => {
+            log(format!(
+                "      Client type: Retail MHOL IIPS .ifs archives ({ifs_count} .ifs, base={base_ifs_count}, indexed={})",
+                probe.indexed_files
+            ));
+        }
         ClientKind::PakArchive {
             pak_count,
             encrypted_paks,
@@ -317,10 +331,11 @@ pub fn execute_install_with_log(
         }
         ClientKind::Hybrid {
             pak_count,
+            ifs_count,
             encrypted_paks,
         } => {
             log(format!(
-                "      Client type: Hybrid PAK+Unpacked ({pak_count} .pak, encrypted={encrypted_paks}, indexed={})",
+                "      Client type: Hybrid (.ifs={ifs_count}, .pak={pak_count}, encrypted={encrypted_paks}, indexed={})",
                 probe.indexed_files
             ));
         }
@@ -348,11 +363,17 @@ pub fn execute_install_with_log(
             for (m, miss) in &probe.missing_by_module {
                 msg.push_str(&format!("  - {m}: {}\n", miss.join(", ")));
             }
-            if encrypted_only {
+            if probe.has_unextracted_rar && !probe.has_base_ifs {
                 msg.push_str(if zh {
-                    "提示：检测到加密 .pak 文件，请指向已解包的合法 MHOL 2.0 客户端目录（或提供本地 pak_decrypt.json）。\n"
+                    "\n提示：检测到该目录下存在未解压的大型 .rar/.7z 客户端压缩包（例如 MHO_FullDirectory_Final.rar），且当前 iipsdownload/ 中缺少 base_000*.ifs 基础数据！\n请先解压压缩包（或运行 mhobundle.exe 安装完成后，选择包含 base_000*.ifs 的游戏目录；无需手动解包 .ifs，安装器会直接流式读取 .ifs！）。\n"
                 } else {
-                    "Hint: Encrypted .pak files detected. Please point to your unpacked MHOL 2.0 client directory (or supply local pak_decrypt.json).\n"
+                    "\nHint: Detected an unextracted MHOL client archive (e.g. MHO_FullDirectory_Final.rar) and missing base_000*.ifs packages!\nPlease extract the .rar first (or finish running mhobundle.exe and select the installed Game / TencentGame\\Monster Hunter Online folder containing base_000*.ifs — you do NOT need to unpack .ifs files!).\n"
+                });
+            } else if encrypted_only {
+                msg.push_str(if zh {
+                    "\n提示：检测到加密 .pak 文件，请指向含 base_*.ifs 的原版客户端或已解包目录。\n"
+                } else {
+                    "\nHint: Encrypted .pak files detected. Please point to your retail IIPS (.ifs) or unpacked MHOL 2.0 client directory.\n"
                 });
             }
             return Err(msg);

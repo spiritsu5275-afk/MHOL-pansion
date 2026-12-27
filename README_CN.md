@@ -1,4 +1,4 @@
-# MHOL-pansion v1.2（第一章）— 原生图形窗口 · 零原作资产/零缓存一键安装器（中英同步版）
+# MHOL-pansion v1.3（第一章）— 原生图形窗口 · 直读原版 `.ifs` · 零原作资产一键安装器（中英同步版）
 
 基于 `0-mhgu-sdk` 单核架构打造的《怪物猎人 Online》大型模块化 MHGU 扩展包：**中英文共用 100% 同一套二进制、同一套避让号段、存档互通且可跨区联机**，并全面兼容 **MHGU Definitive Edition (v6.0.0+)**、边境、MH4G、MHXR 等主流整合包。
 
@@ -6,7 +6,10 @@
 
 ---
 
-## v1.2 更新亮点
+## v1.3 更新亮点
+- **纯 Rust 直读原版 MHOL 2.0 IIPS `.ifs`（`nifs`）压缩包（零解包、零外部 DLL）**：
+  - 玩家解压 `MHO_FullDirectory_Final.rar`（或运行 `mhobundle.exe` 安装完游戏）后，直接选择包含 `Bin\Client\IIPS\iipsdownload\base_000*.ifs` 的原版游戏目录即可，**无需再手动解包 20-30 GB `.ifs`**！
+  - 修复真实 MHOL 2.0 客户端怪物路径校验（`em013a.chr` / `em013_skeleton.chr`、`em049.chr` / `em049_u01`、`em010_u02.chr`），放宽递归深度，并自动识别未解压的 `MHO_FullDirectory_Final.rar` 给出明确中文/英文提示。
 - **纯 Rust 零缓存本地合成引擎**：
   - 直接基于本机 MHGU `romfs` 的 `m01n`/`m01` 零资产合成专属地图 **`m80`（旧沙漠【夜】）**。
   - 直接基于本机原版 MHGU 任务模板 + `recipes/quests_spec.json` 合成全部 **9 个第一章任务（`q16000101–q16000302`）**（零原版文本分发、7 语 GMD、清空旧 `u8` 图标槽位、全量 `60xxx` REM 报酬）。

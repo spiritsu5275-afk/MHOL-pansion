@@ -9,6 +9,7 @@ mod gui;
 mod install;
 mod load_order;
 mod mt_retarget;
+mod nifs;
 mod pak;
 
 use gu_detect::{auto_discover_candidates, inspect_target};
@@ -45,8 +46,8 @@ fn default_recipes_dir() -> PathBuf {
 
 fn print_help() {
     println!(
-        r#"MHOL-pansion One-Click Installer v1.2.0 (Chapter 1)
-Native Win32 GUI + Zero-Cache CryEngine/Stage/Quest Synthesizer (EN & CN)
+        r#"MHOL-pansion One-Click Installer v1.3.0 (Chapter 1)
+Native Win32 GUI + Zero-Unpack Retail IIPS (.ifs) + Zero-Cache Synthesizer (EN & CN)
 
 USAGE:
   mhol-pansion-installer.exe                  Launch native Windows GUI window (EN / 简体中文)
@@ -95,7 +96,7 @@ fn parse_modules(spec: &str) -> Vec<String> {
 
 fn run_wizard() -> Result<InstallPlan, String> {
     println!("================================================================");
-    println!("   MHOL-pansion Installer v1.2.0  |  怪物猎人OL 扩展包一键安装器");
+    println!("   MHOL-pansion Installer v1.3.0  |  怪物猎人OL 扩展包一键安装器");
     println!("================================================================\n");
 
     let lang_in = prompt("Choose language / 选择语言 [1=English (default), 2=简体中文]: ");

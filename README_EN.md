@@ -1,4 +1,4 @@
-# MHOL-pansion v1.2 (Chapter 1) — Native GUI Zero-Asset & Zero-Cache One-Click Installer
+# MHOL-pansion v1.3 (Chapter 1) — Direct Retail `.ifs` & Zero-Asset One-Click Installer
 
 Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Generations Ultimate (MHGU v1.4)** on **MHGURecomp (PC/Mobile)**, **Ryujinx/Eden**, and **Nintendo Switch** — with full **host/client multiplayer sync**, **complete English & Chinese localization**, and **zero-conflict coexistence with MHGU Definitive Edition (v6.0.0+) and Frontier/MH4U/MHXR mods**.
 
@@ -6,7 +6,8 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 
 ---
 
-## What's New in v1.2
+## What's New in v1.3
+- **Pure-Rust Zero-Unpack Retail MHOL 2.0 `.ifs` (`nifs`) Reader**: Streams directly from `Bin\Client\IIPS\iipsdownload\base_*.ifs` / `high_*.ifs` / `patch_*.ifs` (no `ifs2.dll`, no 20 GB unpacking required!). Fixed real MHOL 2.0 asset paths (`em013a.chr`, `em049.chr`, `em010_u02.chr`) and added clear detection for unextracted `MHO_FullDirectory_Final.rar`.
 - **Pure-Rust Zero-Cache Synthesis Engine**:
   - Synthesizes custom stage **`m80` (Dunes Night)** directly from your local MHGU `romfs` (`m01n`/`m01`).
   - Synthesizes all **9 Chapter 1 quests (`q16000101–q16000302`)** directly from your local vanilla MHGU quest templates (`recipes/quests_spec.json` — zero Capcom text/binary redistribution, 7-language GMD, cleared legacy `u8` icons, remapped `60xxx` REM rewards).

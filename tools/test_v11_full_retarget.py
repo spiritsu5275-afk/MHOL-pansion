@@ -44,12 +44,13 @@ def main():
         (ol_dir / "GameData").mkdir(parents=True)
         with ZipFile(ol_dir / "GameData/Objects.pak", "w", compression=ZIP_DEFLATED) as zf:
             for rel in (
-                "objects/characters/monster/em013/em013.chr",
-                "objects/characters/monster/em013_u01/em013_u01.chr",
-                "objects/characters/monster/em013_u02/em013_u02.chr",
+                "objects/characters/monster/em013/em013a.chr",
+                "objects/characters/monster/em013/em013_skeleton.chr",
+                "objects/characters/monster/em013_u01/em013_hair_diff.dds",
                 "objects/characters/monster/em049/em049.chr",
-                "objects/characters/monster/em049_u01/em049_u01.chr",
-                "objects/characters/monster/em051/em051.chr",
+                "objects/characters/monster/em049/em049_skeleton.chr",
+                "objects/characters/monster/em049_u01/em049_u01_uvmap2.dds",
+                "objects/characters/monster/em010_u02/em010_u02.chr",
             ):
                 # Write minimal valid CrCh header so cry_convert stream reader exercises deflate + parse
                 hdr = b"CrCh" + struct.pack("<3I", 0x0745, 0, 16)
