@@ -3,10 +3,8 @@ fn contacts(clip:u16)->&'static [(f32,f32,u16,u8,u8)] {match clip {
 2 => &[ // Run
 (0.0,42.0,4,13,13), // BodyAttackByDragonDash,HeadAttackByDragonDash
 ],
-4 => &[ // Dash
-(0.6,49.5,4,13,13), // BodyAttackByDragonDash,HeadAttackByDragonDash
-(49.5,52.5,4,14,13), // BodyAttackByDragonDash,HeadAttackByDragonDash,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
-(52.5,56.0,4,15,16), // BodyAttackByDragonDash,HeadAttackByDragonDash,WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
+4 => &[ // Unified single-serial Dash (DashStart f=2..20 + DashLoop f=0..37), head+body only
+(2.0,57.0,4,13,13),
 ],
 12 => &[ // FormalBite
 (73.5,81.72,0,17,17), // BodyAttackByDragonDashRun,HeadAttackByDragonDash
@@ -40,17 +38,12 @@ fn contacts(clip:u16)->&'static [(f32,f32,u16,u8,u8)] {match clip {
 (111.0,168.0,6,29,30), // WholeBodyAtt,WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
 (168.0,187.5,6,22,23), // WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
 ],
-20 => &[ // RushDrift
-(0.6,13.5,4,28,28), // WholeBodyAtt
-(13.5,40.32,4,29,30), // WholeBodyAtt,WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
-(40.32,52.5,4,31,28), // WholeBodyAtt,WholeBodyTail03
-(52.5,54.0,4,32,255), // WholeBodyTail03
+20 => &[ // RushDrift (head+body forward aligned, no blind head / long rear tail drag)
+(0.6,42.0,4,13,13),
+(42.0,54.0,4,36,36),
 ],
-21 => &[ // RushThumpF
-(49.5,52.5,11,33,255), // WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
-(52.5,54.0,11,22,23), // WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
-(54.0,90.0,11,34,35), // WholeBodyAtt,WholeBodyHead,WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04
-(90.0,106.5,11,36,36), // WholeBodyAtt,WholeBodyHead
+21 => &[ // RushThumpF (open front head+body cleanly without pre-opening rear tail)
+(50.0,106.5,11,36,36),
 ],
 22 => &[ // JumpPressure_Normal
 (79.8,202.5,3,29,30), // WholeBodyAtt,WholeBodyTail00,WholeBodyTail02,WholeBodyTail03,WholeBodyTail04

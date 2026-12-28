@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent.parent
 GU = ROOT.parent
 RELEASE = GU / "release"
-VERSION = "1.5.1"
+VERSION = "2.0"
 TOP = f"MHOL-pansion-{VERSION}-ZeroAsset-Installer"
 ZIP_PATH = RELEASE / f"{TOP}.zip"
 SHA_PATH = RELEASE / f"{TOP}.zip.sha256"

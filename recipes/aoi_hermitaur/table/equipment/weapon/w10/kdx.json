@@ -18,13 +18,13 @@
         "eng": "Tokaido's Finest"
       },
       "final_name": {
-        "chS": "海道第一·南国无双",
-        "chT": "海道第一·南國無雙",
+        "chS": "海道第一・南国无双",
+        "chT": "海道第一・南國無雙",
         "eng": "Tokaido's Finest EX"
       },
       "limit_name": {
-        "chS": "海道第一·南国无双",
-        "chT": "海道第一·南國無雙",
+        "chS": "海道第一・南国无双",
+        "chT": "海道第一・南國無雙",
         "eng": "Tokaido's Finest EX"
       },
       "details": {
@@ -140,8 +140,7 @@
       "archive": "arc\\mhol\\kdx\\w10",
       "model": "mhol\\kdx\\w10\\main",
       "pwl": {},
-      "offhand_model": "mhol\\kdx\\w10\\sub",
-      "model_id": 322
+      "offhand_model": "mhol\\kdx\\w10\\sub"
     }
   ]
 }

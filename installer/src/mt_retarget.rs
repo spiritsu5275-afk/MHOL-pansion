@@ -1096,13 +1096,49 @@ pub fn decode_dds_rgba8(bytes: &[u8]) -> Result<(u32, u32, Vec<u8>)> {
     let mut rgba = vec![0u8; w * h * 4];
 
     if (pf_flags & 0x4) == 0 {
-        let bpp = (u32::from_le_bytes(bytes[88..92].try_into()?) / 8) as usize;
-        ensure!(bpp == 4 && data.len() >= w * h * 4, "unsupported uncompressed DDS");
-        for i in 0..w * h {
-            rgba[i * 4] = data[i * 4 + 2];
-            rgba[i * 4 + 1] = data[i * 4 + 1];
-            rgba[i * 4 + 2] = data[i * 4];
-            rgba[i * 4 + 3] = data[i * 4 + 3];
+        let bits_pp = u32::from_le_bytes(bytes[88..92].try_into()?);
+        let rmask = u32::from_le_bytes(bytes[92..96].try_into()?);
+        let is_bgr = rmask == 0x00ff_0000;
+        match bits_pp {
+            32 => {
+                ensure!(data.len() >= w * h * 4, "truncated 32-bit DDS");
+                for (dest, src) in rgba.chunks_exact_mut(4).zip(data.chunks_exact(4)) {
+                    if is_bgr {
+                        dest.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
+                    } else {
+                        dest.copy_from_slice(src);
+                    }
+                }
+            }
+            24 => {
+                ensure!(data.len() >= w * h * 3, "truncated 24-bit DDS");
+                for (dest, src) in rgba.chunks_exact_mut(4).zip(data.chunks_exact(3)) {
+                    if is_bgr {
+                        dest.copy_from_slice(&[src[2], src[1], src[0], 255]);
+                    } else {
+                        dest.copy_from_slice(&[src[0], src[1], src[2], 255]);
+                    }
+                }
+            }
+            16 => {
+                ensure!(data.len() >= w * h * 2, "truncated 16-bit DDS");
+                for (dest, src) in rgba.chunks_exact_mut(4).zip(data.chunks_exact(2)) {
+                    dest.copy_from_slice(&[src[0], src[0], src[0], src[1]]);
+                }
+            }
+            8 => {
+                ensure!(data.len() >= w * h, "truncated 8-bit DDS");
+                let amask = u32::from_le_bytes(bytes[104..108].try_into()?);
+                let is_alpha = pf_flags == 2 || amask == 0xff;
+                for (dest, &v) in rgba.chunks_exact_mut(4).zip(data.iter()) {
+                    if is_alpha {
+                        dest.copy_from_slice(&[255, 255, 255, v]);
+                    } else {
+                        dest.copy_from_slice(&[v, v, v, v]);
+                    }
+                }
+            }
+            other => bail!("unsupported uncompressed DDS bit depth {other}"),
         }
         return Ok((w as u32, h as u32, rgba));
     }

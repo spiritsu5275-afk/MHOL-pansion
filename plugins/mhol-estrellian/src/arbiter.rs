@@ -127,9 +127,9 @@ fn tick_contact(ctx: &mut MonsterContext<'_>, clip: u16, sample: f32, ex: bool) 
     if let Some(group) = hit.shape_groups().and_then(|r| r.get(idx)) {
         hit.set_shape_group(group);
     }
-    // The two passes share one serial. Keep it alive until the animation
-    // closes the window, including slow frames at the returning tip.
-    if matches!(clip, CLIP_BACK_TAIL_2 | CLIP_TAIL_ATTACK) {
+    // Keep the single serial alive for the full duration of multi-segment
+    // dashes, drifts, and two-pass tail sweeps.
+    if matches!(clip, CLIP_DASH_LOOP | CLIP_RUSH_DRIFT | CLIP_BACK_TAIL_2 | CLIP_TAIL_ATTACK) {
         ctx.extend_attack_channel(AttackChannel::Primary, 6.);
     }
     // All three nova bands keep the same HDE power and guard flags.
@@ -198,27 +198,27 @@ pub(crate) const EX_QUEST_NUMBER: u32 = 16000104; // G4 EX 【超特】灭星龙
 const EX_PART_BASE_THRESHOLDS: [i32; 8] = [780, 660, 960, 660, 660, 600, 600, 780];
 const CAM_SHAKE_JOINT_OFFSET: u32 = 0xc24d8;
 
-// G4 EX Recommendation #3: Hitzone Bank 0 (Normal) & Bank 1 (Enraged, Head/Neck WEX >= 45!)
+// Authentic MHOL 60134 (灭星龙) Normal (Bank 0) & Angry (Bank 1) hitzones.
 // [cut, impact, shot, fire, water, thunder, ice, dragon, stun, 0]
 static EX_BANK0: [[u8; 10]; 8] = [
-    [30, 32, 25, 5, 30, 10, 5, 0, 50, 0], // 0: Head
-    [40, 32, 38, 5, 10, 10, 10, 0, 0, 0], // 1: Neck
-    [30, 32, 30, 5, 25, 10, 5, 0, 0, 0],  // 2: Body
-    [25, 30, 20, 5, 20, 10, 10, 0, 0, 0], // 3: LeftHand
-    [25, 30, 20, 5, 20, 10, 10, 0, 0, 0], // 4: RightHand
-    [30, 35, 30, 5, 25, 10, 15, 0, 0, 0], // 5: LeftFoot
-    [30, 35, 30, 5, 25, 10, 15, 0, 0, 0], // 6: RightFoot
-    [25, 22, 18, 5, 20, 10, 15, 0, 0, 0], // 7: Tail
+    [25, 27, 20, 10, 30, 10, 5, 5, 50, 0],  // 0: Head
+    [38, 30, 35, 10, 10, 10, 10, 5, 0, 0],  // 1: Neck
+    [30, 32, 30, 10, 25, 10, 5, 5, 0, 0],   // 2: Body
+    [25, 30, 20, 10, 20, 10, 10, 5, 0, 0],  // 3: LeftHand
+    [25, 30, 20, 10, 20, 10, 10, 5, 0, 0],  // 4: RightHand
+    [30, 35, 30, 10, 25, 10, 15, 5, 0, 0],  // 5: LeftFoot
+    [30, 35, 30, 10, 25, 10, 15, 5, 0, 0],  // 6: RightFoot
+    [22, 20, 15, 10, 20, 10, 15, 5, 0, 0],  // 7: Tail
 ];
 static EX_BANK1: [[u8; 10]; 8] = [
-    [48, 50, 42, 10, 35, 12, 8, 0, 65, 0], // 0: Head (WEX >= 45!)
-    [48, 40, 45, 8, 15, 12, 12, 0, 0, 0],  // 1: Neck (WEX >= 45!)
-    [33, 35, 33, 8, 28, 12, 8, 0, 0, 0],   // 2: Body
-    [33, 33, 30, 8, 24, 12, 12, 0, 0, 0],  // 3: LeftHand
-    [33, 33, 30, 8, 24, 12, 12, 0, 0, 0],  // 4: RightHand
-    [33, 38, 33, 8, 28, 12, 18, 0, 0, 0],  // 5: LeftFoot
-    [33, 38, 33, 8, 28, 12, 18, 0, 0, 0],  // 6: RightFoot
-    [38, 32, 30, 8, 24, 12, 18, 0, 0, 0],  // 7: Tail
+    [60, 65, 55, 10, 35, 10, 10, 5, 80, 0], // 0: Head (MHOL 60134 Angry!)
+    [48, 40, 35, 10, 15, 10, 15, 5, 0, 0],  // 1: Neck
+    [30, 32, 30, 10, 30, 10, 10, 5, 0, 0],  // 2: Body
+    [33, 33, 32, 10, 25, 10, 15, 5, 0, 0],  // 3: LeftHand
+    [33, 33, 32, 10, 25, 10, 15, 5, 0, 0],  // 4: RightHand
+    [30, 35, 30, 10, 30, 10, 20, 5, 0, 0],  // 5: LeftFoot
+    [30, 35, 30, 10, 30, 10, 20, 5, 0, 0],  // 6: RightFoot
+    [35, 33, 20, 10, 25, 10, 20, 5, 0, 0],  // 7: Tail
 ];
 
 static SPECIES: species::SpeciesDefinition = species::SpeciesDefinition {
@@ -967,10 +967,10 @@ fn compute_is_airborne(action: ActionId, sample: f32) -> bool {
         return false;
     }
     match action.slot {
-        139 => (94.0..=208.0).contains(&sample),
-        148 => (18.0..=64.0).contains(&sample),
-        153 => (68.0..=108.0).contains(&sample),
-        154 => (20.0..=68.0).contains(&sample),
+        // JumpPressure (139): true high-altitude airborne window (b0.y >= 550cm, peak 899cm).
+        // Low ground hops (SideHop 148 = 395cm, JumpForward 153 = 387cm, JumpTurn 154 = 451cm)
+        // must NOT trigger AirDunk (starts at b0.y = 592->815cm).
+        139 => (104.0..=198.0).contains(&sample),
         _ => false,
     }
 }
@@ -1031,8 +1031,11 @@ pub(crate) extern "C" fn on_damage_queued(ctx: &MonsterContext<'_>, part: u8, am
     }
     let action = ctx.current_action();
     let in_cc = is_high_cc(action);
+    let sample = ctx.character().motion_sample();
+    let in_air = compute_is_airborne(action, sample);
     with_state(ctx, |s| {
-        let _ = s.stagger.on_damage(part, amount, in_cc, s.in_air);
+        s.in_air = in_air;
+        let _ = s.stagger.on_damage(part, amount, in_cc, in_air);
         s.breaks.damage(part, amount);
         // Item 12: Every 1500 damage dealt while non-enraged triggers Rage!
         if !s.angry && !s.pending_angry {
@@ -1530,9 +1533,10 @@ fn tick_reactions(ctx: &mut MonsterContext<'_>, action: ActionId) -> bool {
         c.last = sample;
     }
     // Guard against a missing terminal flag, and stale flags on the first blended pose.
+    // Clip 27 (e031_64) finishes descent at f=56 (matching Clip 28 f=0) then freezes f=56..112!
     let length = match c.clip {
         26 => 211,
-        27 => 113,
+        27 => 56,
         28 => 67,
         33 => 91,
         34 => 103,
@@ -1623,14 +1627,22 @@ fn tick_reactions(ctx: &mut MonsterContext<'_>, action: ActionId) -> bool {
         c.stuck = 0.;
         with_state(ctx, |s| s.timeline = None);
         if ctx.entering_action() {
+            let entry_blend = if clip == CLIP_FALL_DOWN { 6. } else { 4. };
             let seg = [MotionSegment {
                 clip,
                 markers: &[],
                 transition: MotionSegment::ON_END,
             }];
-            ctx.tick_motion_sequence_with(start, &seg, |_, _| 4., |_, _, _, _| {}, |_| {});
+            ctx.tick_motion_sequence_with(start, &seg, move |_, _| entry_blend, |_, _, _, _| {}, |_| {});
         } else {
-            ctx.play_clip_blended(clip, start, if entry { 4. } else { 2. });
+            let blend = if entry {
+                if clip == CLIP_FALL_DOWN { 6. } else { 4. }
+            } else if matches!(clip, 28 | CLIP_DOWN_LOOP) {
+                6.
+            } else {
+                2.
+            };
+            ctx.play_clip_blended(clip, start, blend);
         }
     } else if c.stuck >= 12. {
         c.stuck = 0.;
@@ -1698,9 +1710,7 @@ fn detect_ex_mode(max_hp: u32) -> bool {
 /// or standard DTT banks (`select_alternate_zones`) for G4 Normal (`ex_mode == false`).
 fn apply_hitzone_bank(ctx: &mut MonsterContext<'_>, ex_mode: bool, angry: bool) {
     if !ex_mode {
-        if ctx.locally_owned() {
-            ctx.select_alternate_zones(8, angry);
-        }
+        ctx.select_alternate_zones(8, angry);
         return;
     }
     let actor = ctx.actor_address();

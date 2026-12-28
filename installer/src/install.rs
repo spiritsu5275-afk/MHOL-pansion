@@ -1,6 +1,8 @@
 //! Core installation, zero-cache stage/quest/monster synthesis, MT Framework binary retargeting,
 //! incremental state cache, and dual-track CN/EN coexistence engine (v1.2).
 use crate::cry_convert::verify_cry_monster_chr;
+use crate::cry_gear::build_gear_for_modules;
+use crate::cry_monster::{MonsterBuildContext, build_monsters_for_modules};
 use crate::gu_detect::{GuTarget, Platform};
 use crate::load_order::update_load_order;
 use crate::mt_retarget::{
@@ -16,7 +18,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "1.5.1";
+pub const VERSION: &str = "2.0.0";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -508,7 +510,9 @@ pub fn execute_install_with_log(
     let current_quality_str = format!("{:?}", plan.quality);
     let can_reuse_assets = !plan.force_rebuild_assets
         && prev_state.as_ref().is_some_and(|st| {
-            st.ol_client == current_client_str && st.quality == current_quality_str
+            st.version.starts_with("2.")
+                && st.ol_client == current_client_str
+                && st.quality == current_quality_str
         });
     let same_installer_ver = prev_state
         .as_ref()
@@ -657,9 +661,45 @@ pub fn execute_install_with_log(
                 }
             }
 
-            // (b) Convert CryEngine monster .chr/.mtl/.dds/.png/.fsb directly from user's MHOL client
+            // (b) Full v2.0 Zero-Asset Native Monster + Animation + FX + Audio + 185 Gear Build
             let mut synth_monsters = 0usize;
-            if let Some(mspec_file) = &monsters_spec {
+            let mut synth_gear = 0usize;
+            let has_v20_recipes = plan.recipes_dir.join("combat_tables.bin.z").is_file()
+                && plan.recipes_dir.join("monster_builds.json.z").is_file()
+                && plan.recipes_dir.join("fx_builds.json.z").is_file();
+            let full_gu_romfs = plan.target.romfs_dir.as_deref().filter(|r| {
+                r.join("arc/weapon/w00/005.arc").is_file()
+                    && r.join("arc/player/quest/w00.arc").is_file()
+                    && r.join("arc/enemy/em007_00.arc").is_file()
+            });
+
+            if has_v20_recipes && full_gu_romfs.is_some() {
+                let gu_r = full_gu_romfs.unwrap();
+                let mctx = MonsterBuildContext {
+                    idx: &idx,
+                    recipes_dir: &plan.recipes_dir,
+                    gu_romfs_nx: gu_r,
+                    dst_nx: &mod_native,
+                    max_tex_dim: plan.quality.max_dim(),
+                };
+                let single_mod = vec![mod_id.clone()];
+                synth_monsters = build_monsters_for_modules(&mctx, &single_mod, log)
+                    .map_err(|e| format!("build v2.0 monsters for {mod_id}: {e:#}"))?;
+
+                if plan.recipes_dir.join("gear_builds.json.z").is_file() {
+                    synth_gear = build_gear_for_modules(
+                        &idx,
+                        &plan.recipes_dir,
+                        gu_r,
+                        &mod_native,
+                        &single_mod,
+                        plan.quality.max_dim(),
+                        log,
+                    )
+                    .map_err(|e| format!("build v2.0 gear for {mod_id}: {e:#}"))?;
+                }
+            } else if let Some(mspec_file) = &monsters_spec {
+                // Lightweight fallback when GU romfs base templates are unavailable (e.g. unit test fixtures)
                 for m in mspec_file.monsters.iter().filter(|m| m.module == *mod_id) {
                     if let Ok(true) = synthesize_monster_from_client(
                         &idx,
@@ -683,9 +723,9 @@ pub fn execute_install_with_log(
                 }
             }
 
-            if synth_quests > 0 || synth_monsters > 0 || synth_otomo > 0 {
+            if synth_quests > 0 || synth_monsters > 0 || synth_gear > 0 || synth_otomo > 0 {
                 log(format!(
-                    "        -> zero-cache native build: {synth_monsters} CryEngine monster ARC(s), {synth_quests} quest(s) (REM items={synth_rem_items}, max_dim={}), {synth_otomo} Palico ARC(s)",
+                    "        -> zero-cache v2.0 build: {synth_monsters} monster ARC(s), {synth_gear} weapon/armor ARC(s), {synth_quests} quest(s) (REM items={synth_rem_items}, max_dim={}), {synth_otomo} Palico ARC(s)",
                     plan.quality.max_dim()
                 ));
             }

@@ -17,9 +17,10 @@ pub(super) fn combat_contacts(ctx: &mut MonsterContext<'_>, slot: u8) {
         _ => 0,
     };
     let track = match clip {
-        CLIP_DASH_START => CLIP_DASH_LOOP,
-        CLIP_DASH_LOOP => {
-            sample += 20.;
+        CLIP_DASH_START | CLIP_DASH_LOOP => {
+            if clip == CLIP_DASH_LOOP {
+                sample += 20.;
+            }
             CLIP_DASH_LOOP
         }
         _ => clip,

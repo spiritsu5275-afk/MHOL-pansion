@@ -267,6 +267,101 @@ struct ActorState {
     rage_pending_exit: bool,
     rage_exiting_now: bool,
     rage_zones_applied: bool,
+    applied_zone_stage: u8,
+}
+
+// Authentic MHOL 60130 (星龙) & 60131 (祸星龙) 3-stage hitzones:
+// Stage 0 = Normal, Stage 1 = Amourd (butterfly armor), Stage 2 = Angry (unleashed).
+// [cut, impact, shot, fire, water, thunder, ice, dragon, stun, 0]
+static STAR_HZ: [[[u8; 10]; 8]; 3] = [
+    // Stage 0: Normal (60130)
+    [
+        [50, 45, 45, 5, 25, 5, 10, 10, 50, 0],  // 0: Head
+        [40, 35, 45, 5, 10, 10, 10, 10, 0, 0],  // 1: Neck
+        [50, 40, 40, 5, 25, 5, 10, 10, 0, 0],   // 2: Body
+        [35, 30, 35, 5, 20, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [35, 30, 35, 5, 20, 10, 10, 10, 0, 0],  // 4: RightHand
+        [35, 30, 35, 5, 20, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [35, 30, 35, 5, 20, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [45, 30, 20, 5, 20, 15, 10, 10, 0, 0],  // 7: Tail
+    ],
+    // Stage 1: Amourd (60130)
+    [
+        [20, 25, 45, 5, 25, 5, 10, 10, 50, 0],  // 0: Head
+        [35, 35, 45, 5, 10, 10, 10, 10, 0, 0],  // 1: Neck
+        [40, 45, 40, 5, 25, 5, 10, 10, 0, 0],   // 2: Body
+        [20, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [20, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 4: RightHand
+        [26, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [26, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [20, 25, 20, 5, 20, 15, 10, 10, 0, 0],  // 7: Tail
+    ],
+    // Stage 2: Angry (60130)
+    [
+        [50, 35, 45, 5, 25, 5, 10, 10, 50, 0],  // 0: Head
+        [45, 40, 45, 5, 10, 10, 10, 10, 0, 0],  // 1: Neck
+        [45, 45, 40, 5, 25, 5, 10, 10, 0, 0],   // 2: Body
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 4: RightHand
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [35, 30, 20, 5, 20, 15, 10, 10, 0, 0],  // 7: Tail
+    ],
+];
+
+static CAL_HZ: [[[u8; 10]; 8]; 3] = [
+    // Stage 0: Normal (60131 祸星龙 — weak to Fire 25/15, high Cut 60/90)
+    [
+        [60, 45, 45, 25, 5, 10, 10, 10, 50, 0], // 0: Head
+        [60, 35, 45, 25, 5, 10, 10, 10, 0, 0],  // 1: Neck
+        [90, 40, 40, 15, 5, 10, 10, 10, 0, 0],  // 2: Body
+        [60, 30, 35, 15, 5, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [60, 30, 35, 15, 5, 10, 10, 10, 0, 0],  // 4: RightHand
+        [60, 30, 35, 15, 5, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [60, 30, 35, 15, 5, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [60, 30, 20, 15, 5, 10, 10, 10, 0, 0],  // 7: Tail
+    ],
+    // Stage 1: Amourd (60131)
+    [
+        [25, 25, 45, 5, 25, 5, 10, 10, 50, 0],  // 0: Head
+        [35, 35, 45, 5, 10, 10, 10, 10, 0, 0],  // 1: Neck
+        [40, 45, 40, 5, 25, 5, 10, 10, 0, 0],   // 2: Body
+        [20, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [20, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 4: RightHand
+        [26, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [26, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [25, 25, 20, 5, 20, 15, 10, 10, 0, 0],  // 7: Tail
+    ],
+    // Stage 2: Angry (60131)
+    [
+        [50, 35, 45, 5, 25, 5, 10, 10, 50, 0],  // 0: Head
+        [45, 40, 45, 5, 10, 10, 10, 10, 0, 0],  // 1: Neck
+        [45, 45, 40, 5, 25, 5, 10, 10, 0, 0],   // 2: Body
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 3: LeftHand
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 4: RightHand
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 5: LeftFoot
+        [40, 35, 35, 5, 20, 10, 10, 10, 0, 0],  // 6: RightFoot
+        [35, 30, 20, 5, 20, 15, 10, 10, 0, 0],  // 7: Tail
+    ],
+];
+
+fn apply_estrellian_stage_zones(ctx: &MonsterContext<'_>, stage: u8) {
+    let idx = usize::from(stage.min(2));
+    let bank = if ctx.kind() == port::CAL_SPECIES {
+        &CAL_HZ[idx]
+    } else {
+        &STAR_HZ[idx]
+    };
+    let actor = ctx.actor_address();
+    unsafe {
+        let status = *((actor + 0x1428) as *const u32);
+        if status == 0 {
+            return;
+        }
+        for i in 0..8usize {
+            *((status + 0x418 + (i as u32) * 4) as *mut u32) = bank[i].as_ptr() as u32;
+        }
+    }
 }
 
 static ACTORS: Shared<[Option<ActorState>; 10]> = Shared::new([const { None }; 10]);
@@ -317,6 +412,7 @@ fn with_state<R>(ctx: &MonsterContext<'_>, f: impl FnOnce(&mut ActorState) -> R)
                 rage_pending_exit: false,
                 rage_exiting_now: false,
                 rage_zones_applied: false,
+                applied_zone_stage: u8::MAX,
             });
         }
         slot.as_mut().map(f)
@@ -345,12 +441,10 @@ fn compute_is_airborne(action: ActionId, sample: f32) -> bool {
         return false;
     }
     match action.slot {
-        // JumpPressure (139): exact CAF takeoff at 60Hz frame 96..=208
-        139 => (94.0..=208.0).contains(&sample),
-        // JumpBack (140): airborne frames 44..=96 (60Hz)
-        140 => (44.0..=96.0).contains(&sample),
-        // SideHop (148): airborne frames 18..=64 (60Hz)
-        148 => (18.0..=64.0).contains(&sample),
+        // JumpPressure (139): true high-altitude airborne window (b0.y >= 550cm, peak 899cm).
+        // Low ground hops (JumpBack 140 / SideHop 148, b0.y <= 529cm / 395cm) must NOT trigger
+        // the sky-high AirDunk clip (starts at b0.y = 593->816cm) or they visually teleport upward.
+        139 => (104.0..=198.0).contains(&sample),
         _ => false,
     }
 }
@@ -920,9 +1014,11 @@ fn tick_reactions(ctx: &mut MonsterContext<'_>, action: ActionId) -> bool {
         c.last = sample;
     }
     // Guard against a missing terminal flag, and stale flags on the first blended pose.
+    // Clip 27 (e031_64) completes its backflip descent at f=56 (b0.y=334, matching Clip 28 f=0 b0.y=279),
+    // and then freezes rigid in mid-air from f=56..112. Hand off cleanly to Clip 28 at f=56!
     let length = match c.clip {
         26 => 211,
-        27 => 113,
+        27 => 56,
         28 => 67,
         33 => 91,
         34 => 103,
@@ -1013,14 +1109,22 @@ fn tick_reactions(ctx: &mut MonsterContext<'_>, action: ActionId) -> bool {
         c.stuck = 0.;
         with_state(ctx, |s| s.timeline = None);
         if ctx.entering_action() {
+            let entry_blend = if clip == CLIP_FALL_DOWN { 6. } else { 4. };
             let seg = [MotionSegment {
                 clip,
                 markers: &[],
                 transition: MotionSegment::ON_END,
             }];
-            ctx.tick_motion_sequence_with(start, &seg, |_, _| 4., |_, _, _, _| {}, |_| {});
+            ctx.tick_motion_sequence_with(start, &seg, move |_, _| entry_blend, |_, _, _, _| {}, |_| {});
         } else {
-            ctx.play_clip_blended(clip, start, if entry { 4. } else { 2. });
+            let blend = if entry {
+                if clip == CLIP_FALL_DOWN { 6. } else { 4. }
+            } else if matches!(clip, CLIP_GET_UP | CLIP_DOWN_LOOP) {
+                6.
+            } else {
+                2.
+            };
+            ctx.play_clip_blended(clip, start, blend);
         }
     } else if c.stuck >= 12. {
         c.stuck = 0.;
@@ -1270,8 +1374,9 @@ fn tick_dispatcher(ctx: &mut MonsterContext<'_>,slot:u8) {
                     if frame == ROAR_HIT && claim_roar(ctx, true) {
                         roar(ctx,true);
                         let _ = ctx.start_enrage(RAGE_DURATION_FRAMES);
-                        ctx.select_alternate_zones(8, true);
+                        apply_estrellian_stage_zones(ctx, 2);
                         with_state(ctx, |s| {
+                            s.applied_zone_stage = 2;
                             s.rage_active = true;
                             s.rage_timer = RAGE_DURATION_FRAMES;
                             s.rage_dmg_accum = 0;
@@ -1976,7 +2081,8 @@ fn tick_combat_action(ctx: &mut MonsterContext<'_>, slot: u8, stage: u8) {
                     .unwrap_or(false);
                     if was_exiting {
                         ctx.end_enrage();
-                        ctx.select_alternate_zones(8, false);
+                        let st = with_state(ctx, |s| { s.applied_zone_stage = s.stage.min(1); s.stage.min(1) }).unwrap_or(1);
+                        apply_estrellian_stage_zones(ctx, st);
                     }
                     ctx.resume_emc();
                 },
@@ -2072,7 +2178,7 @@ unsafe extern "C" fn tick(ctx: &mut MonsterContext<'_>, action: ActionId) {
 
     if action.group == 11 || ctx.health().0 <= 0 {
         ctx.end_enrage();
-        ctx.select_alternate_zones(8, false);
+        apply_estrellian_stage_zones(ctx, 0);
         let (stage, mut swarm) = with_state(ctx, |s| {
             s.rage_active = false;
             s.rage_pending_enter = false;
@@ -2134,6 +2240,19 @@ unsafe extern "C" fn tick(ctx: &mut MonsterContext<'_>, action: ActionId) {
         }).unwrap_or(0);
         if cap>0 && !hatchlings::summon_one_up_to(ctx,cap as usize) {with_state(ctx,|s|s.refill=0);}
     }
+    let zone_stage = if stage >= 2 { 2 } else { stage };
+    let need_stage_zones = with_state(ctx, |s| {
+        if s.applied_zone_stage != zone_stage {
+            s.applied_zone_stage = zone_stage;
+            true
+        } else {
+            false
+        }
+    })
+    .unwrap_or(false);
+    if need_stage_zones {
+        apply_estrellian_stage_zones(ctx, zone_stage);
+    }
     if ctx.locally_owned() {
         let fly_kills = hatchlings::take_player_kills();
         let (rage_active, need_zone_sync) = with_state(ctx, |s| {
@@ -2157,7 +2276,7 @@ unsafe extern "C" fn tick(ctx: &mut MonsterContext<'_>, action: ActionId) {
         })
         .unwrap_or((false, false));
         if need_zone_sync {
-            ctx.select_alternate_zones(8, rage_active);
+            apply_estrellian_stage_zones(ctx, if rage_active { 2 } else { stage.min(1) });
         }
         if rage_active && ctx.is_enraged() && ctx.enrage_frames() < 120.0 {
             // Keep GU native rage alive until our 90s timer + ThreatRoar (150) finishes cleanly!
@@ -2267,7 +2386,34 @@ unsafe fn fallback_refresh_attack_rate(actor: u32) -> u32 {
     result
 }
 
-extern "C" fn bind() {
+/// Prevent Estrellian's own butterflies (`em113_01` / `em113_03` / `em113_05`) from dealing
+/// friendly-fire damage or triggering stagger on Estrellian bosses (`em113_00` / `em113_02` / `em113_04`),
+/// and prevent boss attacks from friendly-firing its own butterflies, while preserving normal
+/// monster-vs-monster interactions with unrelated species.
+#[forge::hook(offset = 0x174c0c)]
+unsafe fn block_em113_friendly_fire(mgr: u32, hit: u32, defender: u32, pos: u32, arg4: u32) -> u32 {
+    if hit != 0 && defender != 0 {
+        let def_base = unsafe { MonsterContext::from_raw(defender) }.map(|c| c.kind().0 & 0xff);
+        if def_base == Some(113) {
+            let owner_type = unsafe { *((hit + 0x10) as *const u8) };
+            let attacker = if owner_type == 3 {
+                unsafe { *((hit + 0x0c) as *const u32) }
+            } else if unsafe { *((hit + 0x6e) as *const u8) } == 3 {
+                unsafe { *((hit + 0x70) as *const u32) }
+            } else {
+                0
+            };
+            if attacker != 0
+                && unsafe { MonsterContext::from_raw(attacker) }.map(|c| c.kind().0 & 0xff) == Some(113)
+            {
+                return 0;
+            }
+        }
+    }
+    original!(mgr, hit, defender, pos, arg4)
+}
+
+pub extern "C" fn bind() {
     if READY.load(Ordering::Acquire) {
         return;
     }
@@ -2277,19 +2423,20 @@ extern "C" fn bind() {
     }
     let base = forge::mem::text_addr();
     forge::install_hook!(base, circular_slash_guard_direction);
+    forge::install_hook!(base, block_em113_friendly_fire);
     hatchlings::register();
     arbiter::register();
     map_icon::install();
     battle_music::install();
     gear::install();
-    helm::install();
+        helm::install();
     arbiter_set::install();
     progress::install();
     arbiter_entry::install();
     READY.store(true, Ordering::Release);
 }
 
-extern "C" fn register_desert() {
+pub extern "C" fn register_desert() {
     use mhgu_sdk::stage::{MapId, StageManager};
     if let Some(stages) = StageManager::current() {
         let _ = stages.register(MapId(91), 12, [

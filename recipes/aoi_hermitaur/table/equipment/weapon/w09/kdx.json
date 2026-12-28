@@ -120,8 +120,7 @@
       "archive": "arc\\mhol\\kdx\\w09",
       "model": "mhol\\kdx\\w09\\main",
       "pwl": {},
-      "offhand_model": "mhol\\kdx\\w09\\sub",
-      "model_id": 322
+      "offhand_model": "mhol\\kdx\\w09\\sub"
     }
   ]
 }

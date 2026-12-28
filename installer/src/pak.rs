@@ -87,6 +87,61 @@ pub enum SourceLoc {
     },
 }
 
+const MHO_ENC_HDR: [u8; 4] = [0xFF, 0xFF, 0x6D, 0x68];
+const MHO_TBL0: [u8; 65] = [
+    0x09, 0x40, 0x48, 0x19, 0xC1, 0x8F, 0x83, 0xF5, 0x60, 0x09, 0x6F, 0x14, 0x0F, 0xBE, 0x51, 0xEA,
+    0x7A, 0x81, 0x08, 0xB4, 0x76, 0xB6, 0x1A, 0x91, 0x5A, 0x74, 0x70, 0xC9, 0xDD, 0x83, 0xE5, 0x04,
+    0x9F, 0x48, 0xC8, 0x48, 0xA0, 0x9E, 0x9B, 0x8F, 0x8B, 0x0F, 0x9C, 0x01, 0x94, 0x34, 0x62, 0x29,
+    0x99, 0xB7, 0xDC, 0x77, 0xFC, 0x87, 0xB2, 0x39, 0xFB, 0x8F, 0x6D, 0xD6, 0x51, 0x97, 0x6C, 0xD8,
+    0x91,
+];
+const MHO_TBL1: [u8; 65] = [
+    0xC7, 0xAB, 0x19, 0x5A, 0x77, 0x88, 0xFA, 0x21, 0xAB, 0x5D, 0x7D, 0x33, 0xAA, 0x3A, 0x75, 0x0A,
+    0xF9, 0x7C, 0x76, 0xB6, 0x6A, 0xE3, 0x05, 0xD5, 0x77, 0xCF, 0xF2, 0xFB, 0x2D, 0xB2, 0x1B, 0x29,
+    0x17, 0x50, 0x04, 0xDA, 0x4A, 0xC7, 0x8C, 0x31, 0x4A, 0x51, 0xA8, 0x3B, 0x9E, 0xE5, 0xDE, 0x4B,
+    0x75, 0x7C, 0x47, 0x54, 0xFB, 0x03, 0x24, 0xA6, 0x13, 0x4A, 0xCB, 0xE9, 0x5E, 0x34, 0xE1, 0xA1,
+    0x80,
+];
+
+/// Unwrap MHOL's `0xFF 0xFF 0x6D 0x68` ("ÿÿmh") encrypted envelope (used on retail `.caf` & `.xml` files).
+fn maybe_decrypt_mho_envelope(raw: Vec<u8>) -> Vec<u8> {
+    if raw.len() < 4 || raw[..4] != MHO_ENC_HDR {
+        return raw;
+    }
+    let mut data = raw[4..].to_vec();
+    let mut scratch = [0u8; 129];
+    let mut offset = 0usize;
+    let mut remaining = data.len();
+    while remaining >= 129 {
+        for i in 0..64 {
+            scratch[i + 65] = data[offset + i] ^ MHO_TBL0[i];
+        }
+        for j in 0..65 {
+            scratch[j] = data[offset + 64 + j] ^ MHO_TBL1[j];
+        }
+        data[offset..offset + 129].copy_from_slice(&scratch);
+        offset += 129;
+        remaining -= 129;
+    }
+    if remaining > 0 {
+        if remaining <= 65 {
+            for i in 0..remaining {
+                scratch[i] = data[offset + i] ^ MHO_TBL1[i];
+            }
+        } else {
+            let rot_len = remaining - 65;
+            for i in 0..rot_len {
+                scratch[i + 65] = data[offset + i] ^ MHO_TBL0[i];
+            }
+            for j in 0..65 {
+                scratch[j] = data[offset + rot_len + j] ^ MHO_TBL1[j];
+            }
+        }
+        data[offset..offset + remaining].copy_from_slice(&scratch[..remaining]);
+    }
+    data
+}
+
 fn norm(s: &str) -> String {
     s.replace('\\', "/")
         .trim_start_matches('/')
@@ -335,14 +390,15 @@ impl ClientIndex {
         out
     }
 
-    /// Stream-read an asset directly from disk, Tencent `.ifs` (`nifs`), or CryEngine `.pak`.
+    /// Stream-read an asset directly from disk, Tencent `.ifs` (`nifs`), or CryEngine `.pak`,
+    /// automatically unwrapping MHOL's `0xFF 0xFF 0x6D 0x68` encrypted file envelope (used on `.caf` & `.xml`).
     pub fn read_bytes(&self, logical_path: &str) -> Result<Vec<u8>, String> {
         let loc = self
             .locate(logical_path)
             .ok_or_else(|| format!("Asset not found in MHOL client: {logical_path}"))?;
-        match loc {
-            SourceLoc::Disk(p) => fs::read(p).map_err(|e| format!("read {}: {e}", p.display())),
-            SourceLoc::Nifs(entry) => extract_nifs_entry(entry, logical_path),
+        let raw = match loc {
+            SourceLoc::Disk(p) => fs::read(p).map_err(|e| format!("read {}: {e}", p.display()))?,
+            SourceLoc::Nifs(entry) => extract_nifs_entry(entry, logical_path)?,
             SourceLoc::Pak {
                 pak_path,
                 local_header_offset,
@@ -380,18 +436,19 @@ impl ClientIndex {
                     }
                 }
                 match *method {
-                    0 => Ok(raw),
+                    0 => raw,
                     8 => {
                         let mut out = Vec::with_capacity(*uncompressed_size as usize);
                         let mut dec = DeflateDecoder::new(&raw[..]);
                         dec.read_to_end(&mut out)
                             .map_err(|e| format!("deflate {logical_path}: {e}"))?;
-                        Ok(out)
+                        out
                     }
-                    m => Err(format!("Unsupported PAK compression method {m} for {logical_path}")),
+                    m => return Err(format!("Unsupported PAK compression method {m} for {logical_path}")),
                 }
             }
-        }
+        };
+        Ok(maybe_decrypt_mho_envelope(raw))
     }
 
     pub fn probe(&self, selected_modules: &[(&str, &[&str])]) -> ClientProbe {

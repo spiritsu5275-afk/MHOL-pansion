@@ -2,7 +2,12 @@
 //! - Double-click (no arguments): opens native Windows GUI window (zero external DLLs!)
 //! - `--wizard`: interactive bilingual terminal wizard
 //! - CLI flags (`--lang`, `--mode`, `--ol-client`, `--gu-dir`, etc.): full headless automation
+mod cry_anim;
+mod cry_audio;
 mod cry_convert;
+mod cry_fx;
+mod cry_gear;
+mod cry_monster;
 mod gu_detect;
 #[cfg(windows)]
 mod gui;
@@ -47,7 +52,7 @@ fn default_recipes_dir() -> PathBuf {
 
 fn print_help() {
     println!(
-        r#"MHOL-pansion One-Click Installer v1.5.1 (Chapter 1)
+        r#"MHOL-pansion One-Click Installer v2.0.0 (Chapter 1 — Full Native Build)
 Native Win32 GUI + One-Step Direct .rar/.ifs + Zero-Cache Synthesizer (EN & CN)
 
 USAGE:
@@ -98,7 +103,7 @@ fn parse_modules(spec: &str) -> Vec<String> {
 
 fn run_wizard() -> Result<InstallPlan, String> {
     println!("================================================================");
-    println!("   MHOL-pansion Installer v1.5.1  |  怪物猎人OL 扩展包一键安装器");
+    println!("   MHOL-pansion Installer v2.0.0  |  怪物猎人OL 扩展包一键安装器");
     println!("================================================================\n");
 
     let lang_in = prompt("Choose language / 选择语言 [1=English (default), 2=简体中文]: ");
@@ -273,6 +278,25 @@ fn parse_cli(args: &[String]) -> Result<InstallPlan, String> {
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+    if args.len() >= 3 && args[1] == "--probe" {
+        let dir = PathBuf::from(&args[2]);
+        let queries = args.get(3).map(|s| s.as_str()).unwrap_or("");
+        match pak::ClientIndex::open(&dir) {
+            Ok(idx) => {
+                println!("Indexed {} files (ifs={}, pak={})", idx.probe(&[]).indexed_files, idx.ifs_count, idx.pak_count);
+                for q in queries.split(',') {
+                    let (pref, suf) = q.split_once('|').unwrap_or((q, ""));
+                    let hits = idx.list_matching(pref, suf);
+                    println!("--- Query ({pref:?}, {suf:?}): {} matches ---", hits.len());
+                    for h in hits.iter().take(12) {
+                        println!("  {h}");
+                    }
+                }
+            }
+            Err(e) => eprintln!("Probe error: {e}"),
+        }
+        return;
+    }
     if args.len() <= 1 {
         #[cfg(windows)]
         {

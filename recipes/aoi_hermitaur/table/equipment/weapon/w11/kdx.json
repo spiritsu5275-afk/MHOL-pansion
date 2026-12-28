@@ -118,8 +118,7 @@
       "archive": "arc\\mhol\\kdx\\w11",
       "model": "mhol\\kdx\\w11\\main",
       "pwl": {},
-      "offhand_model": "mhol\\kdx\\w11\\sub",
-      "model_id": 322
+      "offhand_model": "mhol\\kdx\\w11\\sub"
     }
   ]
 }

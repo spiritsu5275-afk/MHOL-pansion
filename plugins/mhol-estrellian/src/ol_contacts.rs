@@ -5,9 +5,7 @@ fn contact_track(clip:u16)->&'static [(f32,f32,u16,u8,u8)] { match clip {
     (30.0, 40.0, 4, 1, 1), // LeftFootAttack LeftHandAttack RightFootAttack RightHandAttack WholeBodyAtt WholeBodyHead
 ],
 4 => &[
-    (3.0, 49.5, 4, 2, 2), // WholeBodyAtt WholeBodyHead
-    (49.5, 52.5, 4, 3, 2), // WholeBodyAtt WholeBodyHead WholeBodyTail02 WholeBodyTail03 WholeBodyTail04
-    (52.5, 54.0, 4, 4, 5), // WholeBodyAtt WholeBodyHead WholeBodyTail00 WholeBodyTail02 WholeBodyTail03 WholeBodyTail04
+    (2.0, 57.0, 4, 2, 2), // Unified single-serial dash (CLIP_DASH_START f=2..20 + CLIP_DASH_LOOP f=0..37), forward-aligned head+body only
 ],
 13 => &[
     (34.5, 49.5, 1, 6, 6), // RightHandAttack
@@ -52,9 +50,8 @@ fn contact_track(clip:u16)->&'static [(f32,f32,u16,u8,u8)] { match clip {
     (168.0, 174.0, 6, 81, 82),
 ],
 20 => &[
-    (0.6, 36.0, 4, 23, 23), // WholeBodyAtt
-    (36.0, 52.5, 4, 24, 25), // WholeBodyAtt WholeBodyTail00 WholeBodyTail02 WholeBodyTail03 WholeBodyTail04
-    (52.5, 66.0, 4, 10, 11), // WholeBodyTail00 WholeBodyTail02 WholeBodyTail03 WholeBodyTail04
+    (0.6, 48.0, 4, 2, 2), // WholeBodyAtt WholeBodyHead (forward-aligned drift with head coverage)
+    (48.0, 62.0, 4, 23, 23), // WholeBodyAtt tail-off
 ],
 22 => &[
     (111.0, 201.0, 3, 10, 11), // WholeBodyTail00 WholeBodyTail02 WholeBodyTail03 WholeBodyTail04

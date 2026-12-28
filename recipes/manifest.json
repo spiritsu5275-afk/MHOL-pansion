@@ -1,6 +1,6 @@
 {
   "project": "MHOL-pansion",
-  "version": "1.5.1",
+  "version": "2.0.0",
   "chapter": "Chapter 1",
   "zero_asset_distribution": true,
   "min_recomp_for_de_coexistence": "0.22.4",

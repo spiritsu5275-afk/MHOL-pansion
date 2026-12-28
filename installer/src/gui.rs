@@ -391,9 +391,9 @@ fn apply_language(ui: &UiHandles) {
     set_text(
         ui.hwnd as HWND,
         if zh {
-            "MHOL-pansion v1.5.1 一键安装器 (直读 .rar / .ifs · 野图换区 + 艾露猫装备)"
+            "MHOL-pansion v2.0 一键安装器 (全9只怪物+动画特效音效+185件装备+艾露猫 · 适配DE)"
         } else {
-            "MHOL-pansion v1.5.1 One-Click Installer (Direct .rar / .ifs · Palico Gear + Area Fix)"
+            "MHOL-pansion v2.0 One-Click Installer (Full Monsters + Anim/FX/Audio + 185 Gear · DE-Ready)"
         },
     );
     set_text(
@@ -481,7 +481,7 @@ fn apply_language(ui: &UiHandles) {
     );
     set_text(
         ui.btn_install as HWND,
-        if zh { "一键安装 / 更新 MHOL-pansion v1.5.1" } else { "Install / Update MHOL-pansion v1.5.1" },
+        if zh { "一键安装 / 更新 MHOL-pansion v2.0" } else { "Install / Update MHOL-pansion v2.0" },
     );
     refresh_gu_status(ui);
 }
@@ -515,11 +515,11 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam
             match result {
                 Some(Ok(())) => {
                     let t = wide(if zh {
-                        "MHOL-pansion v1.5.1 安装成功！"
+                        "MHOL-pansion v2.0 安装成功！"
                     } else {
-                        "MHOL-pansion v1.5.1 installed successfully!"
+                        "MHOL-pansion v2.0 installed successfully!"
                     });
-                    let c = wide("MHOL-pansion v1.5.1");
+                    let c = wide("MHOL-pansion v2.0");
                     unsafe { MessageBoxW(hwnd, t.as_ptr(), c.as_ptr(), 0x40) };
                 }
                 Some(Err(e)) => {
@@ -707,7 +707,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         };
         RegisterClassW(&wc);
 
-        let title = wide("MHOL-pansion v1.5.1 One-Click Installer");
+        let title = wide("MHOL-pansion v2.0 One-Click Installer");
         let hwnd = CreateWindowExW(
             0,
             cls.as_ptr(),
@@ -835,7 +835,7 @@ pub fn launch_gui(recipes_dir: PathBuf) -> Result<(), String> {
         apply_language(&handles);
         append_log(
             edt_log,
-            "Ready (v1.5.1). Pick MHO_FullDirectory_Final.rar (or its folder) and your MHGU folder, then click Install!",
+            "Ready (v2.0). Pick MHO_FullDirectory_Final.rar (or its folder) and your MHGU folder, then click Install!",
         );
         *UI.lock().unwrap() = Some(handles);
 

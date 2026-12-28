@@ -1,4 +1,4 @@
-# MHOL-pansion (Chapter 1 — v1.5.1)
+# MHOL-pansion (Chapter 1 — v2.0)
 
 > **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
 
@@ -15,7 +15,11 @@
 ---
 
 ## Highlights
-- **One-Click Native Windows GUI Installer** (`mhol-pansion-installer.exe`) — **no manual SDK setup, no Python, no Rust, no command line required** for English players!
+- **v2.0 Complete Zero-Asset One-Shot Build Engine** — builds **100% of the playable mod directly from your legitimate local `MHO_FullDirectory_Final.rar` (`.ifs`) + local MHGU `romfs`**:
+  - **All 9 Monster ARCs** (`em113_00..05`, `em149_00..01`, `em151_02`): exact pruned skeletons (`149`/`29`/`39`/`44` bones), full multi-group skinned `MOD 0xD4` + severed tails, **real CryEngine `.caf` → Switch `LMT v67` animations** (`48`/`15`/`60`/`146`/`175` clips), all **135 original combat tables** (`BDD`, `DTBASE`, `DTTUNE`, `DTBPARTS`, `HAGI×5` remapped `60xxx`, `HDE`, `HTS`, `EMC`, `AREA_*`), full **FX banks (`PEL`/`EFL`)** + `arb_soul.arc`/`em149_fx.arc`/`em151_fx.arc`, and **all 227 authentic FSB5 MP3 → Switch DSP-ADPCM audio waves** decoded natively via Windows `msacm32.dll` (zero external `ffmpeg.exe` required!).
+  - **All 185 Custom Hunter Weapons & Armors (`arc/mhol/{est,cal,arb,nby,nbyr,kdx}/*.arc`)**: built locally from `.ifs` `.chr` (including female `hfur` head attachments) + `.dds` + GU donor bone rigs, with full GU player dynamic skin-tone calibration (`ch=4`, `RS=0x108cf1c2`, `CB2 rim=0`, `alpha=255`).
+  - **Synced with `ol怪拓展 v1.6`**: Estrellian P63 fixes (authentic 3-stage MHOL hitzones `STAR_HZ`/`CAL_HZ`, aerial knockdown fix, friendly-fire blocker `0x174c0c`, forward-aligned rush/drift/thump hitboxes, `rapidshotData.raps`), unified minimap silhouettes (`0x61aabc`: `em149→62`, `em151→19`), Aoi Hermitaur weapon `auto_model_id` (zero `mh3g-monsters` conflict) & GU font glyph cleanup, plus all 6 Palico sets (`20000–20005`), Dunes Night `m91`, and all 9 quests (`16000101–16000302`).
+- **One-Click Native Windows GUI Installer** (`mhol-pansion-installer.exe`) — **no manual SDK setup, no Python, no Rust, no ffmpeg, no command line required** for English players!
 - **Automatic `0-mhgu-sdk` Setup (EN Standalone Mode)** — automatically deploys the bundled MIT-licensed `0-mhgu-sdk` runtime if missing, checks **MHGU Definitive Edition** compatibility, and writes a clean `load_order.txt` without breaking your other mods.
 - **100% Identical EN & CN Binaries** — English and Chinese players share the exact same `.nro` plugins, global IDs, save compatibility, and cross-region online multiplayer (`MRS1` netcode).
 - **Zero-Conflict Coexistence** — verified side-by-side against **MHGU Definitive Edition (v6.0.0+)**, **Frontier**, **MH4G**, **MHXR**, `em129`/`elzelion`, and utility mods (**0 ID conflicts**, Dunes Night relocated to **`m91`**).
@@ -58,8 +62,8 @@
 ### Method 1: One-Click GUI Installer (Recommended for Most Players)
 
 1. **Download the latest release** from the [GitHub Releases](https://github.com/spiritsu5275-afk/MHOL-pansion/releases) page:
-   - Download **`MHOL-pansion-1.5.1-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
-2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.5.1\`).
+   - Download **`MHOL-pansion-2.0-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
+2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-2.0\`).
    - Make sure `mhol-pansion-installer.exe` stays next to the `recipes\` folder.
 3. **Double-click `mhol-pansion-installer.exe`** to open the native Windows installer window.
 4. **Choose your language & install mode**:
@@ -73,7 +77,7 @@
 6. **Pick modules & texture profile**:
    - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` (with `otomo_gear.nro`) and `mhol-maps` (`m91`) are managed automatically as dependencies.
    - Select **PC High-Res (HD)** for desktop PCs, or **Mobile / Switch (Lite)** for lower VRAM usage (`512px` textures).
-7. **Click `Install / Update MHOL-pansion v1.5.1`**:
+7. **Click `Install / Update MHOL-pansion v2.0`**:
    - Runs in a background thread so the window stays responsive while showing live progress logs (first run from `.rar` takes ~2–3 minutes; future runs hit the cache in seconds! Optionally check **`Clean .ifs cache`** to remove temporary extracted `.ifs` files after install).
    - Watch the live log complete all 5 steps (`[1/5]` client verification → `[2/5]` coexistence check → `[3/5]` SDK check → `[4/5]` plugin/table/stage/quest/monster synthesis → `[5/5]` `load_order.txt` update).
 8. **Launch MHGU!**

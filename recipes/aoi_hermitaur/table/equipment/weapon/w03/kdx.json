@@ -13,18 +13,18 @@
       "element": 2,
       "element2": 0,
       "name": {
-        "chS": "名切·枪术无用",
-        "chT": "名切·槍術無用",
+        "chS": "名切・枪术无用",
+        "chT": "名切・槍術無用",
         "eng": "Meikiri Spear"
       },
       "final_name": {
-        "chS": "名切·御手杵",
-        "chT": "名切·御手杵",
+        "chS": "名切・御手杵",
+        "chT": "名切・御手杵",
         "eng": "Meikiri Spear EX"
       },
       "limit_name": {
-        "chS": "名切·御手杵",
-        "chT": "名切·御手杵",
+        "chS": "名切・御手杵",
+        "chT": "名切・御手杵",
         "eng": "Meikiri Spear EX"
       },
       "details": {
@@ -118,8 +118,7 @@
       "archive": "arc\\mhol\\kdx\\w03",
       "model": "mhol\\kdx\\w03\\main",
       "pwl": {},
-      "offhand_model": "mhol\\kdx\\w03\\sub",
-      "model_id": 322
+      "offhand_model": "mhol\\kdx\\w03\\sub"
     }
   ]
 }
