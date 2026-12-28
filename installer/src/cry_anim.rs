@@ -326,6 +326,7 @@ impl Vec3Track {
 pub struct JointTrack {
     pub rotation: Option<QuatTrack>,
     pub position: Option<Vec3Track>,
+    pub scale: Option<Vec3Track>,
 }
 
 #[derive(Debug, Clone)]
@@ -495,9 +496,59 @@ pub fn decode_caf(data: &[u8]) -> Result<CafClip> {
                             values: rots,
                         }),
                         position: Some(Vec3Track { times, values: poss }),
+                        scale: None,
                     },
                 );
             }
+        }
+    }
+
+    // Second pass: bind 0xCCCC000D v0x839 scale tracks (used by m028 NUS wing fold/unfold)
+    for c in &chunks {
+        if c.chunk_type != 0xCCCC000D || c.version != 0x839 {
+            continue;
+        }
+        let cend = (c.offset + c.size).min(data.len());
+        let Some(buf) = data.get(c.offset..cend) else {
+            continue;
+        };
+        if buf.len() < 28 {
+            continue;
+        }
+        let cid = u32_le(buf, 16);
+        let n = u16_le(buf, 20) as usize;
+        let fmt = buf[22];
+        let share = buf[23];
+        let tf = buf[24];
+        if fmt != 2 || n == 0 || 28 + n * 12 > buf.len() {
+            continue;
+        }
+        let Some(jt) = packed.get_mut(&cid) else {
+            continue;
+        };
+        let mut cursor = 28usize;
+        let mut vals = Vec::with_capacity(n);
+        for _ in 0..n {
+            vals.push([
+                f32_le(buf, cursor),
+                f32_le(buf, cursor + 4),
+                f32_le(buf, cursor + 8),
+            ]);
+            cursor += 12;
+        }
+        let stamps = if share == 0 {
+            let Some(ref rt) = jt.rotation else { continue };
+            rt.times.clone()
+        } else if let Ok(st) = unpack_times_cry(buf, &mut cursor, n, tf) {
+            st
+        } else {
+            continue;
+        };
+        if stamps.len() == vals.len() {
+            jt.scale = Some(Vec3Track {
+                times: stamps,
+                values: vals,
+            });
         }
     }
 
@@ -997,6 +1048,46 @@ pub fn build_estrellian_lmt(
 }
 
 // ---- 2. STARLIGHT BUTTERFLIES (em113_01/03/05) LMT BUILDER (29 bones, 15 clips) ----
+// Exact 1:1 port of `estrellian-mod/patch22/extract_flight.py` + `patch27/builder/src/arbiter.rs`:
+// - Bone order: [0=MH_ROOT, 1=BD00, 11=WL00, 14=WR00, ...rest] so GU BDD hurtbox joints [1,2,3] match!
+// - Scale = 55.0 (NOT 100.0!) centered on BD00 with HOVER_Y = 105.0; NEVER bakes 60-105m dash root travel!
+// - Slot 4 = 38f procedural FLINCH; slot in 9..=12 adds +63 Y; slot 5 compresses vertical rise 0.48x;
+//   repivoted WL00/WR00 translations + NUS wing scales (0.32x folded in slot 1 sprint!).
+
+pub const BUTTERFLY_SCALE: f32 = 55.0;
+pub const BUTTERFLY_HOVER_Y: f32 = 105.0;
+
+pub fn butterfly_bone_order(n: usize) -> (Vec<usize>, Vec<i32>) {
+    let mut order = Vec::with_capacity(n);
+    for &b in &[0usize, 1, 11, 14] {
+        if b < n {
+            order.push(b);
+        }
+    }
+    for i in 0..n {
+        if !matches!(i, 0 | 1 | 11 | 14) {
+            order.push(i);
+        }
+    }
+    (order, vec![-1; n])
+}
+
+pub fn butterfly_model_point(p: [f32; 3], bd00_wpos: [f32; 3]) -> [f32; 3] {
+    let d = v3_sub(p, bd00_wpos);
+    let g = cry_to_gu(d, BUTTERFLY_SCALE);
+    [g[0], g[1] + BUTTERFLY_HOVER_Y, g[2]]
+}
+
+fn quat_euler_xyz(rx: f32, ry: f32, rz: f32) -> Vec4 {
+    let (sx, cx) = (rx * 0.5).sin_cos();
+    let (sy, cy) = (ry * 0.5).sin_cos();
+    let (sz, cz) = (rz * 0.5).sin_cos();
+    let qx = [sx, 0.0, 0.0, cx];
+    let qy = [0.0, sy, 0.0, cy];
+    let qz = [0.0, 0.0, sz, cz];
+    let q = q_norm(q_mul(q_mul(qx, qy), qz));
+    Vec4::from_array(q)
+}
 
 pub fn build_butterfly_lmt(
     idx: &ClientIndex,
@@ -1004,85 +1095,181 @@ pub fn build_butterfly_lmt(
     clips: &[SimpleClipSpec],
 ) -> Result<Vec<u8>> {
     let mut caf_cache = HashMap::new();
-    let max_slot = clips.iter().map(|c| c.slot).max().unwrap_or(0);
+    let n_bones = m028_bones.len();
+    ensure!(n_bones == 29, "expected 29 m028 bones, got {n_bones}");
+
+    let (order, _) = butterfly_bone_order(n_bones);
+    let mut inv_order = vec![0usize; n_bones];
+    for (new_i, &orig_i) in order.iter().enumerate() {
+        inv_order[orig_i] = new_i;
+    }
+    let parents: Vec<i32> = order
+        .iter()
+        .map(|&orig_i| {
+            if orig_i == 0 {
+                -1
+            } else if orig_i == 11 || orig_i == 14 {
+                1
+            } else {
+                inv_order[m028_bones[orig_i].parent_idx as usize] as i32
+            }
+        })
+        .collect();
+    let bd00_wpos = m028_bones[1].world_pos;
+    let mut bind = vec![[0.0f32; 3]; n_bones];
+    for i in 1..n_bones {
+        bind[i] = butterfly_model_point(m028_bones[order[i]].world_pos, bd00_wpos);
+    }
+
+    let max_slot = clips.iter().map(|c| c.slot).max().unwrap_or(0).max(14);
     let mut lmt = LmtWriter::new(max_slot + 1)?;
-    let n_gu = m028_bones.len(); // keep ALL 29 bones (0=MH_ROOT, 1=BD00..28)
 
     for cspec in clips {
         let clip = load_caf(idx, &cspec.caf, &mut caf_cache)?;
-        let nframes = (clip.end - clip.start + 1).max(2) as usize;
-        let mut bone_rots = vec![Vec::with_capacity(nframes); n_gu];
-        let mut bone_poss = vec![Vec::with_capacity(nframes); n_gu];
+        let t_start = clip.start * 2;
+        let t_end = clip.end * 2;
+        let n = ((t_end - t_start + 1).max(2)) as usize;
 
-        for fi in 0..nframes {
-            let t = (clip.start + fi as i32) as f32;
-            let mut cry_wpos = vec![[0.0f32; 3]; n_gu];
-            let mut cry_wrot = vec![[0.0, 0.0, 0.0, 1.0f32]; n_gu];
-            for b in &m028_bones[1..] {
-                let pi = b.parent_idx as usize;
-                let tr = clip.joints.get(&b.cid);
-                let lrot = tr
-                    .and_then(|j| j.rotation.as_ref())
+        let mut bd00_pos = Vec::with_capacity(n);
+        let mut rots_per_bone = vec![Vec::with_capacity(n); n_bones];
+        let mut wing_pivots = [Vec::with_capacity(n), Vec::with_capacity(n)];
+        let mut wing_scales = [Vec::with_capacity(n), Vec::with_capacity(n)];
+
+        for fi in 0..n {
+            let t = (t_start + fi as i32) as f32 * 0.5;
+            let mut wr = Vec::with_capacity(n_bones);
+            let mut delta = Vec::with_capacity(n_bones);
+            for b in m028_bones {
+                let lrot = clip
+                    .joints
+                    .get(&b.cid)
+                    .and_then(|jt| jt.rotation.as_ref())
                     .map(|r| q_norm(r.sample(t)))
                     .unwrap_or(b.local_rot);
-                let lpos = tr
-                    .and_then(|j| j.position.as_ref())
-                    .map(|p| p.sample(t))
-                    .unwrap_or(b.local_pos);
-                cry_wpos[b.idx] = v3_add(cry_wpos[pi], q_rot(cry_wrot[pi], lpos));
-                cry_wrot[b.idx] = q_norm(q_mul(cry_wrot[pi], lrot));
-            }
-            let mut gu_wpos = Vec::with_capacity(n_gu);
-            let mut gu_wrot = Vec::with_capacity(n_gu);
-            for b in m028_bones {
-                let qd = q_mul(cry_wrot[b.idx], q_inv(b.world_rot));
-                gu_wrot.push(q_norm(q_mul(q_mul(Q_C, qd), Q_C_INV)));
-                gu_wpos.push(cry_to_gu(cry_wpos[b.idx], SCALE));
-            }
-            for (gi, b) in m028_bones.iter().enumerate() {
-                let (mut lr, lp) = if b.parent_idx < 0 {
-                    (gu_wrot[gi], gu_wpos[gi])
+                let wq = if b.parent_idx >= 0 {
+                    q_norm(q_mul(wr[b.parent_idx as usize], lrot))
                 } else {
-                    let p = b.parent_idx as usize;
-                    let pr_inv = q_inv(gu_wrot[p]);
-                    (
-                        q_norm(q_mul(pr_inv, gu_wrot[gi])),
-                        q_rot(pr_inv, v3_sub(gu_wpos[gi], gu_wpos[p])),
-                    )
+                    lrot
                 };
-                if let Some(&prev) = bone_rots[gi].last() {
-                    if q_dot(prev, lr) < 0.0 {
-                        lr = [-lr[0], -lr[1], -lr[2], -lr[3]];
+                let dq = q_norm(q_mul(q_mul(Q_C, q_mul(wq, q_inv(b.world_rot))), Q_C_INV));
+                wr.push(wq);
+                delta.push(dq);
+            }
+
+            let mut frame_rots = vec![[0.0, 0.0, 0.0, 1.0f32]; n_bones];
+            for new_i in 1..n_bones {
+                let orig_i = order[new_i];
+                let p = parents[new_i] as usize;
+                let mut q = if p == 0 {
+                    delta[orig_i]
+                } else {
+                    q_norm(q_mul(q_inv(delta[order[p]]), delta[orig_i]))
+                };
+                if let Some(&prev) = rots_per_bone[new_i].last() {
+                    if q_dot(prev, q) < 0.0 {
+                        q = [-q[0], -q[1], -q[2], -q[3]];
                     }
                 }
-                bone_rots[gi].push(lr);
-                bone_poss[gi].push(lp);
+                frame_rots[new_i] = q;
+                rots_per_bone[new_i].push(q);
+            }
+
+            let bd_local = clip
+                .joints
+                .get(&m028_bones[1].cid)
+                .and_then(|jt| jt.position.as_ref())
+                .map(|p| p.sample(t))
+                .unwrap_or(bd00_wpos);
+            let mut p = butterfly_model_point(q_rot(wr[0], bd_local), bd00_wpos);
+            if matches!(cspec.slot, 9..=12) {
+                p[1] += 63.0;
+            }
+            if cspec.slot == 5 {
+                p[1] = BUTTERFLY_HOVER_Y + (p[1] - BUTTERFLY_HOVER_Y) * 0.48;
+            }
+            bd00_pos.push(Vec4::new(p[0], p[1], p[2], 0.0));
+
+            // Reparented WL00 (2) / WR00 (3) pivots + NUS (21 / 22) scales
+            let bd01_rot = frame_rots[4];
+            let bd01_off = v3_sub(bind[4], bind[1]);
+            for (side, (wing, nus)) in [(2usize, 21usize), (3usize, 22usize)].into_iter().enumerate() {
+                let piv = v3_add(bd01_off, q_rot(bd01_rot, v3_sub(bind[wing], bind[4])));
+                wing_pivots[side].push(Vec4::new(piv[0], piv[1], piv[2], 0.0));
+                let sc = clip
+                    .joints
+                    .get(&m028_bones[order[nus]].cid)
+                    .and_then(|jt| jt.scale.as_ref())
+                    .map(|s| s.sample(t))
+                    .unwrap_or(if cspec.slot == 1 { [0.32; 3] } else { [1.0; 3] });
+                wing_scales[side].push(Vec4::new(sc[0], sc[1], sc[2], 1.0));
             }
         }
 
-        let mut tracks = Vec::with_capacity(1 + n_gu * 2);
+        let mut tracks = Vec::with_capacity(34);
         tracks.push(Track {
             bone: 255,
             usage: Usage::RootTranslation,
-            samples: vec![Vec4::ZERO; nframes],
+            samples: vec![Vec4::ZERO; n],
         });
-        for gi in 0..n_gu {
+        tracks.push(Track {
+            bone: 1,
+            usage: Usage::Translation,
+            samples: bd00_pos,
+        });
+        for i in 1..n_bones {
             tracks.push(Track {
-                bone: gi as u8,
+                bone: i as u8,
                 usage: Usage::Rotation,
-                samples: bone_rots[gi].iter().map(|&q| Vec4::from_array(q)).collect(),
-            });
-            tracks.push(Track {
-                bone: gi as u8,
-                usage: Usage::Translation,
-                samples: bone_poss[gi]
-                    .iter()
-                    .map(|p| Vec4::new(p[0], p[1], p[2], 0.0))
-                    .collect(),
+                samples: rots_per_bone[i].iter().map(|&q| Vec4::from_array(q)).collect(),
             });
         }
-        densify_30_to_60(&mut tracks, nframes);
-        lmt.clip(cspec.slot, (2 * nframes - 1) as u32, &tracks)?;
+        for side in 0..2 {
+            tracks.push(Track {
+                bone: (2 + side) as u8,
+                usage: Usage::Translation,
+                samples: wing_pivots[side].clone(),
+            });
+            tracks.push(Track {
+                bone: (21 + side) as u8,
+                usage: Usage::Scale,
+                samples: wing_scales[side].clone(),
+            });
+        }
+        lmt.clip(cspec.slot, n as u32, &tracks)?;
+    }
+
+    // Slot 4: procedural 38f FLINCH (exact arbiter.rs stagger knockback recoil!)
+    {
+        let n = 38usize;
+        let mut root_t = Vec::with_capacity(n);
+        let mut body_t = Vec::with_capacity(n);
+        let mut body_r = Vec::with_capacity(n);
+        let mut wl_r = Vec::with_capacity(n);
+        let mut wr_r = Vec::with_capacity(n);
+        for i in 0..n {
+            let u = i as f32 / (n - 1) as f32;
+            let z = -120.0 * (u.min(0.45) / 0.45);
+            let pitch = -0.62 * (u * PI).sin();
+            let roll = 0.35 * (u * 2.0 * TAU).sin() * (1.0 - u);
+            let flap_l = (u * 4.5 * TAU).sin() * 0.95;
+            let flap_r = (u * 4.5 * TAU + 0.9).sin() * 0.95;
+            root_t.push(Vec4::new(0.0, 0.0, z, 0.0));
+            body_t.push(Vec4::new(0.0, BUTTERFLY_HOVER_Y + 18.0 * (u * PI).sin(), 0.0, 0.0));
+            body_r.push(quat_euler_xyz(pitch, 0.0, roll));
+            wl_r.push(quat_euler_xyz(0.0, 0.0, flap_l));
+            wr_r.push(quat_euler_xyz(0.0, 0.0, -flap_r));
+        }
+        lmt.clip(
+            4,
+            n as u32,
+            &[
+                Track { bone: 255, usage: Usage::RootTranslation, samples: root_t },
+                Track { bone: 1, usage: Usage::Translation, samples: body_t },
+                Track { bone: 1, usage: Usage::Rotation, samples: body_r },
+                Track { bone: 2, usage: Usage::Rotation, samples: wl_r },
+                Track { bone: 3, usage: Usage::Rotation, samples: wr_r },
+            ],
+        )?;
     }
 
     Ok(lmt.finish())

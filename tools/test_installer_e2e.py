@@ -102,7 +102,7 @@ def test_en_standalone_pak_and_de_coexist(tmp: Path):
     assert lo.index("mhol-core") < lo.index("mhol-maps") < lo.index("mhol-estrellian"), lo
     assert (gu_dir / "mods/mhol-core/romfs/nativeNX/plugins/otomo_gear.nro").is_file()
     state = json.loads((gu_dir / "mods/mhol-core/.mhol-pansion-state.json").read_text("utf-8"))
-    assert state["version"] == "1.5.1" and state["mode"] == "EnStandalone"
+    assert state["version"] == "2.0.1" and state["mode"] == "EnStandalone"
     print("PASS [E2E-2] EN Standalone (.pak stream index + DE detect + auto MIT SDK + load_order)")
 
 

@@ -1,10 +1,22 @@
-# MHOL-pansion v2.0 (Chapter 1) — Complete Zero-Asset Build Engine (All 9 Monsters + Anim/FX/Audio + 185 Gear + `ol怪拓展 v1.6` Sync)
+# MHOL-pansion v2.0.1 (Chapter 1) — Complete Zero-Asset Build Engine (All 9 Monsters + Anim/FX/Audio + 185 Gear + `ol怪拓展 v1.6` Sync)
 
 Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Generations Ultimate (MHGU v1.4)** on **MHGURecomp (PC/Mobile)**, **Ryujinx/Eden**, and **Nintendo Switch** — with full **host/client multiplayer sync**, **complete English & Chinese localization**, and **zero-conflict coexistence with MHGU Definitive Edition (v6.0.0+) and Frontier/MH4U/MHXR mods**.
 
 > **Zero Copyrighted Game Assets Distributed**: This package contains **only** original Rust plugins (`.nro`), clean-room metadata recipes/specs (`recipes/*.json`), MIT-licensed `0-mhgu-sdk` runtime (optional auto-setup for EN users), and the standalone one-click installer. You must supply your own legitimate local **MHOL 2.0 client** directory during installation.
 
 ---
+
+## What's New in v2.0.1 (Estrellian & Doom Estrellian Visual/Butterfly Hotfix)
+- **Fixed Starlight / Calamity / Arbiter Butterflies (`em113_01` / `em113_05` / `em113_03`)**:
+  - Corrected butterfly scale (`100` → `55`, restoring exact `274.6` radius instead of 1.82× oversized models).
+  - Fixed bone ordering (`MH_ROOT`, `BD00`, `WL00`, `WR00`, …), all 15 animation clip slots (`m028_sprint_c` / `m028_attack` / 38f procedural flinch / `m028_intoground_start` / `m028_outground_start`), `0x839` wing-fold scale tracks, and stripped CAF root-travel dash so Estrellian's butterflies fly cleanly around the boss instead of warping off-screen.
+- **Fixed Estrellian (`em113_00`) FX Off-by-1 Shift & Blend Mode**:
+  - Removed the stray legacy `ring010` layer at index 103 and restored source-alpha blending (`blend=1`) on `em113_00` & `em113_04`, eliminating misplaced dust/sand sprites.
+- **Fixed Doom Estrellian & Estrellian Blade Projectile (`NB3flyblade`) + Arbiter Procedural FX**:
+  - Resolved `objects/characters/monster/em013/em013_insect.cgf` (real 115-vertex 3D blade mesh, full 270f lifetime) instead of the 2D quad fallback ("shooting pictures"), plus all 5 Arbiter Estrellian procedural FX meshes.
+- **Restored Individual Breakable Armor Sub-Groups**: `27` draw groups on `em113_00` / `em113_04`, `30` draw groups + Stage-3 glow materials on `em113_02`.
+- **Fast Upgrade from v2.0.0**: Re-running the v2.0.1 installer automatically rebuilds only the updated `mhol-estrellian` monster ARCs while keeping your cached Lightenna, Gonngenn Hermitaur, stage, and 185 gear ARCs intact!
+- **Naming Cleanup**: Updated remaining `Aoi Hermitaur` documentation mentions to **Gonngenn Hermitaur** (folder name `mhol-aoi-hermitaur` stays unchanged for seamless upgrades).
 
 ## What's New in v2.0 (Complete Feature Parity — One-Shot Full Build!)
 - **All 9 Monsters Fully Spawn & Fight with Complete Animations, Combat Tables, FX & Audio** (fixes v1.5.1 monsters not spawning!):
@@ -17,7 +29,7 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 - **Synced with `ol怪拓展 v1.6`**:
   - Estrellian P63 fixes (authentic 3-stage MHOL hitzones `STAR_HZ`/`CAL_HZ`, aerial knockdown fix, `0x174c0c` friendly-fire blocker, forward-aligned rush/drift/thump hitboxes, `rapidshotData.raps`).
   - Unified minimap silhouettes (`0x61aabc`: `em149→62`, `em151→19`).
-  - Aoi Hermitaur weapons switched to `auto_model_id` (eliminates `mh3g-monsters` collision) + fixed missing GU font glyphs (`·`→`・`, `；`→`，`).
+  - Gonngenn Hermitaur weapons switched to `auto_model_id` (eliminates `mh3g-monsters` collision) + fixed missing GU font glyphs (`·`→`・`, `；`→`，`).
   - Upgrading from v1.x automatically rebuilds all complete v2.0 monster & gear ARCs!
 
 ## Highlights Retained from v1.5 / v1.5.1

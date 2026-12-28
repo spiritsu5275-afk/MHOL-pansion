@@ -8,7 +8,7 @@
 use crate::cry_anim::{
     CrabClipSpec, EstClipSpec, FullCryBone, GuBoneInfo, NbyCutClipSpec, NbyRawClipSpec,
     SimpleClipSpec, build_beetle_lmt, build_butterfly_lmt, build_crab_lmt, build_estrellian_lmt,
-    cry_to_gu, parse_full_cry_bones,
+    butterfly_bone_order, butterfly_model_point, cry_to_gu, parse_full_cry_bones,
 };
 use crate::cry_audio::{SoundWaveSpec, build_monster_sound_bank};
 use crate::cry_convert::{decode_png_rgba8, inspect_cry_chunks};
@@ -276,6 +276,15 @@ fn push_tri(out: &mut Vec<u16>, i0: u16, i1: u16, i2: u16) {
 // ---- Recipe Schema for monster_builds.json.z ----
 
 #[derive(Debug, Deserialize)]
+struct EstExtraGroupSpec {
+    #[allow(dead_code)]
+    group: usize,
+    files: Vec<String>,
+    #[serde(default)]
+    stage3_glow: bool,
+}
+
+#[derive(Debug, Deserialize)]
 struct EstGroupsSpec {
     body_main: Vec<String>,
     stage1_armor: Vec<String>,
@@ -286,6 +295,8 @@ struct EstGroupsSpec {
     stage3_unleashed: Vec<String>,
     stage3_tail_intact: Vec<String>,
     tail_severed: Vec<String>,
+    #[serde(default)]
+    breakable_extra: Vec<EstExtraGroupSpec>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -697,7 +708,7 @@ fn build_estrellian_boss(
     ensure!(gu_bones.len() == 149, "expected 149 Estrellian bones, got {}", gu_bones.len());
 
     // Helper to build a DrawGroup from a list of .chr files in ClientIndex
-    let build_est_group = |files: &[String], override_qi_mat: bool| -> Result<MeshGroup> {
+    let build_est_group = |files: &[String], override_qi_mat: bool, stage3_glow: bool| -> Result<MeshGroup> {
         let mut vertices = Vec::new();
         let mut strips: BTreeMap<u32, Vec<u16>> = BTreeMap::new();
         for fpath in files {
@@ -751,13 +762,24 @@ fn build_estrellian_boss(
                 });
             }
             for &(fi, ni, mat_id) in &cm.subsets {
-                let gmat = if is_insect {
+                if stage3_glow && mat_id == 0 {
+                    // Skip eyes when duplicating body_main into Stage-3 unleashed glow
+                    continue;
+                }
+                let mut gmat = if is_insect {
                     5
                 } else if override_qi_mat && is_qi {
                     6
                 } else {
                     mat_id.min(5)
                 };
+                if stage3_glow {
+                    if gmat == 1 {
+                        gmat = 9;
+                    } else if gmat == 3 {
+                        gmat = 10;
+                    }
+                }
                 let out = strips.entry(gmat).or_default();
                 for t in (0..ni).step_by(3) {
                     if fi + t + 2 < cm.indices.len() {
@@ -777,7 +799,7 @@ fn build_estrellian_boss(
     };
 
     // Groups 0..4
-    let mut g0 = build_est_group(&groups_spec.body_main, false)?;
+    let mut g0 = build_est_group(&groups_spec.body_main, false, false)?;
     // Split eyes (mat 0) out of group 0 -> groups 15 (open_eyes) & 16 (closed_eyes)
     let eye_strip = g0.strips.remove(&0).unwrap_or_default();
     let mut eye_vset: Vec<u16> = eye_strip
@@ -825,12 +847,12 @@ fn build_estrellian_boss(
     compute_tangents(&mut g_open_eyes);
     compute_tangents(&mut g_closed_eyes);
 
-    let g1 = build_est_group(&groups_spec.stage1_armor, false)?;
-    let g2 = build_est_group(&groups_spec.tail_intact, false)?;
-    let g3 = build_est_group(&groups_spec.stage2_butterfly, true)?;
-    let g4 = build_est_group(&groups_spec.stage3_unleashed, true)?;
-    let g17 = build_est_group(&groups_spec.stage2_tail_intact, true)?;
-    let g18 = build_est_group(&groups_spec.stage3_tail_intact, true)?;
+    let g1 = build_est_group(&groups_spec.stage1_armor, false, false)?;
+    let g2 = build_est_group(&groups_spec.tail_intact, false, false)?;
+    let g3 = build_est_group(&groups_spec.stage2_butterfly, true, false)?;
+    let g4 = build_est_group(&groups_spec.stage3_unleashed, true, variant == 2)?;
+    let g17 = build_est_group(&groups_spec.stage2_tail_intact, true, false)?;
+    let g18 = build_est_group(&groups_spec.stage3_tail_intact, true, variant == 2)?;
 
     // Build 10 individual flying butterfly DrawGroups (groups 5..14)
     let m028_pivot = cry_to_gu(m028_mesh.bones[1].world_pos, SCALE);
@@ -906,7 +928,7 @@ fn build_estrellian_boss(
         fly_draws.push(mg);
     }
 
-    let mut groups = Vec::with_capacity(20);
+    let mut groups = Vec::with_capacity(30);
     groups.push(g0);
     groups.push(g1);
     groups.push(g2);
@@ -918,7 +940,10 @@ fn build_estrellian_boss(
     groups.push(g17);
     groups.push(g18);
     if !groups_spec.stage1_chest.is_empty() {
-        groups.push(build_est_group(&groups_spec.stage1_chest, false)?);
+        groups.push(build_est_group(&groups_spec.stage1_chest, false, false)?);
+    }
+    for ex in &groups_spec.breakable_extra {
+        groups.push(build_est_group(&ex.files, false, ex.stage3_glow)?);
     }
 
     // ---- Textures & MRL ----
@@ -1033,7 +1058,7 @@ fn build_estrellian_boss(
 
     // Severed tail static prop
     let tl02_pos = gu_bones[*gu_by_name.get("TL02").unwrap_or(&0)].world_pos;
-    let mut tail_group = build_est_group(&groups_spec.tail_severed, false)?;
+    let mut tail_group = build_est_group(&groups_spec.tail_severed, false, false)?;
     let min_y = tail_group
         .vertices
         .iter()
@@ -1094,6 +1119,7 @@ fn build_estrellian_boss(
         Some(EstrellianFxExtra {
             diablos_arc: em007_arc,
             include_gs_wind: variant == 2,
+            force_alpha_blend: variant != 2,
             flight_group: &groups[5],
             flight_origin: fly0_origin,
             butterfly_tex_path: &tex_paths[7],
@@ -1114,6 +1140,10 @@ fn build_estrellian_boss(
 }
 
 // ---- Butterfly Companion Builder (em113_01 / em113_03 / em113_05) ----
+// Exact 1:1 port of `patch22/extract_flight.py` + `patch27/builder/src/arbiter.rs`:
+// - Bone order [0=MH_ROOT, 1=BD00, 11=WL00, 14=WR00, ...rest], WL00/WR00 reparented to BD00
+// - Scale = 55.0 centered on BD00 + HOVER_Y = 105.0 (radius 274.6, NOT 499.2!)
+// - Two subsets (body + translucent wing membranes) preserved cleanly!
 
 fn build_butterfly_companion(
     ctx: &MonsterBuildContext<'_>,
@@ -1122,6 +1152,7 @@ fn build_butterfly_companion(
     tpl_mrl: &[u8],
     combat_tables: Vec<Asset>,
 ) -> Result<Vec<u8>> {
+    let variant = spec["variant"].as_u64().unwrap_or(1);
     let chr_path = spec["chr"].as_str().context("chr")?;
     let dds_path = spec["dds"].as_str().context("dds")?;
     let glow_path = spec["glow"].as_str();
@@ -1132,50 +1163,69 @@ fn build_butterfly_companion(
         .read_bytes(chr_path)
         .map_err(|e| anyhow::anyhow!("read {chr_path}: {e}"))?;
     let cm = parse_raw_chr_mesh(&raw_chr)?;
+    let n_bones = cm.bones.len();
+    ensure!(n_bones == 29, "expected 29 m028 bones, got {n_bones}");
 
-    // Keep ALL 29 bones (including MH_ROOT at index 0) so BDD joints [1, 2, 3] align identically!
-    let mut bones = Vec::with_capacity(cm.bones.len());
-    let mut wpos_gu: Vec<[f32; 3]> = Vec::with_capacity(cm.bones.len());
-    for b in &cm.bones {
-        let wp = cry_to_gu(b.world_pos, SCALE);
-        let parent = if b.parent_idx >= 0 {
-            Some(b.parent_idx as u8)
-        } else {
-            None
-        };
-        let lp = match parent {
-            None => wp,
-            Some(p) => {
-                let pw = wpos_gu[p as usize];
-                [wp[0] - pw[0], wp[1] - pw[1], wp[2] - pw[2]]
+    let (order, _) = butterfly_bone_order(n_bones);
+    let mut inv_order = vec![0usize; n_bones];
+    for (new_i, &orig_i) in order.iter().enumerate() {
+        inv_order[orig_i] = new_i;
+    }
+    let parents: Vec<Option<u8>> = order
+        .iter()
+        .map(|&orig_i| {
+            if orig_i == 0 {
+                None
+            } else if orig_i == 11 || orig_i == 14 {
+                Some(1u8)
+            } else {
+                Some(inv_order[cm.bones[orig_i].parent_idx as usize] as u8)
             }
+        })
+        .collect();
+
+    let bd00_wpos = cm.bones[1].world_pos;
+    let mut bind = vec![[0.0f32; 3]; n_bones];
+    for i in 1..n_bones {
+        bind[i] = butterfly_model_point(cm.bones[order[i]].world_pos, bd00_wpos);
+    }
+
+    let mut bones = Vec::with_capacity(n_bones);
+    for i in 0..n_bones {
+        let wp = Vec3::from_array(bind[i]);
+        let lp = match parents[i] {
+            None => wp,
+            Some(p) => wp - Vec3::from_array(bind[p as usize]),
         };
-        wpos_gu.push(wp);
         bones.push(Bone {
-            parent,
-            local: Mat4::from_translation(Vec3::from_array(lp)),
-            world: Mat4::from_translation(Vec3::from_array(wp)),
+            parent: parents[i],
+            local: Mat4::from_translation(lp),
+            world: Mat4::from_translation(wp),
         });
     }
 
     let mut verts = Vec::with_capacity(cm.positions.len());
-    let max_b = (bones.len() - 1) as u8;
     for i in 0..cm.positions.len() {
-        let p = cry_to_gu(cm.positions[i], SCALE);
+        let p = butterfly_model_point(cm.positions[i], bd00_wpos);
         let n = cry_to_gu(cm.normals[i], 1.0);
-        let mut bs = [0u8; 4];
-        let mut ws = [0.0f32; 4];
+        let mut pairs: Vec<(f32, u8)> = Vec::with_capacity(4);
         let mut sum = 0.0f32;
         for k in 0..4 {
-            let w = cm.skin_weights[i][k].max(0.0);
-            let bi = cm.skin_bones[i][k];
-            bs[k] = (bi as u8).min(max_b);
-            ws[k] = w;
-            sum += w;
+            let w = cm.skin_weights[i][k];
+            if w > 1e-6 {
+                let orig_b = cm.skin_bones[i][k] as usize;
+                let nb = *inv_order.get(orig_b).unwrap_or(&0) as u8;
+                pairs.push((w, nb));
+                sum += w;
+            }
         }
+        pairs.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let mut bs = [0u8; 4];
+        let mut ws = [0.0f32; 4];
         if sum > 1e-6 {
-            for w in &mut ws {
-                *w /= sum;
+            for (k, (w, b)) in pairs.into_iter().take(4).enumerate() {
+                bs[k] = b;
+                ws[k] = w / sum;
             }
         } else {
             ws[0] = 1.0;
@@ -1190,12 +1240,16 @@ fn build_butterfly_companion(
             weights: ws,
         });
     }
-    let mut strip = Vec::new();
-    for &(fi, ni, _) in &cm.subsets {
+
+    // Preserve 2 subsets (subset 0 = body, subset 1 = translucent wing membranes)
+    let mut strips: BTreeMap<u32, Vec<u16>> = BTreeMap::new();
+    for (si, &(fi, ni, _)) in cm.subsets.iter().enumerate() {
+        let mat_slot = if variant == 3 && si > 0 { 1u32 } else { 0u32 };
+        let out = strips.entry(mat_slot).or_default();
         for t in (0..ni).step_by(3) {
             if fi + t + 2 < cm.indices.len() {
                 push_tri(
-                    &mut strip,
+                    out,
                     cm.indices[fi + t],
                     cm.indices[fi + t + 1],
                     cm.indices[fi + t + 2],
@@ -1205,7 +1259,7 @@ fn build_butterfly_companion(
     }
     let mut group = MeshGroup {
         vertices: verts,
-        strips: [(0, strip)].into(),
+        strips,
     };
     compute_tangents(&mut group);
 
@@ -1238,12 +1292,20 @@ fn build_butterfly_companion(
     let t0 = format!(r"{dir}\tex\{stem}_00");
     let sp = format!(r"{dir}\tex\{stem}_sp00");
     let tex_paths = vec![t0.clone(), sp.clone()];
-    let mname = format!("{stem}_m00");
-    let mats = vec![mrl::Material {
-        name: mname.clone(),
+    let mut mat_names = vec![format!("{stem}_m00")];
+    let mut mats = vec![mrl::Material {
+        name: mat_names[0].clone(),
         albedo: 0,
         cutout: true,
     }];
+    if variant == 3 {
+        mat_names.push(format!("{stem}_m01"));
+        mats.push(mrl::Material {
+            name: mat_names[1].clone(),
+            albedo: 0,
+            cutout: true,
+        });
+    }
     let mut mrl_data = mrl::encode(tpl_mrl, &tex_paths, &mats, 1)?;
     mrl::show_backfaces(&mut mrl_data)?;
 
@@ -1252,7 +1314,7 @@ fn build_butterfly_companion(
         Asset { name: t0, kind: arc::TEXTURE, data: tex::rgba8(w, h, &rgba)? },
         Asset { name: sp, kind: arc::TEXTURE, data: tex::rgba8(4, 4, &[12u8, 12, 12, 255].repeat(16))? },
         Asset { name: mod_path.clone(), kind: arc::MATERIAL, data: mrl_data },
-        Asset { name: mod_path, kind: arc::MODEL, data: model::encode(&bones, &[group], &[mname])? },
+        Asset { name: mod_path, kind: arc::MODEL, data: model::encode(&bones, &[group], &mat_names)? },
         Asset { name: format!(r"{dir}\mot\{stem}_pose"), kind: arc::MOTION, data: lmt },
     ];
     assets.extend(combat_tables);

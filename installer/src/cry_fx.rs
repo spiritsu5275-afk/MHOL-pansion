@@ -350,6 +350,7 @@ fn emitter(
     path: &str,
     layer: Option<&FxLayer>,
     butterfly: Option<ButterflyPart>,
+    force_alpha_blend: bool,
 ) -> Result<Vec<u8>> {
     ensure!(template.starts_with(b"EFL\0\x06\x03\x12\x20") && template.len() >= 68);
     let data = &template[48..];
@@ -367,7 +368,7 @@ fn emitter(
     common[96..121].fill(0);
     joint[32..44].fill(0);
     if let Some(l) = layer {
-        let life = l.life.clamp(1, 254);
+        let life = l.life.max(1);
         let interval = l.interval.max(1);
         let bursts = l.bursts.max(1);
         let max_live = ((life.div_ceil(interval) + 1).min(bursts) * u32::from(l.count.max(1)))
@@ -388,7 +389,11 @@ fn emitter(
     }
     let camera = layer.is_some_and(|l| !l.terrain && l.geo_ref.is_none());
     let mut model = vec![0u8; 320];
-    let blend = if layer.is_some_and(|l| l.additive) { 0u32 } else { 1u32 };
+    let blend = if !force_alpha_blend && layer.is_some_and(|l| l.additive) {
+        0u32
+    } else {
+        1u32
+    };
     put(&mut model, 0, (word(data, m) & 0x00FF_FFFF) | (blend << 24));
     for off in [28, 32, 40] {
         put(&mut model, off, 1f32.to_bits());
@@ -400,7 +405,7 @@ fn emitter(
         put(&mut joint, 0, flags);
     }
     let (duration, colors): (u32, Vec<(u32, [u8; 4])>) = if let Some(l) = layer {
-        let life = l.life.clamp(1, 254);
+        let life = l.life.max(1);
         let mut end = [
             l.angles[0] + l.rotation[0],
             l.angles[1] + l.rotation[1],
@@ -810,9 +815,130 @@ fn split_butterfly_wing_parts(group: &MeshGroup, origin: Vec3) -> Result<[MeshGr
     ])
 }
 
+fn mesh_from_raw(verts: Vec<[f32; 8]>, tris: Vec<u16>) -> MeshGroup {
+    let vertices: Vec<Vertex> = verts
+        .into_iter()
+        .map(|v| Vertex {
+            position: Vec3::new(v[0], v[1], v[2]),
+            normal: Vec3::new(v[3], v[4], v[5]).normalize_or_zero(),
+            uv: Vec2::new(v[6], v[7]),
+            tangent: Vec3::X,
+            bitangent: Vec3::Z,
+            bones: [0; 4],
+            weights: [1.0, 0.0, 0.0, 0.0],
+        })
+        .collect();
+    let mut indices = Vec::with_capacity(tris.len() + tris.len() / 3);
+    for tri in tris.chunks_exact(3) {
+        if !indices.is_empty() {
+            indices.push(u16::MAX);
+        }
+        indices.extend_from_slice(tri);
+    }
+    MeshGroup {
+        vertices,
+        strips: [(0, indices)].into(),
+    }
+}
+
+fn proc_howl_wavefront() -> MeshGroup {
+    let mut vs = Vec::with_capacity(9 * 33);
+    let mut idx = Vec::new();
+    for j in 0..9usize {
+        let r = 0.001 + 0.999 * (j as f32) / 8.0;
+        for k in 0..33usize {
+            let a = std::f32::consts::TAU * (k as f32) / 32.0;
+            let (x, y) = (r * a.cos(), r * a.sin());
+            vs.push([x, y, 0.62 * (1.0 - r * r), 0.0, 0.0, 1.0, 0.5 + 0.495 * x, 0.5 - 0.495 * y]);
+            if j > 0 && k > 0 {
+                let n = (vs.len() - 1) as u16;
+                idx.extend_from_slice(&[n - 34, n - 1, n, n - 34, n, n - 33, n, n - 1, n - 34, n - 33, n, n - 34]);
+            }
+        }
+    }
+    mesh_from_raw(vs, idx)
+}
+
+fn proc_blow_mantle(side: usize) -> MeshGroup {
+    let strands = if side != 0 { 1usize } else { 3usize };
+    let mut vs = Vec::with_capacity(strands * 33 * 17);
+    let mut idx = Vec::new();
+    for strand in 0..strands {
+        for j in 0..33usize {
+            let t = (j as f32) / 32.0;
+            let rot = std::f32::consts::TAU * (strand as f32) / 3.0 + 3.9 * t + (side as f32);
+            let spread = if side != 0 { 0.0 } else { (5.0 + 45.0 * t) * (t * 2.4).sin() };
+            for k in 0..17usize {
+                let a = (k as f32) * std::f32::consts::TAU / 16.0;
+                let twist = 0.18 * (3.0 * a + 13.0 * t).sin()
+                    + 0.12 * (5.0 * a - 23.0 * t).cos()
+                    + 0.09 * (29.0 * t + strand as f32).sin();
+                let mut radius = (16.0 + 119.0 * t.powf(0.75)) * (1.0 + twist) * if side != 0 { 1.0 } else { 0.49 };
+                let tail = ((t - 0.76) / 0.24).max(0.0);
+                radius *= 1.0 - 0.64 * tail * tail;
+                let (x, y) = (a.sin(), a.cos());
+                vs.push([
+                    x * radius + rot.cos() * spread,
+                    y * radius + rot.sin() * spread,
+                    620.0 * t,
+                    x,
+                    y,
+                    0.0,
+                    (k as f32) / 16.0 + t * 0.33 + (strand as f32) * 0.26,
+                    1.8 * t + 0.11 * (a * 3.0 + t * 7.0).sin(),
+                ]);
+                if j > 0 && k > 0 {
+                    let n = (vs.len() - 1) as u16;
+                    idx.extend_from_slice(&[n - 18, n - 1, n, n - 18, n, n - 17]);
+                }
+            }
+        }
+    }
+    mesh_from_raw(vs, idx)
+}
+
+fn proc_tail_214() -> MeshGroup {
+    let mut vs = Vec::with_capacity(8);
+    let mut idx = Vec::new();
+    for plane in 0..2usize {
+        let j = vs.len() as u16;
+        idx.extend_from_slice(&[j, j + 1, j + 2, j + 2, j + 1, j + 3, j + 2, j + 1, j, j + 3, j + 1, j + 2]);
+        let pf = plane as f32;
+        for z in [-3.0f32, 103.0f32] {
+            for x in [-1.0f32, 1.0f32] {
+                vs.push([x * (1.0 - pf), x * pf, z, pf, 1.0 - pf, 0.0, 0.5, 0.5 + 0.49 * x]);
+            }
+        }
+    }
+    mesh_from_raw(vs, idx)
+}
+
+fn proc_nova_boundary(rim: usize) -> MeshGroup {
+    let mut vs = Vec::with_capacity(97 * 2);
+    let mut idx = Vec::new();
+    let rings: [(f32, f32); 2] = if rim == 0 {
+        [(0.74, 0.0), (1.0, 0.025)]
+    } else {
+        [(0.972, 0.008), (1.0, 0.108)]
+    };
+    for i in 0..97usize {
+        let a = std::f32::consts::TAU * (i as f32) / 96.0;
+        if i < 96 {
+            let j = vs.len() as u16;
+            idx.extend_from_slice(&[j, j + 1, j + 2, j + 2, j + 1, j + 3, j + 2, j + 1, j, j + 3, j + 1, j + 2]);
+        }
+        let u = (((i % 24) as f32) / 12.0 - 1.0).abs();
+        for (ji, &(r, y)) in rings.iter().enumerate() {
+            vs.push([r * a.cos(), y, r * a.sin(), 0.0, 1.0, 0.0, u, ji as f32]);
+        }
+    }
+    mesh_from_raw(vs, idx)
+}
+
 pub struct EstrellianFxExtra<'a> {
     pub diablos_arc: &'a [u8],
     pub include_gs_wind: bool,
+    pub force_alpha_blend: bool,
     pub flight_group: &'a MeshGroup,
     pub flight_origin: Vec3,
     pub butterfly_tex_path: &'a str,
@@ -861,6 +987,8 @@ pub fn build_fx_bank(
     let mut atlases: BTreeMap<(String, bool, bool), String> = BTreeMap::new();
     let mut cgf_cache: BTreeMap<(String, u32, bool, bool), MeshGroup> = BTreeMap::new();
 
+    let force_alpha_blend = est_extra.as_ref().is_some_and(|ex| ex.force_alpha_blend);
+
     // Optional 3-part articulated butterfly meshes for Estrellian (rows 0, 1, 2)
     if let Some(ref ex) = est_extra {
         let mut bmeshes = split_butterfly_wing_parts(ex.flight_group, ex.flight_origin)?.map(Some);
@@ -884,7 +1012,7 @@ pub fn build_fx_bank(
                     }])?,
                 ),
                 (arc::MODEL, model::particle_mesh(&mg, &["wing_fx".into()], None)?),
-                (EFL, emitter(&template, bname, None, Some(*bpart))?),
+                (EFL, emitter(&template, bname, None, Some(*bpart), force_alpha_blend)?),
             ] {
                 assets.push(Asset { name: bname.clone(), kind, data });
             }
@@ -961,50 +1089,57 @@ pub fn build_fx_bank(
         }
 
         let mg = if let Some(ref gref) = l.geo_ref {
-            if gref.kind == "wing_light" {
-                if let Some(ref ex) = est_extra {
-                    build_wing_light_mesh(
-                        ex.body_groups,
-                        gref.group,
-                        gref.material,
-                        ex.bd02_joint,
-                        ex.bd02_origin,
-                    )
-                    .unwrap_or_else(|| quad_mesh(l))
-                } else {
-                    quad_mesh(l)
+            match gref.kind.as_str() {
+                "wing_light" => {
+                    if let Some(ref ex) = est_extra {
+                        build_wing_light_mesh(
+                            ex.body_groups,
+                            gref.group,
+                            gref.material,
+                            ex.bd02_joint,
+                            ex.bd02_origin,
+                        )
+                        .unwrap_or_else(|| quad_mesh(l))
+                    } else {
+                        quad_mesh(l)
+                    }
                 }
-            } else {
-                let ckey = (
-                    gref.path.to_ascii_lowercase(),
-                    (gref.scale * 100.0).round() as u32,
-                    gref.center_xyz,
-                    gref.double_sided,
-                );
-                if !cgf_cache.contains_key(&ckey) {
-                    let parsed = idx
-                        .read_bytes(&gref.path)
-                        .ok()
-                        .and_then(|b| parse_cgf_mesh(&b, gref.scale, gref.center_xyz, gref.double_sided).ok())
-                        .unwrap_or_else(|| quad_mesh(l));
-                    cgf_cache.insert(ckey.clone(), parsed);
-                }
-                let cached = &cgf_cache[&ckey];
-                MeshGroup {
-                    vertices: cached
-                        .vertices
-                        .iter()
-                        .map(|v| Vertex {
-                            position: v.position,
-                            normal: v.normal,
-                            uv: v.uv,
-                            tangent: v.tangent,
-                            bitangent: v.bitangent,
-                            bones: v.bones,
-                            weights: v.weights,
-                        })
-                        .collect(),
-                    strips: cached.strips.clone(),
+                "proc_howl_wavefront" => proc_howl_wavefront(),
+                "proc_blow_mantle" => proc_blow_mantle(gref.group),
+                "proc_tail_214" => proc_tail_214(),
+                "proc_nova_boundary" => proc_nova_boundary(gref.group),
+                _ => {
+                    let ckey = (
+                        gref.path.to_ascii_lowercase(),
+                        (gref.scale * 100.0).round() as u32,
+                        gref.center_xyz,
+                        gref.double_sided,
+                    );
+                    if !cgf_cache.contains_key(&ckey) {
+                        let parsed = idx
+                            .read_bytes(&gref.path)
+                            .ok()
+                            .and_then(|b| parse_cgf_mesh(&b, gref.scale, gref.center_xyz, gref.double_sided).ok())
+                            .unwrap_or_else(|| quad_mesh(l));
+                        cgf_cache.insert(ckey.clone(), parsed);
+                    }
+                    let cached = &cgf_cache[&ckey];
+                    MeshGroup {
+                        vertices: cached
+                            .vertices
+                            .iter()
+                            .map(|v| Vertex {
+                                position: v.position,
+                                normal: v.normal,
+                                uv: v.uv,
+                                tangent: v.tangent,
+                                bitangent: v.bitangent,
+                                bones: v.bones,
+                                weights: v.weights,
+                            })
+                            .collect(),
+                        strips: cached.strips.clone(),
+                    }
                 }
             }
         } else {
@@ -1026,7 +1161,7 @@ pub fn build_fx_bank(
                 }])?,
             ),
             (arc::MODEL, model::particle_mesh(&mg, &["wing_fx".into()], None)?),
-            (EFL, emitter(&template, &name, Some(l), None)?),
+            (EFL, emitter(&template, &name, Some(l), None, force_alpha_blend)?),
         ] {
             assets.push(Asset {
                 name: name.clone(),

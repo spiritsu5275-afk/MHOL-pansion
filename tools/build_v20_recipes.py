@@ -273,40 +273,69 @@ def build_monster_builds():
     est_sounds_02 = resolve_sound_list(b02["names"], "nb3")
     est_sounds_04 = resolve_sound_list(b04["names"], "nb3")
 
-    # Estrellian 19/20 draw groups (exact order matching port.rs / port_u02.rs):
+    # Estrellian draw groups (exact order matching port.rs / port_u02.rs + p49 breakable sub-groups):
     # 0=body_main, 1=stage1_armor, 2=tail_intact, 3=stage2_butterfly, 4=stage3_unleashed,
     # 5..14=10 individual flying m028 companions, 15=open_eyes, 16=closed_eyes,
-    # 17=stage2_tail_intact, 18=stage3_tail_intact, (19=stage1_chest for em113_02)
+    # 17=stage2_tail_intact, 18=stage3_tail_intact,
+    # + breakable sub-groups:
+    #   em113_00 / em113_04 (27 total): 19=head_lv1, 20=chest_body_lv1, 21=lhand_lv1, 22=rhand_lv1,
+    #                                   23=tail_lv1, 24=body_lv3, 25=lhand_lv3, 26=rhand_lv3
+    #   em113_02 (30 total): 19=stage1_chest, 20=head_lv1, 21=body_lv1, 22=lhand_lv1, 23=rhand_lv1,
+    #                        24=tail_lv1, 25=head_lv3, 26=body_lv3, 27=lhand_lv3, 28=rhand_lv3, 29=tail_lv3
     def est_groups(is_u02: bool):
         p = "objects/characters/monster/em013/"
         p2 = "objects/characters/monster/em013_u02/"
+        if is_u02:
+            return {
+                "body_main": [p2 + "em013_u02a.chr"],
+                "stage1_armor": [p + "em013_01_add.chr"],
+                "stage1_chest": [p + "em013_01_body_d.chr"],
+                "tail_intact": [p + "em013_tail.chr"],
+                "stage2_butterfly": [p + "em013_02_insect_a.chr", p + "em013_02_insect_b.chr", p + "em013_01_body_qi.chr"],
+                "stage2_tail_intact": [p + "em013_01_tail_qi.chr"],
+                "stage3_unleashed": (
+                    [p2 + "em013_u02a.chr", p2 + "em013_03_add.chr",
+                     p + "em013_03_body_qi.chr", p2 + "em013_03_bei_qi.chr"]
+                    + [f"{p}em013_03_bei_qi{i:03d}.chr" for i in range(1, 13)]
+                ),
+                "stage3_tail_intact": [p + "em013_tail.chr", p + "em013_03_tail_qi.chr"],
+                "tail_severed": [p + "em013_tail_s.chr", p + "em013_tail_d_s.chr"],
+                "breakable_extra": [
+                    {"group": 20, "files": [p2 + "em013_u02_hand_d.chr"], "stage3_glow": False},
+                    {"group": 21, "files": [p + "em013_body_d.chr"], "stage3_glow": False},
+                    {"group": 22, "files": [p + "em013_01_lefthand_d.chr"], "stage3_glow": False},
+                    {"group": 23, "files": [p + "em013_01_righthand_d.chr"], "stage3_glow": False},
+                    {"group": 24, "files": [p + "em013_tail_d.chr"], "stage3_glow": False},
+                    {"group": 25, "files": [p2 + "em013_u02_hand_d.chr"], "stage3_glow": True},
+                    {"group": 26, "files": [p2 + "em013_03_body_d.chr", p + "em013_01_body_d.chr"], "stage3_glow": True},
+                    {"group": 27, "files": [p + "em013_03_lefthand_d.chr"], "stage3_glow": True},
+                    {"group": 28, "files": [p + "em013_03_righthand_d.chr"], "stage3_glow": True},
+                    {"group": 29, "files": [p + "em013_tail_d.chr"], "stage3_glow": True},
+                ],
+            }
         return {
-            "body_main": [p2 + "em013_u02a.chr"] if is_u02 else [p + "em013a.chr"],
-            "stage1_armor": (
-                [p + "em013_01_lefthand_d.chr", p + "em013_01_righthand_d.chr",
-                 p + "em013_body_d.chr", p2 + "em013_u02_hand_d.chr", p + "em013_01_add.chr"]
-                if is_u02 else
-                [p + "em013_01_body_d.chr", p + "em013_01_lefthand_d.chr",
-                 p + "em013_01_righthand_d.chr", p + "em013_body_d.chr",
-                 p + "em013_hand_d.chr", p + "em013_01_add.chr"]
-            ),
-            "stage1_chest": [p + "em013_01_body_d.chr"] if is_u02 else [],
-            "tail_intact": [p + "em013_tail.chr", p + "em013_tail_d.chr"],
+            "body_main": [p + "em013a.chr"],
+            "stage1_armor": [p + "em013_01_add.chr"],
+            "stage1_chest": [],
+            "tail_intact": [p + "em013_tail.chr"],
             "stage2_butterfly": [p + "em013_02_insect_a.chr", p + "em013_02_insect_b.chr", p + "em013_01_body_qi.chr"],
             "stage2_tail_intact": [p + "em013_01_tail_qi.chr"],
             "stage3_unleashed": (
-                [p2 + "em013_03_body_d.chr", p + "em013_03_lefthand_d.chr",
-                 p + "em013_03_righthand_d.chr", p2 + "em013_03_add.chr",
-                 p + "em013_03_body_qi.chr", p2 + "em013_03_bei_qi.chr"]
-                + [f"{p}em013_03_bei_qi{i:03d}.chr" for i in range(1, 13)]
-                if is_u02 else
-                [p + "em013_03_body_d.chr", p + "em013_03_lefthand_d.chr",
-                 p + "em013_03_righthand_d.chr", p + "em013_03_add.chr",
-                 p + "em013_03_body_qi.chr", p + "em013_03_bei_qi.chr"]
+                [p + "em013_03_add.chr", p + "em013_03_body_qi.chr", p + "em013_03_bei_qi.chr"]
                 + [f"{p}em013_03_bei_qi{i:03d}.chr" for i in range(1, 13)]
             ),
             "stage3_tail_intact": [p + "em013_03_tail_qi.chr"],
             "tail_severed": [p + "em013_tail_s.chr", p + "em013_tail_d_s.chr"],
+            "breakable_extra": [
+                {"group": 19, "files": [p + "em013_hand_d.chr"], "stage3_glow": False},
+                {"group": 20, "files": [p + "em013_01_body_d.chr", p + "em013_body_d.chr"], "stage3_glow": False},
+                {"group": 21, "files": [p + "em013_01_lefthand_d.chr"], "stage3_glow": False},
+                {"group": 22, "files": [p + "em013_01_righthand_d.chr"], "stage3_glow": False},
+                {"group": 23, "files": [p + "em013_tail_d.chr"], "stage3_glow": False},
+                {"group": 24, "files": [p + "em013_03_body_d.chr"], "stage3_glow": False},
+                {"group": 25, "files": [p + "em013_03_lefthand_d.chr"], "stage3_glow": False},
+                {"group": 26, "files": [p + "em013_03_righthand_d.chr"], "stage3_glow": False},
+            ],
         }
 
     def est_textures(variant: int):
@@ -344,27 +373,29 @@ def build_monster_builds():
                 {"slot": 4, "dds": "objects/characters/monster/em013_u02/em013_u02_hair_diff.dds", "cutout": True},
                 {"slot": 5, "dds": "objects/characters/monster/em013_u02/em013_u02_insect_diff.dds", "cutout": True},
                 {"slot": 6, "dds": "objects/characters/monster/em013_u02/em013_u02_hair_diff.dds", "cutout": True, "wing_glow": True},
-                {"slot": 7, "dds": "objects/characters/monster/m028_u02/m028_u02_diff.dds", "cutout": True},
+                {"slot": 7, "dds": "objects/characters/monster/m028_u02/m028_u02_diff.dds", "glow": "objects/characters/monster/m028/m028_glow.dds", "glow_div": 3, "cutout": True},
                 {"slot": 8, "dds": "", "closed_eye": True, "cutout": False},
+                {"slot": 9, "dds": "objects/characters/monster/em013_u02/em013_u02_body_diff.dds", "glow": "objects/characters/monster/em013_u02/em013_u02_glow.dds", "glow_div": 2, "cutout": False},
+                {"slot": 10, "dds": "objects/characters/monster/em013_u02/em013_u02_head_diff.dds", "glow": "objects/characters/monster/em013_u02/em013_u02_glow.dds", "glow_div": 2, "cutout": False},
             ]
 
-    # Butterfly standalone companion clips (15 slots matching hatchlings.rs / arbiter_flies.rs)
+    # Butterfly standalone companion clips (EXACT 15-slot layout from patch22/extract_flight.py + arbiter.rs!)
+    # Note: slot 4 is procedural 38f FLINCH synthesized directly in build_butterfly_lmt().
     m028_clips = [
         {"slot": 0,  "name": "fly",           "caf": caf_idx["m028_fly"]},
-        {"slot": 1,  "name": "sprint_a",      "caf": caf_idx["m028_sprint_a"]},
+        {"slot": 1,  "name": "sprint",        "caf": caf_idx["m028_sprint_c"]},
         {"slot": 2,  "name": "flytosprit",    "caf": caf_idx["m028_flytosprit"]},
-        {"slot": 3,  "name": "sprint_b",      "caf": caf_idx["m028_sprint_b"]},
-        {"slot": 4,  "name": "flinch",        "caf": caf_idx["m028_idle"]},
+        {"slot": 3,  "name": "attack_fwd",    "caf": caf_idx["m028_attack"]},
         {"slot": 5,  "name": "sprittofly",    "caf": caf_idx["m028_sprittofly"]},
         {"slot": 6,  "name": "hatch",         "caf": caf_idx["m028_start"]},
-        {"slot": 7,  "name": "attack",        "caf": caf_idx["m028_attack"]},
-        {"slot": 8,  "name": "attack_down",   "caf": caf_idx["m028_attack_down"]},
-        {"slot": 9,  "name": "attack_left",   "caf": caf_idx["m028_attack_left"]},
-        {"slot": 10, "name": "strike",        "caf": caf_idx["m028_strike"]},
-        {"slot": 11, "name": "strike_b",      "caf": caf_idx["m028_strike_b"]},
+        {"slot": 7,  "name": "attack_down",   "caf": caf_idx["m028_attack_down"]},
+        {"slot": 8,  "name": "attack_left",   "caf": caf_idx["m028_attack_left"]},
+        {"slot": 9,  "name": "strike_a",      "caf": caf_idx["m028_strike"]},
+        {"slot": 10, "name": "strike_b",      "caf": caf_idx["m028_strike_b"]},
+        {"slot": 11, "name": "strike_c",      "caf": caf_idx["m028_strike_c"]},
         {"slot": 12, "name": "strike_circle", "caf": caf_idx["m028_strike_circle"]},
-        {"slot": 13, "name": "strike_c",      "caf": caf_idx["m028_strike_c"]},
-        {"slot": 14, "name": "sprint_c",      "caf": caf_idx["m028_sprint_c"]},
+        {"slot": 13, "name": "submerge_in",   "caf": caf_idx["m028_intoground_start"]},
+        {"slot": 14, "name": "submerge_out",  "caf": caf_idx["m028_outground_start"]},
     ]
 
     # ---- Beetles (em149_00 / em149_01) ----
@@ -767,41 +798,62 @@ def clean_layer(l: dict, geo_ref: dict | None) -> dict:
 def build_fx_builds():
     pgeo = load_particle_geo_map()
 
-    def convert_est_bank(path: pathlib.Path) -> list[dict]:
-        b = json.loads(path.read_bytes())
+    def convert_est_bank(layers_in: list[dict], label: str) -> list[dict]:
         out = []
-        for l in b["layers"]:
+        nova_idx = 0
+        for l in layers_in:
             geo_ref = None
             if l.get("geometry"):
                 src = l.get("source", "").lower()
                 idx = int(l.get("index", 0))
                 if src in ("em013_02_insect", "em013_03_bei_qi"):
                     geo_ref = {"kind": "wing_light", "group": 3 if src == "em013_02_insect" else 4, "material": idx}
+                elif src == "nb3flyblade":
+                    geo_ref = {
+                        "kind": "cgf",
+                        "path": "objects/characters/monster/em013/em013_insect.cgf",
+                        "scale": 1.0,
+                        "center_xyz": False,
+                        "double_sided": False,
+                    }
+                elif src == "buf.howlm_em048" and idx == 3:
+                    geo_ref = {"kind": "proc_howl_wavefront"}
+                elif src == "gu.blow_mantle":
+                    geo_ref = {"kind": "proc_blow_mantle", "group": idx}
+                elif src == "gu.m028.tail_214":
+                    geo_ref = {"kind": "proc_tail_214"}
+                elif src == "gu.nova.boundary":
+                    geo_ref = {"kind": "proc_nova_boundary", "group": nova_idx}
+                    nova_idx += 1
                 elif (src, idx) in pgeo:
                     geo_ref = {"kind": "cgf", "path": pgeo[(src, idx)], "scale": 1.0, "center_xyz": False, "double_sided": False}
                 else:
-                    # Try stripping library prefix if present (e.g. "air_ability_mst.foo" -> "foo")
                     short = src.split(".", 1)[-1]
                     if (short, idx) in pgeo:
                         geo_ref = {"kind": "cgf", "path": pgeo[(short, idx)], "scale": 1.0, "center_xyz": False, "double_sided": False}
                     else:
-                        # Fallback to any matching source name with geometry
                         cand = next((v for (k, _), v in pgeo.items() if k == src or k == short), None)
                         if cand:
                             geo_ref = {"kind": "cgf", "path": cand, "scale": 1.0, "center_xyz": False, "double_sided": False}
                         else:
-                            print(f"  WARN: unresolved geo for ({src}, {idx}) in {path.name}; falling back to quad")
+                            raise RuntimeError(f"Unresolved geo for ({src}, {idx}) in {label}")
             out.append(clean_layer(l, geo_ref))
         return out
 
     # 1. Estrellian banks (em113_00, em113_02, em113_04)
-    # Note: em113_00 in zz-ol-expansion uses 124 layers (same count as em113_04) + 3 wing + 2 roar = 129 PEL rows!
-    fx_em113_00 = convert_est_bank(ROOT / "estrellian-mod/staging/av/bank.json")
-    # Keep first 124 layers if staging had 125 (check against em113_00u PEL=129: 3 butterfly + 124 + 2 roar = 129)
-    if len(fx_em113_00) == 125:
-        fx_em113_00 = fx_em113_00[:124]
-    fx_em113_02 = convert_est_bank(ROOT / "estrellian-mod/patch34/staging_u02/av/bank.json")
-    fx_em113_04 = convert_est_bank(ROOT / "estrellian-mod/patch46/staging/bank.json")
+    # em113_00 staging/av/bank.json had 1 extra ring layer at idx 103 (prj.fly_attack_m028 idx=6) that
+    # was removed in shipped builds (124 layers total matching port.rs::FX_ROUTES & em113_04), and
+    # impact_ring at idx 112 (PEL 115) was tuned to ring002_diff.dds life=22 (same as patch46 bank[112]).
+    b00_layers = json.loads((ROOT / "estrellian-mod/staging/av/bank.json").read_bytes())["layers"]
+    b04_layers = json.loads((ROOT / "estrellian-mod/patch46/staging/bank.json").read_bytes())["layers"]
+    b02_layers = json.loads((ROOT / "estrellian-mod/patch34/staging_u02/av/bank.json").read_bytes())["layers"]
+    if len(b00_layers) == 125 and b00_layers[103].get("source") == "prj.fly_attack_m028" and b00_layers[103].get("index") == 6:
+        b00_layers = b00_layers[:103] + b00_layers[104:]
+    assert len(b00_layers) == 124, len(b00_layers)
+    b00_layers[112] = b04_layers[112]
+    fx_em113_00 = convert_est_bank(b00_layers, "em113_00")
+    fx_em113_02 = convert_est_bank(b02_layers, "em113_02")
+    fx_em113_04 = convert_est_bank(b04_layers, "em113_04")
 
     # 2. Beetles (em149 + em149_fx): generate cleanly by running em049-mod/effects.py in memory or reading its output
     # Run em049-mod/effects.py into a temporary staging dir or import with monkeypatched write()!

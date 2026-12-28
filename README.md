@@ -1,4 +1,4 @@
-# MHOL-pansion (Chapter 1 — v2.0)
+# MHOL-pansion (Chapter 1 — v2.0.1)
 
 > **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
 
@@ -15,10 +15,15 @@
 ---
 
 ## Highlights
+- **v2.0.1 Estrellian & Doom Estrellian Hotfix** (auto-rebuilds Estrellian monster ARCs when upgrading from v2.0.0 while keeping cached Lightenna, Gonngenn Hermitaur, and gear ARCs):
+  - Fixed **companion butterflies (`em113_01` / `em113_03` / `em113_05`)**: corrected model scale (`100` → `55`, matching exact `274.6` radius), exact 29-bone hurtbox order (`MH_ROOT`, `BD00`, `WL00`, `WR00`, …), all 15 clip slots + `0x839` wing-fold scale tracks + stripped root travel so Estrellian's butterflies stay cleanly in formation instead of warping off-screen or appearing oversized.
+  - Fixed **Estrellian (`em113_00`) FX bank off-by-1 shift & blend mode**: removed the extra legacy `ring010` layer at index 103, matched `impact_ring`, and restored source-alpha blending (`blend=1`) on `em113_00`/`em113_04` (eliminating misplaced dust/sand sprites).
+  - Fixed **Doom Estrellian & Estrellian butterfly blade projectile (`NB3flyblade`) + Arbiter Estrellian procedural FX**: resolved `em013_insect.cgf` (115-vertex 3D blade mesh with full 270f lifetime instead of 2D quad fallback) and all 5 Arbiter procedural FX volumes (`howl_wavefront`, `blow_mantle`, `tail_214`, `nova_boundary`).
+  - Restored full **breakable armor sub-groups** (`27` groups on `em113_00`/`em113_04`, `30` groups + Stage-3 glow materials on `em113_02`).
 - **v2.0 Complete Zero-Asset One-Shot Build Engine** — builds **100% of the playable mod directly from your legitimate local `MHO_FullDirectory_Final.rar` (`.ifs`) + local MHGU `romfs`**:
   - **All 9 Monster ARCs** (`em113_00..05`, `em149_00..01`, `em151_02`): exact pruned skeletons (`149`/`29`/`39`/`44` bones), full multi-group skinned `MOD 0xD4` + severed tails, **real CryEngine `.caf` → Switch `LMT v67` animations** (`48`/`15`/`60`/`146`/`175` clips), all **135 original combat tables** (`BDD`, `DTBASE`, `DTTUNE`, `DTBPARTS`, `HAGI×5` remapped `60xxx`, `HDE`, `HTS`, `EMC`, `AREA_*`), full **FX banks (`PEL`/`EFL`)** + `arb_soul.arc`/`em149_fx.arc`/`em151_fx.arc`, and **all 227 authentic FSB5 MP3 → Switch DSP-ADPCM audio waves** decoded natively via Windows `msacm32.dll` (zero external `ffmpeg.exe` required!).
   - **All 185 Custom Hunter Weapons & Armors (`arc/mhol/{est,cal,arb,nby,nbyr,kdx}/*.arc`)**: built locally from `.ifs` `.chr` (including female `hfur` head attachments) + `.dds` + GU donor bone rigs, with full GU player dynamic skin-tone calibration (`ch=4`, `RS=0x108cf1c2`, `CB2 rim=0`, `alpha=255`).
-  - **Synced with `ol怪拓展 v1.6`**: Estrellian P63 fixes (authentic 3-stage MHOL hitzones `STAR_HZ`/`CAL_HZ`, aerial knockdown fix, friendly-fire blocker `0x174c0c`, forward-aligned rush/drift/thump hitboxes, `rapidshotData.raps`), unified minimap silhouettes (`0x61aabc`: `em149→62`, `em151→19`), Aoi Hermitaur weapon `auto_model_id` (zero `mh3g-monsters` conflict) & GU font glyph cleanup, plus all 6 Palico sets (`20000–20005`), Dunes Night `m91`, and all 9 quests (`16000101–16000302`).
+  - **Synced with `ol怪拓展 v1.6`**: Estrellian P63 fixes (authentic 3-stage MHOL hitzones `STAR_HZ`/`CAL_HZ`, aerial knockdown fix, friendly-fire blocker `0x174c0c`, forward-aligned rush/drift/thump hitboxes, `rapidshotData.raps`), unified minimap silhouettes (`0x61aabc`: `em149→62`, `em151→19`), Gonngenn Hermitaur weapon `auto_model_id` (zero `mh3g-monsters` conflict) & GU font glyph cleanup, plus all 6 Palico sets (`20000–20005`), Dunes Night `m91`, and all 9 quests (`16000101–16000302`).
 - **One-Click Native Windows GUI Installer** (`mhol-pansion-installer.exe`) — **no manual SDK setup, no Python, no Rust, no ffmpeg, no command line required** for English players!
 - **Automatic `0-mhgu-sdk` Setup (EN Standalone Mode)** — automatically deploys the bundled MIT-licensed `0-mhgu-sdk` runtime if missing, checks **MHGU Definitive Edition** compatibility, and writes a clean `load_order.txt` without breaking your other mods.
 - **100% Identical EN & CN Binaries** — English and Chinese players share the exact same `.nro` plugins, global IDs, save compatibility, and cross-region online multiplayer (`MRS1` netcode).

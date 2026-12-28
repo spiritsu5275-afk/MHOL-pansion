@@ -18,7 +18,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "2.0.0";
+pub const VERSION: &str = "2.0.1";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -592,9 +592,17 @@ pub fn execute_install_with_log(
             let has_existing_enemy = module_enemy_arcs(mod_id)
                 .first()
                 .is_some_and(|a| mod_native.join("arc/enemy").join(a).is_file());
-            if can_reuse_assets && has_existing_enemy {
-                // When upgrading from an older installer version (e.g. v1.4/v1.5 -> v1.5.1),
-                // always refresh lightweight quests & missing Palico ARCs while keeping heavy monster ARCs!
+            // When upgrading from v2.0.0 -> v2.0.1, automatically rebuild mhol-estrellian monster ARCs
+            // (fixes butterfly scale/rig/clips, em113_00 FX off-by-1 shift, nb3flyblade 3D mesh, blend mode & breakable sub-groups)
+            // while preserving already-built mhol-beetles, mhol-aoi-hermitaur, mhol-maps, and 185 gear ARCs!
+            let needs_estrellian_hotfix = !same_installer_ver
+                && mod_id == "mhol-estrellian"
+                && prev_state
+                    .as_ref()
+                    .is_some_and(|st| st.version == "2.0.0");
+            if can_reuse_assets && has_existing_enemy && !needs_estrellian_hotfix {
+                // When upgrading from an older installer version,
+                // refresh lightweight quests & missing Palico ARCs while keeping heavy monster ARCs!
                 if !same_installer_ver {
                     let mut q_fixed = 0usize;
                     if let (Some(gu_romfs), Some(qspec_file)) = (&plan.target.romfs_dir, &quests_spec) {
@@ -624,6 +632,28 @@ pub fn execute_install_with_log(
                     ));
                 }
                 continue;
+            }
+            if needs_estrellian_hotfix {
+                if let Some(gu_r) = plan.target.romfs_dir.as_deref().filter(|r| {
+                    r.join("arc/weapon/w00/005.arc").is_file()
+                        && r.join("arc/player/quest/w00.arc").is_file()
+                        && r.join("arc/enemy/em007_00.arc").is_file()
+                }) {
+                    let mctx = MonsterBuildContext {
+                        idx: &idx,
+                        recipes_dir: &plan.recipes_dir,
+                        gu_romfs_nx: gu_r,
+                        dst_nx: &mod_native,
+                        max_tex_dim: plan.quality.max_dim(),
+                    };
+                    let single_mod = vec![mod_id.clone()];
+                    let n_fixed = build_monsters_for_modules(&mctx, &single_mod, log)
+                        .map_err(|e| format!("hotfix rebuild v2.0.1 monsters for {mod_id}: {e:#}"))?;
+                    log(format!(
+                        "        -> v2.0.1 hotfix upgrade: rebuilt {n_fixed} Estrellian monster ARCs (kept existing gear & quests)"
+                    ));
+                    continue;
+                }
             }
 
             if let Some(cache_root) = &plan.local_asset_cache {
