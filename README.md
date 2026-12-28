@@ -1,4 +1,4 @@
-# MHOL-pansion (Chapter 1 — v1.5)
+# MHOL-pansion (Chapter 1 — v1.5.1)
 
 > **A modular, zero-asset *Monster Hunter Online (MHOL)* expansion for *Monster Hunter Generations Ultimate (MHGU v1.4)* on MHGURecomp (PC / Mobile), Ryujinx / Eden, and Nintendo Switch.**
 
@@ -58,8 +58,8 @@
 ### Method 1: One-Click GUI Installer (Recommended for Most Players)
 
 1. **Download the latest release** from the [GitHub Releases](https://github.com/spiritsu5275-afk/MHOL-pansion/releases) page:
-   - Download **`MHOL-pansion-1.5-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
-2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.5\`).
+   - Download **`MHOL-pansion-1.5.1-ZeroAsset-Installer.zip`** (optionally verify with `.zip.sha256`).
+2. **Extract the `.zip`** to any convenient folder on your PC (e.g., `D:\Tools\MHOL-pansion-1.5.1\`).
    - Make sure `mhol-pansion-installer.exe` stays next to the `recipes\` folder.
 3. **Double-click `mhol-pansion-installer.exe`** to open the native Windows installer window.
 4. **Choose your language & install mode**:
@@ -73,7 +73,7 @@
 6. **Pick modules & texture profile**:
    - Check the monsters you want (**Estrellian family**, **Lightenna & Poikilos Lightenna**, **Gonngenn Hermitaur**). `mhol-core` (with `otomo_gear.nro`) and `mhol-maps` (`m91`) are managed automatically as dependencies.
    - Select **PC High-Res (HD)** for desktop PCs, or **Mobile / Switch (Lite)** for lower VRAM usage (`512px` textures).
-7. **Click `Install / Update MHOL-pansion v1.5`**:
+7. **Click `Install / Update MHOL-pansion v1.5.1`**:
    - Runs in a background thread so the window stays responsive while showing live progress logs (first run from `.rar` takes ~2–3 minutes; future runs hit the cache in seconds! Optionally check **`Clean .ifs cache`** to remove temporary extracted `.ifs` files after install).
    - Watch the live log complete all 5 steps (`[1/5]` client verification → `[2/5]` coexistence check → `[3/5]` SDK check → `[4/5]` plugin/table/stage/quest/monster synthesis → `[5/5]` `load_order.txt` update).
 8. **Launch MHGU!**

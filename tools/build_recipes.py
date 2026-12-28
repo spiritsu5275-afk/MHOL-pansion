@@ -465,7 +465,7 @@ def main():
 
     manifest = {
         "project": "MHOL-pansion",
-        "version": "1.5.0",
+        "version": "1.5.1",
         "chapter": "Chapter 1",
         "zero_asset_distribution": True,
         "min_recomp_for_de_coexistence": "0.22.4",

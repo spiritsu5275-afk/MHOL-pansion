@@ -47,7 +47,7 @@ fn default_recipes_dir() -> PathBuf {
 
 fn print_help() {
     println!(
-        r#"MHOL-pansion One-Click Installer v1.5.0 (Chapter 1)
+        r#"MHOL-pansion One-Click Installer v1.5.1 (Chapter 1)
 Native Win32 GUI + One-Step Direct .rar/.ifs + Zero-Cache Synthesizer (EN & CN)
 
 USAGE:
@@ -98,7 +98,7 @@ fn parse_modules(spec: &str) -> Vec<String> {
 
 fn run_wizard() -> Result<InstallPlan, String> {
     println!("================================================================");
-    println!("   MHOL-pansion Installer v1.5.0  |  怪物猎人OL 扩展包一键安装器");
+    println!("   MHOL-pansion Installer v1.5.1  |  怪物猎人OL 扩展包一键安装器");
     println!("================================================================\n");
 
     let lang_in = prompt("Choose language / 选择语言 [1=English (default), 2=简体中文]: ");

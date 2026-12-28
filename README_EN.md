@@ -1,4 +1,4 @@
-# MHOL-pansion v1.5 (Chapter 1) — Palico Gear + Wild-Map Zone Fix + One-Step `.rar`/`.ifs` Installer
+# MHOL-pansion v1.5.1 (Chapter 1) — Quest Auto-Clear Hotfix + Palico Gear + Wild-Map Fix
 
 Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Generations Ultimate (MHGU v1.4)** on **MHGURecomp (PC/Mobile)**, **Ryujinx/Eden**, and **Nintendo Switch** — with full **host/client multiplayer sync**, **complete English & Chinese localization**, and **zero-conflict coexistence with MHGU Definitive Edition (v6.0.0+) and Frontier/MH4U/MHXR mods**.
 
@@ -6,7 +6,10 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 
 ---
 
-## What's New in v1.5
+## What's New in v1.5.1 (Critical Quest Hotfix)
+- **Fixed Zero-Cache Quest Auto-Clear / Zenny Drain / Disappearing Quests**: Fixed `q16000101–q16000302.arc` entry ordering so `rQuestData` (`EXT`, `0x1BBFD18E`) is strictly the **final** entry in every synthesized quest ARC (required by retail MHGU `sub_3BA88C` and `0-mhgu-sdk`), fixed `EXT` fee/time/subquest offsets (`fee@49`, `time@22`, cleared subquest/tail flags) to achieve **0 byte diffs** against verified quests, removed leaked wrong-map `zako` sets (`z_m00d_000` only), and resolved all referenced `QDL` reward pools (`rem_230082`/`rem_530033`/`rem_000000`). Upgrading from v1.4/v1.5 automatically rebuilds all 9 quests in < 1 second while keeping already-converted monster ARCs!
+
+## Highlights in v1.5
 - **6 Complete MHOL Palico Armor & Weapon Sets (`otomo_gear.nro`)**: Bundles the Palico gear extension runtime (automatically skipped if `zz-otomo-gear-runtime` is already installed) and synthesizes all **18 Palico ARCs** (Estrellian, Calamity, Arbiter, Lightenna, Poikilos, Gonngenn; IDs `20000–20005`, models `215–220`) directly from your local MHGU `romfs` with zero copyrighted assets distributed and full English/Chinese names + `60xxx` craft materials.
 - **Wild-Map Area Transition Fix**: Updated `mhol_estrellian.nro`, `mhol_beetles.nro`, and `mhol_aoi_hermitaur.nro` so all 3 Chapter 1 monster families steer and transition cleanly between zones on wild hunting maps.
 - **Map ID Relocated `m80` → `m91` (`91..=99` reserved)**: Moves Dunes (Night) clear of newly published community monster packs using `m80` / `m81` and 3U's `m90` (**0 ID conflicts**).
@@ -31,7 +34,7 @@ Bring iconic **Monster Hunter Online (MHOL)** hunts into **Monster Hunter Genera
 3. Toggle **English / 简体中文** in the top-right corner, keep **`EN Standalone`** selected, click **Browse...** to select:
    - Your **legitimate local MHOL 2.0 client folder** (`.pak` archives or unpacked folder)
    - Your **MHGURecomp / Ryujinx / Switch SD** folder (with `data/romfs/nativeNX` present for zero-cache quest, `m91` stage & Palico ARC synthesis)
-4. Check your desired modules & **PC HD / Mobile Lite** and click **Install / Update MHOL-pansion v1.5**!
+4. Check your desired modules & **PC HD / Mobile Lite** and click **Install / Update MHOL-pansion v1.5.1**!
    - Automatically installs bundled MIT `0-mhgu-sdk` if missing (preserving newer versions), checks **MHGU Definitive Edition** (`MHGURecomp >= v0.22.4` + `DE >= v6.0.0`), and writes a clean `load_order.txt`.
 
 ### CLI Usage (Power Users / Automation)

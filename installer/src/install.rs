@@ -16,7 +16,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-pub const VERSION: &str = "1.5.0";
+pub const VERSION: &str = "1.5.1";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lang {
@@ -183,11 +183,20 @@ fn module_enemy_arcs(mod_id: &str) -> &'static [&'static str] {
 
 fn legacy_cache_dir_for(cache_root: &Path, mod_id: &str) -> Option<PathBuf> {
     let candidates: &[&str] = match mod_id {
-        "mhol-estrellian" => &["estrellian/romfs/nativeNX", "estrellian"],
-        "mhol-beetles" => &["zz-em149-beetles/romfs/nativeNX", "zz-em149-beetles"],
+        "mhol-estrellian" => &[
+            "estrellian/romfs/nativeNX",
+            "estrellian",
+            "zz-ol-expansion/romfs/nativeNX",
+        ],
+        "mhol-beetles" => &[
+            "zz-em149-beetles/romfs/nativeNX",
+            "zz-em149-beetles",
+            "zz-ol-expansion/romfs/nativeNX",
+        ],
         "mhol-aoi-hermitaur" => &[
             "zz-em151-aoi-hermitaur/romfs/nativeNX",
             "zz-em151-crabs/romfs/nativeNX",
+            "zz-ol-expansion/romfs/nativeNX",
         ],
         _ => &[],
     };
@@ -501,6 +510,9 @@ pub fn execute_install_with_log(
         && prev_state.as_ref().is_some_and(|st| {
             st.ol_client == current_client_str && st.quality == current_quality_str
         });
+    let same_installer_ver = prev_state
+        .as_ref()
+        .is_some_and(|st| st.version == VERSION);
 
     // 4. Deploy plugins, remapped bilingual tables, zero-cache m91 stage, quests, and monsters
     log(if zh {
@@ -577,9 +589,36 @@ pub fn execute_install_with_log(
                 .first()
                 .is_some_and(|a| mod_native.join("arc/enemy").join(a).is_file());
             if can_reuse_assets && has_existing_enemy {
-                log(format!(
-                    "        -> incremental cache hit: refreshed plugin & tables, kept built ARCs"
-                ));
+                // When upgrading from an older installer version (e.g. v1.4/v1.5 -> v1.5.1),
+                // always refresh lightweight quests & missing Palico ARCs while keeping heavy monster ARCs!
+                if !same_installer_ver {
+                    let mut q_fixed = 0usize;
+                    if let (Some(gu_romfs), Some(qspec_file)) = (&plan.target.romfs_dir, &quests_spec) {
+                        for q in qspec_file.quests.iter().filter(|q| q.module == *mod_id) {
+                            if synthesize_quest_from_gu_template(gu_romfs, q, &mod_native).is_ok() {
+                                q_fixed += 1;
+                            }
+                        }
+                    }
+                    let mut o_fixed = 0usize;
+                    if let (Some(gu_romfs), Some(ospec_file)) = (&plan.target.romfs_dir, &otomo_spec) {
+                        for o in ospec_file.sets.iter().filter(|o| o.module == *mod_id) {
+                            let h_arc = mod_native.join(format!("arc/otomo/mod/{:03}/h.arc", o.model_id));
+                            if !h_arc.is_file() {
+                                if let Ok(n) = synthesize_otomo_set_from_gu_romfs(gu_romfs, o, &mod_native) {
+                                    o_fixed += n;
+                                }
+                            }
+                        }
+                    }
+                    log(format!(
+                        "        -> version upgrade refresh: rebuilt {q_fixed} quests + {o_fixed} Palico ARCs, kept heavy monster ARCs"
+                    ));
+                } else {
+                    log(format!(
+                        "        -> incremental cache hit: refreshed plugin & tables, kept built ARCs"
+                    ));
+                }
                 continue;
             }
 

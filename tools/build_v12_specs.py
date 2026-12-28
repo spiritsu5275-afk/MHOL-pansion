@@ -141,9 +141,14 @@ def main():
                 quest_type = int(ext[16])
                 star = int(ext[18])
                 quest_rank = int(ext[19])
-                time_limit = int(ext[21])
+                time_limit = int(ext[22])
+                entry_req = int(ext[26])
+                fee = struct.unpack_from("<I", ext, 49)[0]
                 zenny = struct.unpack_from("<I", ext, 57)[0]
-                fee = struct.unpack_from("<I", ext, 53)[0]
+                points = struct.unpack_from("<I", ext, 65)[0]
+                hrp = struct.unpack_from("<I", ext, 77)[0]
+                supply_triggers = list(ext[88:100])
+                g_rank_tail = list(ext[165:168])
                 m1 = struct.unpack_from("<H", ext, 32)[0]
                 m2 = struct.unpack_from("<H", ext, 37)[0]
                 is_dual = m2 != 0
@@ -205,8 +210,13 @@ def main():
                     "star": star,
                     "rank": quest_rank,
                     "time_limit": time_limit,
+                    "entry_req": entry_req,
                     "fee": fee,
                     "zenny": zenny,
+                    "points": points,
+                    "hrp": hrp,
+                    "supply_triggers": supply_triggers,
+                    "g_rank_tail": g_rank_tail,
                     "objective_bytes": list(ext[29:46]),
                     "boss_rows": [list(ext[100:113]), list(ext[113:126])],
                     "qdl_boss_slots": [s.replace("m61", "m91") for s in qdl_names[:5]],

@@ -240,9 +240,23 @@ def test_zero_cache_pipeline():
                 qp = gu_dir / f"mods/{mod}/romfs/nativeNX/loc/arc/quest/q{qid}.arc"
                 assert qp.is_file(), f"Zero-cache quest missing: {qp}"
                 ents = read_arc(qp.read_bytes())
-                ext = next(d for _, k, d in ents if k == EXT)
+                # CRITICAL GU INVARIANT: sub_3BA88C & 0-mhgu-sdk read EXT from list[count - 1] (LAST entry!)
+                assert ents[-1][1] == EXT, f"q{qid}.arc LAST entry MUST be EXT (0x1bbfd18e), got {ents[-1][0]} ({hex(ents[-1][1])})"
+                # Verify ZERO missing QDL targets and ONLY z_m00d_000 in ZAKO
+                arc_leaves = {nm.rsplit("\\", 1)[-1] for nm, _, _ in ents}
+                qdl = next(d for _, k, d in ents if k == LINK)
+                qdl_names = [s.rstrip(b"\0").decode("ascii") for _, s in struct.iter_unpack("<I16s", qdl[8:])]
+                missing_qdl = [n for n in qdl_names if n and n != "0000" and n not in arc_leaves]
+                assert not missing_qdl, f"q{qid}.arc has missing QDL targets: {missing_qdl}"
+                zakos = [nm.rsplit("\\", 1)[-1] for nm, k, _ in ents if k == 0x32CA92F8]
+                assert zakos == ["z_m00d_000"], f"q{qid}.arc leaked wrong zako set: {zakos}"
+                ext = ents[-1][2]
                 assert struct.unpack_from("<I", ext, 12)[0] == qid
                 assert ext[20] == expected_maps[qid], (qid, ext[20], expected_maps[qid])
+                assert ext[21] == 0 and ext[22] == 50, (qid, ext[21], ext[22])
+                assert struct.unpack_from("<I", ext, 49)[0] in (2200, 2900, 3500), (qid, struct.unpack_from("<I", ext, 49)[0])
+                assert struct.unpack_from("<I", ext, 61)[0] == 0, f"q{qid} leaked subquest zenny"
+                assert ext[368] == 0, f"q{qid} leaked ext[368]={ext[368]}"
                 assert ext[214:219] == b"\0\0\0\0\0"
                 rems = [d for _, k, d in ents if k == REM]
                 assert any(
@@ -321,6 +335,7 @@ def test_armor_skin_readback():
         GU / "mods/estrellian/romfs/nativeNX/arc/mhol",
         GU / "mods/zz-em149-beetles/romfs/nativeNX/arc/mhol",
         GU / "mods/zz-em151-aoi-hermitaur/romfs/nativeNX/arc/mhol/kdx",
+        GU / "mods/zz-ol-expansion/romfs/nativeNX/arc/mhol",
     ]
     for root in armor_roots:
         if not root.is_dir():

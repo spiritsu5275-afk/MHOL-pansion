@@ -29,6 +29,7 @@ pub const MESSAGE: u32 = 0x242BB29A;
 pub const REM: u32 = 0x5B3C302D;
 pub const HAGI: u32 = 0x33A84E14;
 pub const BOSS: u32 = 0x2553701D;
+pub const ZAKO: u32 = 0x32CA92F8;
 
 const LANGS: &[&str] = &["chS", "chT", "eng", "fre", "ger", "ita", "spa"];
 
@@ -75,8 +76,18 @@ pub struct QuestSpec {
     pub star: u8,
     pub rank: u8,
     pub time_limit: u8,
+    #[serde(default)]
+    pub entry_req: Option<u8>,
     pub fee: u32,
     pub zenny: u32,
+    #[serde(default)]
+    pub points: Option<u32>,
+    #[serde(default)]
+    pub hrp: Option<u32>,
+    #[serde(default)]
+    pub supply_triggers: Vec<u8>,
+    #[serde(default)]
+    pub g_rank_tail: Vec<u8>,
     pub objective_bytes: Vec<u8>,
     pub boss_rows: Vec<Vec<u8>>,
     pub qdl_boss_slots: Vec<String>,
@@ -351,8 +362,29 @@ pub fn retarget_m61_to_m91(src_native: &Path, mhol_maps_native: &Path) -> Result
     Ok(written)
 }
 
+/// Helper: resolve a vanilla REM (`rem_xxxxxx`) or `z_m00d_000` entry from local GU romfs quest ARCs.
+fn find_vanilla_quest_entry(gu_romfs: &Path, kind: u32, leaf: &str) -> Option<Vec<u8>> {
+    for cand in [11345u32, 11408, 11425] {
+        let p = gu_romfs.join(format!("loc/arc/quest/q{cand:07}.arc"));
+        let Ok(raw) = fs::read(&p) else { continue };
+        let Ok(ents) = arc::entries(&raw) else { continue };
+        for e in ents {
+            if e.kind == kind && e.name.rsplit('\\').next() == Some(leaf) {
+                if let Ok(d) = e.unpack() {
+                    return Some(d);
+                }
+            }
+        }
+    }
+    None
+}
+
 /// Zero-Cache Quest Synthesizer: builds a complete Chapter 1 quest (`q{quest_id}.arc` +
 /// loose `.ext`, `.qdl`, 7-language `.gmd`) directly from a vanilla GU quest ARC template!
+///
+/// CRITICAL GU INVARIANT: Both retail GU (`sub_3BA88C`) and `0-mhgu-sdk` (`load_local_quest_data`)
+/// read `rQuestData` (`EXT`, `0x1BBFD18E`) from the VERY LAST entry (`list[count - 1]`) of `q*.arc`!
+/// Entries MUST therefore be emitted in canonical GU order with `EXT` strictly LAST.
 pub fn synthesize_quest_from_gu_template(
     gu_romfs: &Path,
     spec: &QuestSpec,
@@ -369,26 +401,52 @@ pub fn synthesize_quest_from_gu_template(
     let old_s = format!("{:07}", spec.template_quest_id);
     let new_s = spec.quest_id.to_string();
 
-    // Locate a template REM (184B) and template BOSS spawn block from the vanilla quest ARC
+    // Locate template REM (184B), template BOSS spawn block (32B), and empty ZAKO (`z_m00d_000`)
     let rem_template = entries
         .iter()
         .find(|e| e.kind == REM)
         .map(|e| e.unpack())
         .transpose()?
-        .unwrap_or_else(|| vec![0u8; 184]);
+        .unwrap_or_else(|| {
+            let mut d = vec![0u8; 184];
+            d[0..4].copy_from_slice(&1.0f32.to_le_bytes());
+            d[4..8].copy_from_slice(&1u32.to_le_bytes());
+            d
+        });
     let boss_template = entries
         .iter()
         .find(|e| e.kind == BOSS)
         .map(|e| e.unpack())
         .transpose()?
         .unwrap_or_else(|| vec![0u8; 32]);
+    let mut tpl_rems: HashMap<String, Vec<u8>> = HashMap::new();
+    let mut zako_empty: Option<Vec<u8>> = None;
+    for e in &entries {
+        if e.kind == REM {
+            if let Some(leaf) = e.name.rsplit('\\').next() {
+                if let Ok(d) = e.unpack() {
+                    tpl_rems.insert(leaf.to_string(), d);
+                }
+            }
+        } else if e.kind == ZAKO && e.name.rsplit('\\').next() == Some("z_m00d_000") {
+            if let Ok(d) = e.unpack() {
+                zako_empty = Some(d);
+            }
+        }
+    }
+    if zako_empty.is_none() {
+        zako_empty = find_vanilla_quest_entry(gu_romfs, ZAKO, "z_m00d_000");
+    }
 
-    let mut assets: Vec<Asset> = Vec::with_capacity(entries.len() + spec.spawns.len() + spec.custom_rems.len());
     let mut rem_count = 0usize;
+    let mut other_assets: Vec<Asset> = Vec::new();
+    let mut link_asset: Option<Asset> = None;
+    let mut msg_assets: Vec<Asset> = Vec::new();
+    let mut ext_asset: Option<Asset> = None;
 
     for e in entries {
-        // Skip vanilla boss spawn entries; we emit the exact Chapter 1 spawns below
-        if e.kind == BOSS {
+        // BOSS, ZAKO, and REM are emitted explicitly in canonical order below
+        if matches!(e.kind, BOSS | ZAKO | REM) {
             continue;
         }
         let mut name = e.name.replace(&old_s, &new_s);
@@ -396,23 +454,48 @@ pub fn synthesize_quest_from_gu_template(
 
         match e.kind {
             EXT => {
-                ensure!(data.len() >= 363, "unexpected EXT size {}", data.len());
+                ensure!(data.len() >= 369, "unexpected EXT size {}", data.len());
                 data[12..16].copy_from_slice(&spec.quest_id.to_le_bytes());
                 data[16] = spec.quest_type;
                 data[18] = spec.star;
                 data[19] = spec.rank;
                 data[20] = spec.map_id;
-                data[21] = spec.time_limit;
+                data[21] = 0; // clear vanilla template unk21 flag (e.g. q0011345)
+                data[22] = if spec.time_limit > 0 { spec.time_limit } else { 50 };
+                if let Some(req) = spec.entry_req {
+                    data[26] = req;
+                }
                 if spec.objective_bytes.len() == 17 {
                     data[29..46].copy_from_slice(&spec.objective_bytes);
                 }
-                data[53..57].copy_from_slice(&spec.fee.to_le_bytes());
+                // Exact MHGU EXT payout & HR offsets (verified against frontier_quest.py & all 9 working quests)
+                data[49..53].copy_from_slice(&spec.fee.to_le_bytes());
+                data[53..57].fill(0);
                 data[57..61].copy_from_slice(&spec.zenny.to_le_bytes());
+                data[61..65].fill(0); // sub_zenny = 0 (no subquest)
+                if let Some(pts) = spec.points {
+                    data[65..69].copy_from_slice(&pts.to_le_bytes());
+                }
+                data[73..77].fill(0); // sub_points = 0
+                if let Some(hrp) = spec.hrp {
+                    data[77..81].copy_from_slice(&hrp.to_le_bytes());
+                }
+                data[81..85].fill(0); // sub_hrp = 0
+                if spec.supply_triggers.len() == 12 {
+                    data[88..100].copy_from_slice(&spec.supply_triggers);
+                } else {
+                    data[88..90].fill(0);
+                }
+                // Clear both boss rows first, then populate spec rows
+                data[100..126].fill(0);
                 for (idx, row) in spec.boss_rows.iter().enumerate().take(2) {
                     if row.len() == 13 {
                         let start = 100 + idx * 13;
                         data[start..start + 13].copy_from_slice(row);
                     }
+                }
+                if spec.g_rank_tail.len() == 3 {
+                    data[165..168].copy_from_slice(&spec.g_rank_tail);
                 }
                 // Clear legacy u8 monster icon slots so MHGU-DE 196..244 atlas is untouched
                 data[214..219].fill(0);
@@ -429,9 +512,12 @@ pub fn synthesize_quest_from_gu_template(
                         data[off + 4..off + 20].copy_from_slice(&padded);
                     }
                 }
+                data[368] = 0; // clear vanilla template tail flag (e.g. q0011345=3, q0011425=4)
+
                 let out_ext = dst_native.join(format!("{}.ext", name.replace('\\', "/")));
                 fs::create_dir_all(out_ext.parent().unwrap())?;
                 fs::write(&out_ext, &data)?;
+                ext_asset = Some(Asset { name, kind: EXT, data });
             }
             LINK => {
                 ensure!(data.len() >= 8 && (data.len() - 8) % 20 == 0, "unexpected QDL");
@@ -445,6 +531,9 @@ pub fn synthesize_quest_from_gu_template(
                         .replace(&old_s, &new_s);
                     if i < spec.qdl_boss_slots.len() {
                         entry_name = spec.qdl_boss_slots[i].clone();
+                    } else if (5..8).contains(&i) {
+                        // All Chapter 1 quests use empty zako set `z_m00d_000` (never leak template map zako)
+                        entry_name = "z_m00d_000".to_string();
                     } else if (8..13).contains(&i) && (i - 8) < spec.qdl_rem_slots.len() {
                         entry_name = spec.qdl_rem_slots[i - 8].clone();
                     }
@@ -457,6 +546,7 @@ pub fn synthesize_quest_from_gu_template(
                 let out_qdl = dst_native.join(format!("{}.qdl", name.replace('\\', "/")));
                 fs::create_dir_all(out_qdl.parent().unwrap())?;
                 fs::write(&out_qdl, &data)?;
+                link_asset = Some(Asset { name, kind: LINK, data });
             }
             MESSAGE => {
                 let lang = name.split('\\').next().unwrap_or("eng");
@@ -492,29 +582,21 @@ pub fn synthesize_quest_from_gu_template(
                 let out_gmd = dst_native.join(format!("{}.gmd", name.replace('\\', "/")));
                 fs::create_dir_all(out_gmd.parent().unwrap())?;
                 fs::write(&out_gmd, &data)?;
-            }
-            REM => {
-                // Keep vanilla secondary REMs that are still referenced in qdl_rem_slots
-                let leaf = name.rsplit('\\').next().unwrap_or("");
-                if !spec.qdl_rem_slots.iter().any(|r| r == leaf) {
-                    continue;
-                }
-                if spec.custom_rems.iter().any(|r| r.name == leaf) {
-                    continue;
-                }
+                msg_assets.push(Asset { name, kind: MESSAGE, data });
             }
             _ => {
                 name = name.replace("m61", "m91");
+                other_assets.push(Asset { name, kind: e.kind, data });
             }
         }
-        assets.push(Asset {
-            name,
-            kind: e.kind,
-            data,
-        });
     }
 
-    // Emit Chapter 1 Boss Spawn blocks
+    // Assemble ARC in STRICT canonical MHGU order:
+    //   1. BOSS  2. ZAKO (`z_m00d_000`)  3. REM (all referenced slots)  4. SUPP/PLUS
+    //   5. LINK (`questLink_...`)  6. MESSAGE (7 langs)  7. EXT (`questData_...` — MUST BE LAST!)
+    let mut assets: Vec<Asset> = Vec::with_capacity(24);
+
+    // 1. BOSS spawn blocks
     for sp in &spec.spawns {
         let mut blk = if boss_template.len() >= 32 {
             boss_template.clone()
@@ -533,8 +615,23 @@ pub fn synthesize_quest_from_gu_template(
         });
     }
 
-    // Emit Chapter 1 Custom REM pools (remapped 60xxx items)
-    for r in &spec.custom_rems {
+    // 2. ZAKO (`z_m00d_000`)
+    if let Some(zdata) = zako_empty {
+        assets.push(Asset {
+            name: "quest\\zako\\emSetList\\z_m00d_000".to_string(),
+            kind: ZAKO,
+            data: zdata,
+        });
+    }
+
+    // 3. REM pools: emit every unique REM referenced in `qdl_rem_slots` (plus any custom_rems)
+    let mut emitted_rems: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let custom_rem_map: HashMap<&str, &RemPoolSpec> = spec
+        .custom_rems
+        .iter()
+        .map(|r| (r.name.as_str(), r))
+        .collect();
+    let build_custom_rem = |r: &RemPoolSpec, rem_count: &mut usize| -> Vec<u8> {
         let mut blk = vec![0u8; 184];
         let hdr_copy = rem_template.len().min(24);
         blk[..hdr_copy].copy_from_slice(&rem_template[..hdr_copy]);
@@ -551,15 +648,63 @@ pub fn synthesize_quest_from_gu_template(
             blk[off + 3] = weight as u8;
             off += 4;
             if iid >= 60000 {
-                rem_count += 1;
+                *rem_count += 1;
             }
         }
+        blk
+    };
+    let make_empty_rem = || -> Vec<u8> {
+        let mut blk = vec![0u8; 184];
+        blk[0..4].copy_from_slice(&1.0f32.to_le_bytes());
+        blk[4..8].copy_from_slice(&1u32.to_le_bytes());
+        blk
+    };
+
+    for slot_name in &spec.qdl_rem_slots {
+        if slot_name.is_empty() || !emitted_rems.insert(slot_name.clone()) {
+            continue;
+        }
+        let data = if let Some(r) = custom_rem_map.get(slot_name.as_str()) {
+            build_custom_rem(r, &mut rem_count)
+        } else if let Some(d) = tpl_rems.get(slot_name) {
+            d.clone()
+        } else if let Some(d) = find_vanilla_quest_entry(gu_romfs, REM, slot_name) {
+            d
+        } else {
+            make_empty_rem()
+        };
         assets.push(Asset {
-            name: format!("quest\\rem\\{}", r.name),
+            name: format!("quest\\rem\\{slot_name}"),
             kind: REM,
-            data: blk,
+            data,
         });
     }
+    for r in &spec.custom_rems {
+        if emitted_rems.insert(r.name.clone()) {
+            let data = build_custom_rem(r, &mut rem_count);
+            assets.push(Asset {
+                name: format!("quest\\rem\\{}", r.name),
+                kind: REM,
+                data,
+            });
+        }
+    }
+
+    // 4. SUPP & PLUS
+    assets.extend(other_assets);
+    // 5. QDL LINK
+    if let Some(link) = link_asset {
+        assets.push(link);
+    }
+    // 6. 7-Language GMD MESSAGES
+    assets.extend(msg_assets);
+    // 7. EXT (`rQuestData`) — MUST BE THE VERY LAST ENTRY IN `q*.arc`!
+    let ext = ext_asset.context("template quest ARC missing EXT entry")?;
+    assets.push(ext);
+    ensure!(
+        assets.last().is_some_and(|a| a.kind == EXT),
+        "internal invariant violated: EXT must be the final entry in q*.arc"
+    );
 
     let q_arc_path = dst_native.join(format!("loc/arc/quest/q{}.arc", spec.quest_id));
     fs::create_dir_all(q_arc_path.parent().unwrap())?;
